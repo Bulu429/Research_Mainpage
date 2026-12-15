@@ -1,8 +1,8 @@
 {
   "title": "台股电子产业链月度看板",
   "subtitle": "AI服务器/PCB/封测/IC设计",
-  "asof_page": "2026-11-15",
-  "asof_prices": "2026-11-13",
+  "asof_page": "2026-12-15",
+  "asof_prices": "2026-12-14",
   "currency_unit": "亿新台币",
   "sources": [
     "TWSE/TPEx 公开月营收",
@@ -25,11 +25,11 @@
   ],
   "company_count": 36,
   "segment_count": 13,
-  "latest_complete_month": "2026-10",
-  "target_month": "2026-11",
+  "latest_complete_month": "2026-11",
+  "target_month": "2026-12",
   "disclosure": {
-    "target_month": "2026-11",
-    "latest_complete_month": "2026-10",
+    "target_month": "2026-12",
+    "latest_complete_month": "2026-11",
     "status": "not_started",
     "status_label": "全市场未齐",
     "complete_month_disclosed": 36,
@@ -112,107 +112,107 @@
       "尖点",
       "上诠(FOCI)"
     ],
-    "note": "2026-11 名单内截至 2026-11-15 尚无公开月营收（0/36）；最新可比完整月为 2026-10（36/36）。"
+    "note": "2026-12 名单内截至 2026-12-15 尚无公开月营收（0/36）；最新可比完整月为 2026-11（36/36）。"
   },
   "kpis": {
-    "mcap_sum": 939231,
-    "ytd_median": 53.39265850945495,
+    "mcap_sum": 799553,
+    "ytd_median": 19.587803444600503,
     "ytd_max_name": "联茂 ITEQ",
-    "ytd_max": 369.6035242290749,
-    "yoy_improved": 26,
-    "yoy_worsened": 10
+    "ytd_max": 278.8546255506608,
+    "yoy_improved": 25,
+    "yoy_worsened": 11
   },
   "segments": [
     {
       "segment": "服务器ODM/EMS",
       "count": 5,
-      "mcap_sum": 61957,
-      "ytd_median": 4.5553145336225676,
-      "yoy_median": 80.93821997353727
+      "mcap_sum": 54890,
+      "ytd_median": -8.041958041958031,
+      "yoy_median": 77.08089447906681
     },
     {
       "segment": "PCB/载板",
       "count": 6,
-      "mcap_sum": 35979,
-      "ytd_median": 233.3386683738796,
-      "yoy_median": 68.64529615903899
+      "mcap_sum": 24682,
+      "ytd_median": 107.93422359885454,
+      "yoy_median": 71.47133512828981
     },
     {
       "segment": "CCL/材料",
       "count": 3,
-      "mcap_sum": 19958,
-      "ytd_median": 156.23100303951367,
-      "yoy_median": 126.99547336594958
+      "mcap_sum": 16371,
+      "ytd_median": 122.49240121580547,
+      "yoy_median": 113.23893532447217
     },
     {
       "segment": "PCB钻针",
       "count": 1,
-      "mcap_sum": 566,
-      "ytd_median": 102.63157894736841,
-      "yoy_median": 93.51533808227693
+      "mcap_sum": 337,
+      "ytd_median": 17.36842105263159,
+      "yoy_median": 97.79652535149796
     },
     {
       "segment": "电源/散热",
       "count": 5,
-      "mcap_sum": 58345,
-      "ytd_median": 41.590214067278296,
-      "yoy_median": 34.351109495316805
+      "mcap_sum": 46198,
+      "ytd_median": 18.654434250764517,
+      "yoy_median": 54.4601467891969
     },
     {
       "segment": "晶圆代工",
       "count": 3,
-      "mcap_sum": 624705,
-      "ytd_median": 51.61290322580645,
-      "yoy_median": 20.527286974286977
+      "mcap_sum": 544068,
+      "ytd_median": 32.258064516129025,
+      "yoy_median": 41.19547537051023
     },
     {
       "segment": "封测",
       "count": 3,
-      "mcap_sum": 31080,
-      "ytd_median": 44.8943661971831,
-      "yoy_median": 47.12520138680502
+      "mcap_sum": 25785,
+      "ytd_median": 8.450704225352123,
+      "yoy_median": 61.56137554458053
     },
     {
       "segment": "IC设计",
       "count": 5,
-      "mcap_sum": 86989,
-      "ytd_median": 65.28925619834712,
-      "yoy_median": 126.95750136110938
+      "mcap_sum": 72260,
+      "ytd_median": 51.859504132231415,
+      "yoy_median": 118.52059897974972
     },
     {
       "segment": "存储",
       "count": 1,
-      "mcap_sum": 13007,
-      "ytd_median": 95.33678756476685,
-      "yoy_median": 487.72943534104417
+      "mcap_sum": 9885,
+      "ytd_median": 48.445595854922274,
+      "yoy_median": 365.43136084648467
     },
     {
       "segment": "硅片",
       "count": 1,
-      "mcap_sum": 3327,
-      "ytd_median": 55.172413793103445,
-      "yoy_median": 11.190897518901265
+      "mcap_sum": 2593,
+      "ytd_median": 20.935960591133007,
+      "yoy_median": 6.871428250035126
     },
     {
       "segment": "连接器",
       "count": 1,
-      "mcap_sum": 2149,
-      "ytd_median": 47.49034749034748,
-      "yoy_median": 12.464972984688742
+      "mcap_sum": 1587,
+      "ytd_median": 8.880308880308885,
+      "yoy_median": 15.110000511709622
     },
     {
       "segment": "光通信/CPO",
       "count": 1,
-      "mcap_sum": 428,
-      "ytd_median": -17.704918032786885,
-      "yoy_median": 70.35191969737586
+      "mcap_sum": 259,
+      "ytd_median": -50.27322404371585,
+      "yoy_median": 70.95264668367346
     },
     {
       "segment": "半导体设备/检测",
       "count": 1,
-      "mcap_sum": 741,
-      "ytd_median": -15.072933549432744,
-      "yoy_median": -19.313482371953214
+      "mcap_sum": 638,
+      "ytd_median": -26.90437601296597,
+      "yoy_median": -12.722622245109596
     }
   ]
 }
