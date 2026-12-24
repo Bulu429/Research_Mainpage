@@ -1,0 +1,15 @@
+{
+  "id": "GLW_康宁",
+  "code": "GLW",
+  "ticker": "GLW",
+  "name": "康宁",
+  "market": "Overseas",
+  "sector": "光纤与光学材料",
+  "industry_board": "/02_industries/fiber_cable/board.html",
+  "has_custom_board": true,
+  "has_profile": true,
+  "folder_path": "03_companies/Overseas/GLW_康宁",
+  "financials": null,
+  "claims": [],
+  "public_mode": true
+}

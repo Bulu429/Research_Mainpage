@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="./_engine/icon.svg" type="image/svg+xml">
+<title>投研工作站 · 基本面与行情总控台</title>
+<style>
+  :root {
+    --bg: #f6f5f0;
+    --card: #ffffff;
+    --border: #e1dfd7;
+    --ink: #172a3a;
+    --muted: #627282;
+    --accent: #0f6256;
+    --accent-soft: #eaf5f3;
+    --gold: #a16207;
+    --gold-soft: #fef9c3;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font: 14px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 4px rgba(15, 30, 45, 0.04);
+  }
+  .hdr-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 16px 26px 0;
+  }
+  .hdr-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-mark {
+    width: 36px; height: 36px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand-mark svg { width: 36px; height: 36px; display: block; filter: drop-shadow(0 1px 2px rgba(28,53,77,.15)); }
+  .brand h1 { font-size: 21px; font-weight: 800; letter-spacing: -0.3px; }
+  .brand small { display: block; font-size: 12px; color: var(--muted); font-weight: 500; }
+  .hdr-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-review {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 8px 16px; border-radius: 8px;
+    background: #fffbeb; color: #9a3412; border: 1.5px solid #fcd34d;
+    font-weight: 800; font-size: 13px; text-decoration: none;
+    transition: all .15s;
+  }
+  .btn-review:hover { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+  .nav-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .nav-tab {
+    padding: 10px 18px; border: none; background: none;
+    font: 600 13.5px/1.3 inherit; color: var(--muted);
+    border-bottom: 3px solid transparent; cursor: pointer;
+    transition: all .15s;
+  }
+  .nav-tab:hover { color: var(--accent); background: #f3f7f6; border-radius: 7px 7px 0 0; }
+  .nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 800; }
+
+  main { max-width: 1380px; margin: 0 auto; padding: 24px 26px 64px; }
+
+  .arch-banner {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px; margin-bottom: 22px;
+  }
+  .stat-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 18px; cursor: pointer; transition: border-color .15s, transform .12s;
+  }
+  .stat-box:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .stat-box b { display: block; font-size: 24px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stat-box span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+  .sec-hd {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin: 22px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .sec-hd h2 { font-size: 17px; font-weight: 800; }
+  .sec-hd small { color: var(--muted); font-size: 12.5px; }
+
+  .card-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 11px;
+    padding: 18px 20px; text-decoration: none; color: inherit;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: all .15s;
+  }
+  .card:hover { border-color: var(--accent); box-shadow: 0 6px 18px rgba(15, 98, 86, 0.08); transform: translateY(-2px); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .pill { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .pill-blue { background: var(--blue-soft); color: var(--blue); }
+  .pill-gold { background: var(--gold-soft); color: var(--gold); }
+  .card h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
+  .card p { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 12px; }
+  .card-foot { font-size: 12px; color: #526577; display: flex; justify-content: space-between; border-top: 1px dashed #eaeeef; padding-top: 9px; }
+
+  .filter-bar {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 18px; margin-bottom: 16px;
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+  }
+  .filter-bar input, .filter-bar select {
+    padding: 7px 12px; border: 1px solid #cfd8df; border-radius: 7px;
+    font: inherit; background: #fff;
+  }
+  .filter-bar input { flex: 1; min-width: 240px; }
+  .chip-btn {
+    padding: 6px 13px; border-radius: 7px; border: 1px solid #d5dde3;
+    background: #f8fafb; color: #475b6d; font-weight: 600; font-size: 12.5px; cursor: pointer;
+  }
+  .chip-btn.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+  th { background: #f2f5f7; color: #475b6d; text-align: left; padding: 10px 14px; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+  td { padding: 10px 14px; border-bottom: 1px solid #eef2f5; font-size: 13.5px; }
+  tr:hover td { background: #f7fbfa; }
+  td a { color: var(--accent); font-weight: 700; text-decoration: none; }
+  td a:hover { text-decoration: underline; }
+
+  .search-hit { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px 18px; margin-bottom: 10px; }
+  .search-hit h4 { font-size: 15px; margin-bottom: 4px; color: var(--accent); cursor: pointer; }
+  .search-hit aside { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .search-hit p { font-size: 13px; color: #2b3e50; }
+  mark { background: #fde047; padding: 0 2px; border-radius: 2px; }
+  dialog { width: min(940px, 95vw); border: 1px solid var(--border); border-radius: 12px; padding: 0; box-shadow: 0 20px 50px rgba(0,0,0,.18); }
+  dialog::backdrop { background: rgba(15,30,45,.38); }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-inner">
+    <div class="hdr-top">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+            <rect width="128" height="128" rx="26" fill="#1c354d"/>
+            <rect x="13" y="13" width="102" height="102" rx="18" fill="none" stroke="#d8be8a" stroke-opacity="0.45" stroke-width="3"/>
+            <path d="M36 86 L54 66 L68 76 L92 44" fill="none" stroke="#e5cfa0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="92" cy="44" r="6.5" fill="#e5cfa0"/>
+          </svg>
+        </div>
+        <div>
+          <h1>投研工作站 <small id="brand-sub">原位直连 · 一司一夹 · 一行一夹 · 自动跨看板更新</small></h1>
+        </div>
+      </div>
+      <div class="hdr-actions">
+        <a class="btn-review" href="javascript:void(0)" title="私有研究底稿与审核台仅在本地工作站保留" style="opacity:.65;cursor:not-allowed" id="review-entry">📥 新资料拆解审核台</a>
+      </div>
+    </div>
+    <nav class="nav-tabs" id="main-nav">
+      <button class="nav-tab active" data-tab="industries">🏭 基本面 · 行业看板</button>
+      <button class="nav-tab" data-tab="companies">🏢 基本面 · 公司库 (一司一夹)</button>
+      <button class="nav-tab" data-tab="reports">📑 基本面 · 研究报告</button>
+      <button class="nav-tab" data-tab="market">📈 行情 / 技术类</button>
+      <button class="nav-tab" data-tab="search">🔍 全库文本与指标检索</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="arch-banner" id="top-stats"></div>
+  <div id="tab-view">正在加载工作站目录…</div>
+</main>
+
+<dialog id="doc-reader">
+  <div style="padding:14px 20px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;background:#f8fafc;position:sticky;top:0">
+    <strong id="rd-title">文档阅读</strong>
+    <button onclick="document.getElementById('doc-reader').close()" style="padding:4px 12px;border:1px solid #cbd5e1;background:#fff;border-radius:6px;cursor:pointer">关闭</button>
+  </div>
+  <pre id="rd-body" style="padding:20px;white-space:pre-wrap;word-break:break-word;font:13.5px/1.85 'Microsoft YaHei',sans-serif;max-height:75vh;overflow-y:auto;background:#fff"></pre>
+</dialog>
+
+<script>
+let CAT = null;
+let curTab = 'industries';
+let coMarket = 'ALL';
+let coCustomOnly = false;
+let coSector = '';
+let coQ = '';
+
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const toUrl = u => (u && u.startsWith('/')) ? ('.' + u) : (u || '#');
+let PUB_INDEX = null;
+
+async function init() {
+  const res = await fetch('./_engine/station_catalog.json?t=' + Date.now());
+  CAT = await res.json();
+  if (CAT.public_mode) {
+    const revBtn = document.getElementById('review-entry');
+    if (revBtn) revBtn.style.display = 'none';
+    const sub = document.getElementById('brand-sub');
+    if (sub) sub.textContent = '科技产业基本面看板 · 精编公司深度 · 专题研究 · 行情与技术面监控';
+    const coNav = document.querySelector('.nav-tab[data-tab="companies"]');
+    if (coNav) coNav.textContent = '🏢 基本面 · 精编公司看板';
+    const sNav = document.querySelector('.nav-tab[data-tab="search"]');
+    if (sNav) sNav.textContent = '🔍 看板全局检索';
+  } else {
+    try {
+      const st = await (await fetch('./api/ledger/summary')).json();
+      if (st && st.pending_batches > 0) {
+        document.getElementById('review-entry').textContent = `📥 新资料拆解审核台 (${st.pending_batches} 批待审)`;
+      }
+    } catch {}
+  }
+  renderStats();
+  const h = location.hash.replace('#', '');
+  if (['industries','companies','reports','market','search'].includes(h)) curTab = h;
+  switchTab(curTab);
+}
+
+function renderStats() {
+  const c = CAT.counts;
+  const boxes = CAT.public_mode ? [
+    [c.industries, '核心行业看板', 'industries'],
+    [c.companies_custom_boards, '深度定制公司看板', 'companies'],
+    [c.reports, '深度专题研究报告', 'reports'],
+    [c.market, '行情 / 技术面 / 策略看板', 'market']
+  ] : [
+    [c.industries, '核心行业看板 (一行一夹)', 'industries'],
+    [c.companies_overseas + ' + ' + c.companies_cn_hk, `公司文件夹 (含 ${c.companies_custom_boards} 个深度定制页)`, 'companies'],
+    [c.reports, '深度专题与周期复盘报告', 'reports'],
+    [c.market, '行情 / 技术面 / 仓位看板', 'market'],
+    [c.inbox_files, '00_inbox 收件箱待处理材料', 'review']
+  ];
+  document.getElementById('top-stats').innerHTML = boxes.map(([val, lbl, tgt]) =>
+    `<div class="stat-box" onclick="${tgt==='review'?"location.href="javascript:void(0)" title="私有研究底稿与审核台仅在本地工作站保留" style="opacity:.65;cursor:not-allowed"":`switchTab('${tgt}')`}"><b>${esc(val)}</b><span>${esc(lbl)} ↗</span></div>`
+  ).join('');
+}
+
+function switchTab(t) {
+  curTab = t;
+  history.replaceState(null, '', '#' + t);
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+  if (t === 'industries') renderIndustries();
+  else if (t === 'companies') renderCompanies();
+  else if (t === 'reports') renderReports();
+  else if (t === 'market') renderMarket();
+  else if (t === 'search') renderSearch();
+}
+
+document.querySelectorAll('.nav-tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+function renderIndustries() {
+  const items = CAT.industries;
+  const hdrTitle = CAT.public_mode ? '🏭 行业研究看板' : '🏭 行业研究看板（一行一夹：看板 + docs/行业资料 + tables/行业底表）';
+  document.getElementById('tab-view').innerHTML = `
+    <div class="sec-hd"><h2>${hdrTitle}</h2><small>共 ${items.length} 个核心行业研究专题</small></div>
+    <div class="card-grid">
+      ${items.map(x => `
+        <a class="card" href="${esc(toUrl(x.url))}">
+          <div>
+            <div class="card-top"><span class="pill">${esc(x.tag)}</span><small style="color:var(--muted)">${x.tabs_count > 1 ? x.tabs_count + ' 个子视图合一' : '单页看板'}</small></div>
+            <h3>${esc(x.title)}</h3>
+            <p>${esc(x.desc)}</p>
+          </div>
+          <div class="card-foot">
+            ${CAT.public_mode ? `<span>进入行业看板 ↗</span><span>${esc(x.tag)}</span>` : `<span>📄 ${x.docs_count} 份行业资料</span><span>📊 ${x.tables_count} 份数据底表</span>`}
+          </div>
+        </a>
+      `).join('')}
+    </div>`;
+}
+
+function renderCompanies() {
+  const sectors = [...new Set(CAT.companies.filter(c => coMarket === 'ALL' || c.market === coMarket).map(c => c.sector))].sort();
+  const hdrTitle = CAT.public_mode ? '🏢 精编公司深度看板' : '🏢 公司库（一司一夹：一个公司一页看板 + docs/文字纪要 + tables/财务模型）';
+  document.getElementById('tab-view').innerHTML = `
+    <div class="sec-hd"><h2>${hdrTitle}</h2><small>${CAT.public_mode ? '点击任意公司进入其深度研究看板' : '点击任意公司直接进入其专属看板与原文阅读页'}</small></div>
+    <div class="filter-bar">
+      <button class="chip-btn ${coMarket==='ALL'?'on':''}" onclick="coMarket='ALL';coSector='';renderCompanies()">全部 (${CAT.counts.companies_total})</button>
+      <button class="chip-btn ${coMarket==='Overseas'?'on':''}" onclick="coMarket='Overseas';coSector='';renderCompanies()">海外/美股科技 (${CAT.counts.companies_overseas})</button>
+      ${CAT.counts.companies_cn_hk > 0 ? `<button class="chip-btn ${coMarket==='CN_HK'?'on':''}" onclick="coMarket='CN_HK';coSector='';renderCompanies()">A股/港股产业链 (${CAT.counts.companies_cn_hk})</button>` : ''}
+      ${CAT.public_mode ? '' : `<button class="chip-btn ${coCustomOnly?'on':''}" onclick="coCustomOnly=!coCustomOnly;filterCompanyTable()">⭐ 仅看深度定制看板 (${CAT.counts.companies_custom_boards})</button>`}
+      <select id="co-sec-sel" onchange="coSector=this.value;filterCompanyTable()">
+        <option value="">全部细分赛道</option>
+        ${sectors.map(s => `<option value="${esc(s)}" ${s===coSector?'selected':''}>${esc(s)}</option>`).join('')}
+      </select>
+      <input id="co-q-inp" placeholder="搜索代码 / 公司名称 / 赛道（如 NVDA、AMD、TSM、AVGO）" value="${esc(coQ)}" oninput="coQ=this.value;filterCompanyTable()">
+    </div>
+    <div id="co-table-box"></div>`;
+  filterCompanyTable();
+}
+
+function filterCompanyTable(limit = 200) {
+  const q = coQ.trim().toLowerCase();
+  const list = CAT.companies.filter(c =>
+    (coMarket === 'ALL' || c.market === coMarket) &&
+    (!coCustomOnly || c.has_custom_board) &&
+    (!coSector || c.sector === coSector) &&
+    (!q || `${c.code} ${c.ticker} ${c.name} ${c.sector}`.toLowerCase().includes(q))
+  ).sort((a, b) => (Number(b.has_custom_board) - Number(a.has_custom_board)) || (b.latest_date || '').localeCompare(a.latest_date || '') || ((b.docs_count||0) - (a.docs_count||0)));
+
+  if (CAT.public_mode) {
+    document.getElementById('co-table-box').innerHTML = `
+      <div class="card-grid">
+        ${list.map(c => `
+          <a class="card" href="${esc(toUrl(c.url))}">
+            <div>
+              <div class="card-top"><span class="pill pill-blue">${esc(c.code)}</span><span class="pill pill-gold">⭐ 深度定制看板</span></div>
+              <h3>${esc(c.name)}</h3>
+              <p>${esc(c.sector || '全球科技核心覆盖')}</p>
+            </div>
+            <div class="card-foot"><span>打开公司看板 ↗</span><span>${c.market==='Overseas'?'海外科技':'A/H股'}</span></div>
+          </a>
+        `).join('')}
+      </div>`;
+    return;
+  }
+
+  document.getElementById('co-table-box').innerHTML = `
+    <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted)">匹配 <b>${list.length}</b> 家公司文件夹${list.length > limit ? `（当前显示前 ${limit} 家）` : ''}</p>
+    <table>
+      <thead><tr><th>公司名称 / 代码</th><th>市场</th><th>所属赛道</th><th>看板类型</th><th>文字资料 (docs/)</th><th>数据表格 (tables/)</th><th>最新资料日期</th><th>物理文件夹路径</th></tr></thead>
+      <tbody>
+        ${list.slice(0, limit).map(c => `
+          <tr>
+            <td><a href="${esc(toUrl(c.url))}">${esc(c.name)}</a> <small style="color:var(--muted)">${esc(c.code)}</small></td>
+            <td>${c.market==='Overseas'?'<span class="pill pill-blue">海外</span>':'<span class="pill">A/H股</span>'}</td>
+            <td>${esc(c.sector)}</td>
+            <td>${c.has_custom_board?'<span class="pill pill-gold">⭐ 深度定制看板</span>':'<span style="color:var(--muted);font-size:12px">标准联动页</span>'}</td>
+            <td><b>${c.docs_count}</b> 篇</td>
+            <td><b>${c.tables_count}</b> 表</td>
+            <td>${esc(c.latest_date || '—')}</td>
+            <td><code style="font-size:11.5px;color:#64748b">${esc(c.folder)}</code></td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>` + (list.length > limit ? `<div style="text-align:center;margin-top:14px"><button class="chip-btn on" onclick="filterCompanyTable(${limit + 300})">展开全部剩余 (${list.length - limit} 家)</button></div>` : '');
+}
+
+function renderReports() {
+  const groups = [...new Set(CAT.reports.map(r => r.group))];
+  document.getElementById('tab-view').innerHTML = groups.map(g => `
+    <div class="sec-hd"><h2>📑 ${esc(g)}</h2></div>
+    <div class="card-grid">
+      ${CAT.reports.filter(r => r.group === g).map(r => `
+        <a class="card" href="${esc(toUrl(r.url))}">
+          <div>
+            <div class="card-top"><span class="pill pill-gold">${esc(r.date)}</span></div>
+            <h3>${esc(r.title)}</h3>
+            <p>${esc(r.desc)}</p>
+          </div>
+          <div class="card-foot"><span>进入专题报告 ↗</span><span>专题研究</span></div>
+        </a>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function renderMarket() {
+  document.getElementById('tab-view').innerHTML = `
+    <div class="sec-hd"><h2>📈 行情 / 技术面 / 策略监控</h2><small>共 ${CAT.market.length} 个监控模块</small></div>
+    <div class="card-grid">
+      ${CAT.market.map(m => `
+        <a class="card" href="${esc(toUrl(m.url))}">
+          <div>
+            <div class="card-top"><span class="pill pill-blue">${esc(m.tag)}</span></div>
+            <h3>${esc(m.title)}</h3>
+            <p>${esc(m.desc)}</p>
+          </div>
+          <div class="card-foot"><span>打开监控看板 ↗</span><span>${esc(m.tag)}</span></div>
+        </a>
+      `).join('')}
+    </div>`;
+}
+
+function renderSearch() {
+  const subTxt = CAT.public_mode ? '跨全部已发布行业看板、精编公司页、专题报告与行情看板纯前端即时检索' : '跨 02_industries 与 03_companies 毫秒级全文检索';
+  const hintTxt = CAT.public_mode ? '输入关键词回车即时检索全站公开看板内容（如：CoWoS、HBM、光模块、CapEx、NVDA）。' : '输入关键词回车检索全库纪要、底稿与账本事实（需启动本地工作站服务 127.0.0.1:18765）。';
+  document.getElementById('tab-view').innerHTML = `
+    <div class="sec-hd"><h2>🔍 ${CAT.public_mode ? '全站公开看板内容检索' : '全库文本资料与已入账指标检索'}</h2><small>${subTxt}</small></div>
+    <form class="filter-bar" onsubmit="doSearch();return false">
+      <input id="sq" placeholder="输入多个关键词（空格分隔），例如：CoWoS Rubin / HBM 现金流 / 光模块 1.6T / CapEx" autofocus>
+      <button class="chip-btn on" type="submit">立即检索</button>
+    </form>
+    <div id="search-results"><p style="color:var(--muted);font-size:13px">${hintTxt}</p></div>`;
+}
+
+async function doSearch() {
+  const q = document.getElementById('sq').value.trim();
+  const box = document.getElementById('search-results');
+  if (!q) return;
+  box.innerHTML = '正在检索…';
+  const terms = q.split(/\s+/).filter(Boolean);
+  const hl = txt => {
+    let s = esc(txt);
+    terms.forEach(t => {
+      const rx = new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+      s = s.replace(rx, '<mark>$&</mark>');
+    });
+    return s;
+  };
+  if (CAT.public_mode) {
+    try {
+      if (!PUB_INDEX) {
+        PUB_INDEX = await (await fetch('./_engine/public_search.json')).json();
+      }
+      const lowerTerms = terms.map(t => t.toLowerCase());
+      const hits = [];
+      for (const doc of PUB_INDEX) {
+        const hay = (doc.title + ' ' + doc.category + ' ' + doc.text).toLowerCase();
+        if (lowerTerms.every(t => hay.includes(t))) {
+          const idx = doc.text.toLowerCase().indexOf(lowerTerms[0]);
+          const start = Math.max(0, idx - 60);
+          const snippet = (start > 0 ? '…' : '') + doc.text.slice(start, start + 180) + (start + 180 < doc.text.length ? '…' : '');
+          hits.push({ ...doc, snippet });
+        }
+      }
+      box.innerHTML = `<p style="margin-bottom:12px;color:var(--muted)">共命中 <b>${hits.length}</b> 个公开看板页面</p>` +
+        hits.slice(0, 60).map(h => `
+          <div class="search-hit">
+            <aside><span class="pill" style="margin-right:6px">${esc(h.category)}</span></aside>
+            <h4><a href="${esc(toUrl(h.url))}" style="color:var(--accent);text-decoration:none">📊 ${hl(h.title)} ↗</a></h4>
+            <p>${hl(h.snippet)}</p>
+          </div>
+        `).join('');
+    } catch (e) {
+      box.innerHTML = `<p style="color:#b91c1c">静态检索索引加载失败：${esc(e.message)}</p>`;
+    }
+    return;
+  }
+  try {
+    const res = await fetch('./api/search?q=' + encodeURIComponent(q));
+    const data = await res.json();
+    box.innerHTML = `<p style="margin-bottom:12px;color:var(--muted)">共命中 <b>${data.total}</b> 篇研究文档（显示前 ${data.hits.length} 篇）</p>` +
+      data.hits.map(h => `
+        <div class="search-hit">
+          <aside>${esc(h.date || '无日期')} · <code>${esc(h.path)}</code> ${h.board_url ? `· <a href="${esc(toUrl(h.board_url))}" style="color:var(--accent);font-weight:700">打开所属看板 ↗</a>` : ''}</aside>
+          <h4 onclick="openDoc('./${h.path.split('/').map(encodeURIComponent).join('/')}', '${esc(h.title).replace(/'/g,"\\'")}', '${esc(q).replace(/'/g,"\\'")}')">📄 ${hl(h.title)}</h4>
+          <p>${hl(h.snippet)}</p>
+        </div>
+      `).join('');
+  } catch (e) {
+    box.innerHTML = `<p style="color:#b91c1c">检索接口不可达，请运行 <code>打开投研工作站.cmd</code> 启动本地服务。</p>`;
+  }
+}
+
+async function openDoc(url, title, q) {
+  const dlg = document.getElementById('doc-reader');
+  document.getElementById('rd-title').textContent = title;
+  const body = document.getElementById('rd-body');
+  body.textContent = '加载中…';
+  dlg.showModal();
+  const txt = await (await fetch(url)).text();
+  let s = esc(txt);
+  q.split(/\s+/).filter(Boolean).forEach(t => {
+    s = s.replace(new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '<mark>$&</mark>');
+  });
+  body.innerHTML = s;
+  const firstMark = body.querySelector('mark');
+  if (firstMark) firstMark.scrollIntoView({ block: 'center' });
+}
+
+init();
+</script>
+</body>
+</html>

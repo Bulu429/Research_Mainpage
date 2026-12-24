@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tokenomics Calculator｜推理与算力回报</title>
+<style>
+:root{color-scheme:light;--ink:#162e2a;--muted:#4f6860;--green:#12684f;--line:#d6e4dd;--bg:#eef4f0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'Segoe UI','Microsoft YaHei',sans-serif}header{background:#13372e;color:#f7fcf8}main,header>div{max-width:1180px;margin:auto;padding:24px clamp(15px,4vw,44px)}header>div{padding-block:34px}h1{margin:3px 0;font-size:clamp(30px,5vw,52px);line-height:1.2}h2,h3,p{margin:0 0 10px}header p{color:#d7ebe1;margin-top:10px}nav{display:flex;flex-wrap:wrap;gap:14px}a{color:var(--green)}header a{color:#ceefba}section{margin-bottom:26px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:17px}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 13px}label{display:block;font-size:13px;font-weight:600}input,select,button{font:inherit;color:inherit;border:1px solid #9db5aa;border-radius:7px;background:#f9fcfa;padding:5px 7px;min-height:34px}input,select{display:block;width:100%}input[aria-invalid=true]{border-color:#a92c2c}button{cursor:pointer;margin:0 4px 7px 0}button:hover{background:#d9ecdc}small,.muted{color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.metric{background:#e5f4e9;padding:9px;border-radius:8px;overflow-wrap:anywhere}.metric b{display:block;color:var(--green);font-size:clamp(17px,2.4vw,25px);line-height:1.3}.metric span{font-size:12px}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}td:first-child,th:first-child{text-align:left}.notice{color:#823d20;min-height:1.6em}summary{cursor:pointer;font-weight:600}.note{border-left:3px solid #41866b;padding-left:10px;margin-block:10px}footer{border-top:1px solid var(--line);padding:14px 0}@media(max-width:750px){.grid{grid-template-columns:1fr}}@media(max-width:400px){.metrics{grid-template-columns:1fr 1fr}}
+</style><style>
+[hidden]{display:none!important}.page-tabs{display:flex;gap:8px;margin:0 0 20px}.page-tabs button{margin:0;font-weight:650;padding:7px 14px}.page-tabs [aria-selected=true]{background:var(--green);color:white;border-color:var(--green)}.research-report{padding:clamp(17px,4vw,38px)}.research-report h3{margin-top:24px}.research-report blockquote{margin:14px 0;padding:12px 15px;background:#e5f4e9;border-left:3px solid var(--green)}.research-report blockquote p{margin:0}.research-report table{margin-bottom:12px}.research-report th,.research-report td{white-space:normal}
+.research-report p{font-size:.875rem;line-height:1.65;color:var(--muted)}
+.research-report p strong{color:var(--ink)}
+.research-report .table{margin:14px 0 19px;border:1px solid #c5dacf;border-radius:10px;background:#fff}
+.research-report .table table{margin:0;font-size:.95rem;line-height:1.5}
+.research-report .table th,.research-report .table td{padding:9px 12px;vertical-align:top}
+.research-report .table thead th{background:#d8ebdf;color:#143d31}
+.research-report .table tbody tr:nth-child(even){background:#f1f7f3}
+.research-report .table tbody tr:last-child>*{border-bottom:0}
+.research-report .table tbody strong{color:#105b44}.research-report .gw-comparison table{min-width:670px}.gw-comparison th:nth-child(3),.gw-comparison td:nth-child(3),.gw-comparison th:nth-child(4),.gw-comparison td:nth-child(4){background:#e0efe5;font-weight:650;white-space:nowrap}.research-report .gw-comparison th:last-child,.research-report .gw-comparison td:last-child{text-align:left}
+.research-report p.report-source{font-size:.78rem}
+@media(max-width:500px){.research-report .table th,.research-report .table td{padding:7px 8px}}
+.research-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px;padding:0;list-style:none}.research-flow li{position:relative;background:#e5f4e9;padding:12px;border-radius:8px}.research-flow li+li::before{content:'→';position:absolute;left:-17px;top:36%;color:var(--green)}.research-flow strong,.research-flow small{display:block}.research-flow strong{color:var(--green);font-size:clamp(17px,2.5vw,27px)}@media(max-width:750px){.research-flow{grid-template-columns:1fr;gap:18px}.research-flow li+li::before{content:'↓';left:16px;top:-20px}}
+</style><style>
+.split-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:14px 0}.split-controls label{padding:8px 10px;border:1px solid var(--line);border-radius:8px}.split-controls output{display:block;color:var(--green);font-weight:700}.split-controls input{width:100%;padding:0;border:0;accent-color:var(--green)}
+.split-map{display:grid;grid-template-columns:1fr minmax(152px,.83fr) 1fr;grid-template-areas:". invest ." "branches branches branches" "terminal . dep" "sales-arrow . dep-arrow" "model transfer cloud" "keep-arrow . ." "keep . .";gap:7px 12px;align-items:center;padding:13px;background:#f1f7f3;border-radius:12px}.split-box{display:flex;flex-direction:column;border:1px solid #c5dacf;padding:9px 12px;border-radius:8px;background:white;text-align:center}.split-box strong{font-size:1.65rem;color:var(--green);line-height:1.25;font-variant-numeric:tabular-nums}.split-down,.split-transfer{text-align:center;color:var(--green)}.split-down span{font-size:.8rem}.split-transfer{font-size:.85rem}.split-transfer div+div{margin-top:6px}.split-invest{grid-area:invest}.split-branches{grid-area:branches;color:var(--green)}.split-branches svg{display:block;width:100%;height:clamp(36px,8vw,75px)}.split-terminal{grid-area:terminal}.split-sales-arrow{grid-area:sales-arrow}.split-model{grid-area:model}.split-cloud{grid-area:cloud}.split-transfer{grid-area:transfer}.split-keep-arrow{grid-area:keep-arrow}.split-dep-arrow{grid-area:dep-arrow}.split-keep{grid-area:keep}.split-dep{grid-area:dep}
+@media(max-width:660px){.split-map{grid-template-columns:minmax(0,1fr) minmax(54px,.65fr) minmax(0,1fr);gap:5px 4px;padding:7px}.split-box{padding:6px 3px;font-size:.75rem;overflow-wrap:anywhere}.split-box strong{font-size:clamp(.95rem,4vw,1.3rem)}.split-transfer,.split-down span{font-size:.7rem}.split-invest{grid-column:1/-1;justify-self:center;min-width:110px}}
+
+.split-transfer .split-payment{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1px 6px;padding:7px 16px 7px 8px;margin-right:8px;border-radius:5px 0 0 5px;background:#f5ddaa;color:#533810;text-align:left}
+.split-transfer .split-payment::after{content:"";position:absolute;left:100%;top:0;width:8px;height:100%;background:inherit;clip-path:polygon(0 0,100% 50%,0 100%)}
+.split-transfer .split-payment-channel{background:#f9ebcd}
+.split-payment strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:660px){.split-transfer .split-payment-label{display:inline}.split-transfer .split-payment{padding:4px 3px;overflow-wrap:anywhere}}
+</style><style>.research-report .research-chapter{margin-top:28px;padding-top:17px;border-top:1px solid var(--line)}.research-report .research-chapter:last-child{margin-bottom:0}.research-report .research-chapter h2{color:var(--green);font-size:1.35rem}.research-report .research-subtitle{font-size:1rem}</style></head><body>
+<header><div><small style="color:#ceefba">推理经济性 · 2026.11.18</small><h1>Tokenomics Calculator</h1><p>从 API 价格和实际吞吐反推部署需求，再看自建、云租和算力供应商的资本回报。</p><nav><a href="#inputs">输入参数</a><a href="#result">推理账</a><a href="#capital">资本回报</a><a href="#sources">数据来源</a><a href="../board.html">旧版计算器</a><a href="../../../工作站.html">← 总看板</a></nav></div></header>
+<main><div class="page-tabs" role="tablist" aria-label="Tokenomics">
+<button id="calculator-tab" role="tab" aria-selected="true" aria-controls="calculator-panel">计算器</button>
+<button id="research-tab" role="tab" aria-selected="false" aria-controls="research-panel" tabindex="-1">Anthropic CapEx 回本</button>
+</div><div id="calculator-panel" role="tabpanel" aria-labelledby="calculator-tab" tabindex="0"><section id="inputs"><h2>价格、负载与部署</h2><div class="grid">
+<div class="panel"><h3>API 价格与请求结构</h3><label>API 报价模板<select id="model"></select></label><p id="priceNote" class="muted"></p><div id="price" class="controls"></div><p class="note"><small>缓存读取与写入分别计价，比例按输入 Token。推理输出包含计费的思考 Token。实际收入折扣用于把公开报价换算为实现价格。</small></p><div id="workload"></div><div id="load" class="controls"></div></div>
+<div class="panel"><h3>加速器与吞吐</h3><label>硬件规格模板<select id="gpu"></select></label><p id="gpuNote" class="muted"></p><div id="hardware" class="controls"></div><p class="note"><small>吞吐填入单个部署单元（节点、机架或副本）在相应上下文、并发和延迟约束下的容量。默认是示意假设。价格模板只加载 API 费率，闭源模型的硬件需求需另填实测或可比负载。</small></p><details><summary>显存检查（可选）</summary><div id="memory" class="controls"></div><p id="memoryResult"></p></details></div></div></section>
+<section id="result"><h2>推理单位经济性</h2><div class="panel"><p class="notice" id="warning" role="status"></p><div class="metrics" id="highlights" aria-live="polite"></div><div class="table" id="comparison"></div><details><summary>计算口径</summary><p>先按每请求实现收入反推年请求量，再按实例容量向上取整。合成吞吐用预填充与解码耗时相加，用户可用端到端请求速率覆盖。缓存命中对计价与对预填充的计算复用分别输入。自建 TCO 计折旧、电力和其他现金运维，云租按租约的计费时长，全时保留与按用量租可分测。毛利为仅扣推理成本的贡献率，其他营业成本与训练另计。</p></details></div></section>
+<section id="capital"><h2>算力供应商如何回收资本？</h2><div class="grid"><div class="panel"><h3>自建项目回报与偿债</h3><div id="finance" class="controls"></div><div id="project" aria-live="polite"></div><p class="muted">采用项目可收取的租价与供应商有效计费率。忽略税、营运资金、建设期及再投资。项目门槛含要求回报，DSCR 单独扣年度本息。</p></div>
+<div class="panel"><h3>行业 CapEx → 大模型 ARR</h3><div id="macro" class="controls"></div><div id="industry" aria-live="polite"></div><p class="muted">行业模型沿用上一版的资产回报框架。训练、模型推理、自用搜索与广告及其他云负载按归因份额分配。推理部署的 GPU 数量仅对应上方输入的 API 负载。供应链转租及平台分销合并时按一笔底层资产和一笔终端需求计。</p></div></div>
+<div class="panel" style="margin-top:12px"><h3>CSP 与 neocloud 财报参照</h3><div class="table"><table><thead><tr><th>公司</th><th>披露</th><th>模型含义</th></tr></thead><tbody>
+<tr><td><a href="https://www.microsoft.com/en-us/Investor/events/fy-2027/earnings-fy-2027-q1">微软 FY27 Q1</a></td><td>CapEx 452 亿美元；约 75% 短寿命资产</td><td>现金 PP&E 与含租赁 CapEx 口径有别</td></tr>
+<tr><td><a href="https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/">Alphabet 26Q3</a></td><td>Google Cloud 收入 307 亿美元</td><td>外售云收入与自用 AI 增量利润分别估计</td></tr>
+<tr><td><a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/">CoreWeave 26Q3</a></td><td>经调 EBITDA 率 62%；净利息 8.46 亿美元</td><td>高 EBITDA 仍需检验折旧、利息和交付</td></tr>
+<tr><td><a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm">Nebius 26Q3</a></td><td>现金购建资产 73.0 亿美元；经营现金流 −2.73 亿美元</td><td>区分预收现金、交付与收入确认</td></tr></tbody></table></div></div></section>
+<footer id="sources"><h2>可用报价与硬件来源</h2><div class="table" id="sourcePrices"></div><div class="table" id="sourceGpu"></div><p class="muted">快照为公开报价，合同折扣、地区差异、缓存存储、工具、跨区流量、税费与训练成本单独处理。硬件采购价、功耗、利用率与吞吐默认值均为示意假设。</p></footer></div><div id="research-panel" role="tabpanel" aria-labelledby="research-tab" tabindex="0" hidden><article class="panel research-report"><h2>AI CapEx 如何回本？</h2><p class="research-subtitle">从算力出租到 Claude 收入</p><p><strong>2026 年 11 月 18 日 · 以 Anthropic 11 月 17 日 S‑1/A 为主 · 全文金额以美元计</strong></p><section class="research-chapter"><h2>1. 算力供给与云厂商回报</h2><section id="capex-to-gw"><h3>1.1 CapEx 如何转化为 IT GW 和算力收入？</h3>
+<p><strong>按 IREN × 微软的 GB300 项目等比放大，1 万亿美元全口径 CapEx 对应约 22–23 GW 关键 IT 负载。全部交付后，算力服务年收入约 2,156–2,256 亿美元，中值 2,205 亿美元。</strong> 这是全部资产用于对外出租、按同类长约变现的情景。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>IREN Horizon 1–4</th>
+<th>项目披露与计算</th>
+<th style="text-align: right;">每 IT GW</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可承载的关键 IT 负载</td>
+<td>四期合计 200 MW，园区的 750 MW 属于更广的供电范围</td>
+<td style="text-align: right;">分母 0.2 GW</td>
+</tr>
+<tr>
+<td>GPU 与配套设备</td>
+<td>Dell 采购约 58 亿美元</td>
+<td style="text-align: right;">290 亿美元</td>
+</tr>
+<tr>
+<td>液冷机房及配套</td>
+<td>IREN 原估每 IT MW 1,400–1,600 万美元，含基建、高密部署和赶工。200 MW 合计 28–32 亿美元</td>
+<td style="text-align: right;">140–160 亿美元</td>
+</tr>
+<tr>
+<td><strong>全口径 CapEx</strong></td>
+<td>两项合计约 86–90 亿美元，属于项目估算</td>
+<td style="text-align: right;"><strong>430–450 亿美元</strong></td>
+</tr>
+<tr>
+<td><strong>算力服务年收入</strong></td>
+<td>微软合同 97 亿美元，平均五年。简单年均 19.4 亿美元</td>
+<td style="text-align: right;"><strong>97 亿美元／年</strong></td>
+</tr>
+<tr>
+<td><strong>1 万亿美元等比放大</strong></td>
+<td>10,000 亿 ÷ 单位 CapEx，再乘每 GW 年收入</td>
+<td style="text-align: right;"><strong>22.2–23.3 GW → 2,156–2,256 亿美元／年</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>IREN 26Q3 披露 Horizon 1 已交付微软，Horizon 2–4 仍处于后期施工。表中为全项目投产后的合同年均值。实际确认收入取决于各批次投产、验收与条款。机房估算与设备采购额直接相加，可能存在边界差异，最终以完工造价为准。微软约 20% 的合同预付款已含在合同总额里。<br/>
+来源 <a href="https://iren.gcs-web.com/news-releases/news-release-details/iren-secures-97bn-ai-cloud-contract-microsoft">微软合同公告</a> · <a href="https://iren.gcs-web.com/static-files/a421bb34-0156-4687-be7d-19f53a5236e5">IREN 建设成本估算</a> · <a href="https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm">IREN FY27 Q1 业绩</a></p>
+<h4>每 1 GW 的 CapEx 与年收入横向对比</h4>
+<p><strong>金额统一为亿美元。</strong> 算力服务含计算设备和服务，机房托管主要租出上电后的设施，两个业务的单位收入分别看。表中「—」表示无法从公开披露配对到同一批 GW。合同年均按总价除以期限估算。</p>
+<div class="table gw-comparison"><table>
+<thead>
+<tr>
+<th>业务／项目</th>
+<th style="text-align: right;">披露容量（GW）</th>
+<th style="text-align: right;">CapEx／GW</th>
+<th style="text-align: right;">年收入／GW</th>
+<th>口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>算力服务 · <a href="https://iren.gcs-web.com/news-releases/news-release-details/iren-secures-97bn-ai-cloud-contract-microsoft">IREN × 微软 Horizon 1–4</a></td>
+<td style="text-align: right;">0.20 IT</td>
+<td style="text-align: right;"><strong>430–450</strong></td>
+<td style="text-align: right;"><strong>97</strong></td>
+<td>同项目配对，86–90 亿投入、97 亿／五年</td>
+</tr>
+<tr>
+<td>算力服务 · <a href="https://irisenergy.gcs-web.com/news-releases/news-release-details/iren-secures-34bn-ai-cloud-contract-nvidia">IREN × NVIDIA Childress</a></td>
+<td style="text-align: right;">约 0.06 既有机房</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">约 113</td>
+<td>34 亿／五年；既有设施</td>
+</tr>
+<tr>
+<td>算力服务 · <a href="https://www.sec.gov/Archives/edgar/data/2021728/000162828026073494/cbrs-20260930.htm">Cerebras × OpenAI</a></td>
+<td style="text-align: right;">0.75 推理容量</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">&gt;53（五年摊算）</td>
+<td>&gt;200 亿合同量级；五年为披露的最长延展期，分期交付</td>
+</tr>
+<tr>
+<td>算力服务 · <a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Second-Quarter-2026-Results/default.aspx">CoreWeave 26Q2</a></td>
+<td style="text-align: right;">1.50 active</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">约 69</td>
+<td>实际季度收入 × 4／期末电力</td>
+</tr>
+<tr>
+<td>算力服务 · <a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/">CoreWeave 26Q3</a></td>
+<td style="text-align: right;">&gt;1.70 active</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">≤86</td>
+<td>实际季度收入 × 4／期末电力</td>
+</tr>
+<tr>
+<td>算力服务 · <a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/">CoreWeave 年末指引</a></td>
+<td style="text-align: right;">&gt;1.85 active</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">108–114（按 1.85）</td>
+<td>用最低披露电力归一化，实际分母更大则下修</td>
+</tr>
+
+<tr><td>算力服务 · <a href="https://stockanalysis.com/stocks/nbis/transcripts/555850-q1-2026/">Nebius 26Q1</a></td><td>—</td><td>—</td><td>—</td><td>披露 3 月 AI Cloud 年化收入 19 亿；未提供同口径的新签合同 ACV／MW</td></tr>
+<tr><td>算力服务 · <a href="https://stockanalysis.com/stocks/nbis/transcripts/655490-q2-2026/">Nebius 26Q2 新签合同</a></td><td>合同 MW</td><td>—</td><td><strong>200–250</strong></td><td>四笔代表性 AI Cloud 合同，年合同额 2,000–2,500 万美元／MW</td></tr>
+<tr><td>算力服务 · <a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm">Nebius 26Q3 新签合同</a></td><td>合同 MW</td><td>—</td><td><strong>&gt;250</strong></td><td>最长五年合同的加权年合同额超过 2,500 万美元／MW</td></tr>
+<tr>
+<td>算力服务 · <a href="javascript:void(0)" title="原始底表、Markdown底稿与PDF仅在本地私有工作站保留" style="opacity:.65;cursor:not-allowed">Nebius 2027 初步展望</a></td>
+<td style="text-align: right;">&gt;1 新增</td>
+<td style="text-align: right;">400–450（按 1 GW）</td>
+<td style="text-align: right;">—</td>
+<td>用最低披露容量归一化；公司收入含既有产能</td>
+</tr>
+<tr>
+<td>机房托管 · <a href="https://www.sec.gov/Archives/edgar/data/1819989/000181998926000043/barberlakeleaseamendmentpr.htm">Cipher × Fluidstack／AI Lab</a></td>
+<td style="text-align: right;">0.168 IT</td>
+<td style="text-align: right;">90–110（原估）</td>
+<td style="text-align: right;">约 27</td>
+<td>最新约 90 亿／20 年；投入为早期开发估算</td>
+</tr>
+<tr>
+<td>机房托管 · <a href="https://investors.terawulf.com/news-events/press-releases/detail/112/terawulf-signs-200-mw-10-year-ai-hosting-agreements-with-fluidstack">TeraWulf × Fluidstack（CB‑3/4）</a></td>
+<td style="text-align: right;">&gt;0.20 IT</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">约 18.5（按 0.20）</td>
+<td>约 37 亿／十年；实际分母更大则下修</td>
+</tr>
+<tr>
+<td>机房托管 · <a href="javascript:void(0)" title="原始底表、Markdown底稿与PDF仅在本地私有工作站保留" style="opacity:.65;cursor:not-allowed">Core Scientific × CoreWeave</a></td>
+<td style="text-align: right;">约 0.59 基础设施</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">约 14.4</td>
+<td>公司披露年均约 8.5 亿美元</td>
+</tr>
+<tr>
+<td>机房托管 · <a href="javascript:void(0)" title="原始底表、Markdown底稿与PDF仅在本地私有工作站保留" style="opacity:.65;cursor:not-allowed">Applied Digital Polaris Forge 1</a></td>
+<td style="text-align: right;">0.40 IT</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">约 18.3</td>
+<td>15 年合同收入简单年均</td>
+</tr>
+<tr>
+<td>机房托管 · <a href="javascript:void(0)" title="原始底表、Markdown底稿与PDF仅在本地私有工作站保留" style="opacity:.65;cursor:not-allowed">Applied Digital Polaris Forge 2</a></td>
+<td style="text-align: right;">0.20 IT</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">约 16.7</td>
+<td>15 年合同收入简单年均</td>
+</tr>
+<tr>
+<td>机房托管 · <a href="javascript:void(0)" title="原始底表、Markdown底稿与PDF仅在本地私有工作站保留" style="opacity:.65;cursor:not-allowed">Applied Digital Polaris Forge 3</a></td>
+<td style="text-align: right;">0.30 IT</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">约 16.7</td>
+<td>15 年合同收入简单年均</td>
+</tr>
+<tr><td>算力服务 · <a href="javascript:void(0)" title="原始底表、Markdown底稿与PDF仅在本地私有工作站保留" style="opacity:.65;cursor:not-allowed">CoreWeave 26Q3 新建长约</a></td><td>合同 MW</td><td>—</td><td><strong>200–250</strong></td><td>4–5 年新建算力定价</td></tr>
+<tr><td>算力服务 · <a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Continues-to-Contract-New-Compute-Capacity-at-Higher-Prices/default.aspx">CoreWeave 26Q3 新签短约</a></td><td>合同 MW</td><td>—</td><td><strong>约 400</strong></td><td>3–6 个月，按集群所需电力折算年化</td></tr>
+<tr><td>算力服务 · <a href="https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm">IREN FY27 Q1 后五年新约</a></td><td>合同 MW</td><td>—</td><td><strong>约 220</strong></td><td>按 IT MW，预付款覆盖约 90% 的相关 GPU CapEx</td></tr>
+<tr><td>算力服务 · <a href="https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm">IREN FY27 Q1 后新签短约</a></td><td>合同 MW</td><td>—</td><td><strong>约 400</strong></td><td>按 IT MW 年化，未披露具体月数</td></tr></tbody>
+</table></div>
+<p>IREN Horizon 的建设成本见 <a href="https://iren.gcs-web.com/static-files/a421bb34-0156-4687-be7d-19f53a5236e5">项目建设估算</a>。Cerebras 的总额见 <a href="https://www.sec.gov/Archives/edgar/data/2021728/000162828026044941/cbrsannouncesfinancialresu.htm">26Q1 业绩公告</a>。Cipher 原开发成本见 <a href="https://investors.cipherdigital.com/static-files/382f9061-a211-487f-9c57-2131f6c06bd8">初始项目演示</a>。</p>
+<p>Alphabet 26Q3 业绩会上提到的约 350 亿美元／GW 为分析师引用的 TPU 全系统金额。Anthropic 对 AWS 的十年技术采购承诺超过 1,000 亿美元，涉及最多 5 GW 新容量。两项可用作背景，公开数据不足以给出对应的年租金。<br/>
+来源 <a href="https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx">Alphabet 26Q3 业绩会</a> · <a href="https://www.anthropic.com/news/anthropic-amazon-compute">Anthropic × AWS 公告</a></p>
+<p class="note"><strong>Nebius 的 250 亿美元／GW 是新签合同定价。</strong> Q3 报告的 ACV（年合同额）超过 2,500 万美元／MW，乘以 1,000 即超过 250 亿美元／GW／年。这个数字和 CoreWeave 的当季收入年化、IREN 的五年合同简单年均分别标示。Nebius 2027 年 120–130 亿美元是集团全年收入指引，受分批投产和验收影响。2027 年 CapEx 指引与 Q3 新签合同也没有逐笔配对。</p><p class="note"><strong>新签多年算力合同定价：</strong> CoreWeave 约 200–250 亿美元／GW／年，IREN 五年新约约 220 亿，Nebius Q3 加权超过 250 亿。CoreWeave 与 IREN 的部分短约约 400 亿，为按年折算的定价，合同覆盖期更短。</p><p><strong>先对齐 GW 的分母。</strong> 如果披露的是站点输入功率，简化换算为 IT GW ≈ 站点 GW ÷ PUE。例如 1 GW 站点、PUE 1.25，对应约 0.8 GW IT。CoreWeave 的 active power 沿用公司口径，已签电力和规划管线也分别列示。即使电力已投运，仍要完成设备部署和客户验收才有可计费容量。</p>
+<h4>接回原回本模型</h4>
+<div class="table"><table>
+<thead>
+<tr>
+<th>按 440 亿美元／IT GW 固定投入</th>
+<th style="text-align: right;">低位</th>
+<th style="text-align: right;">Horizon 合同基准</th>
+<th style="text-align: right;">高位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>年收入密度（亿美元／IT GW）</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr>
+<td>1 万亿美元对应年收入（亿美元）</td>
+<td style="text-align: right;">1,818</td>
+<td style="text-align: right;">2,205</td>
+<td style="text-align: right;">2,727</td>
+</tr>
+</tbody>
+</table></div>
+<p>原模型的 <strong>2,700 亿美元／年</strong>是另一把尺，指在 70% 短寿命资产、5 年／20 年寿命、10% 税前回报及 5% 运维下的<strong>所需收入</strong>。按 22.7 GW 折合约 <strong>119 亿美元／IT GW／年</strong>，比 Horizon 合同参照高约 <strong>22 亿／GW／年</strong>。这一差额用于检验造价、运维、预付与续租假设。具体项目 IRR 要按合同分批回款、运营成本和残值建现金流。</p></section><h3>1.2 云厂商回本需要多少租金？</h3><p>对两类资产分别做资本回收年金。基准采用 10% 税前无杠杆项目回报、零残值，投产后年末收租。设备每年回收 <strong>1,847</strong>，机房每年回收 <strong>352</strong>，再加 <strong>500</strong> 现金运维。两笔资本回收年金都已经包含本金和要求回报。</p><div class="table"><table>
+<thead>
+<tr>
+<th>同一批资产</th>
+<th style="text-align: right;">前五年／年</th>
+<th style="text-align: right;">第 6–20 年／年</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>设备资本回收</td>
+<td style="text-align: right;">1,847</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>机房资本回收</td>
+<td style="text-align: right;">352</td>
+<td style="text-align: right;">352</td>
+</tr>
+<tr>
+<td>现金运维</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">150</td>
+</tr>
+<tr>
+<td><strong>所需收入</strong></td>
+<td style="text-align: right;"><strong>2,699</strong></td>
+<td style="text-align: right;"><strong>502</strong></td>
+</tr>
+</tbody>
+</table></div><p>尾部 502 美元假设机房能继续出租或被新设备利用，并按原投资额比例保留 150 美元机房运维。新一代设备的投入和收入另起一笔账。<strong>如果只拿到五年合同，且到期后机房没有收入和残值，前五年所需租金升至约 3,138 美元。</strong> 所以续租能力本身就是机房估值的一部分。</p><p>用现金做一轮核算。假设供应商借入 6,500，利率 9%，五年等额本息，每年还本付息约 <strong>1,671</strong>。前五年偿债覆盖率约 <strong>1.32 倍</strong>，余约 <strong>528</strong> 项目现金流，未扣税费及储备。若实际可收租金只有基准的 80%，则租金约 <strong>2,159</strong>，扣运维后约 <strong>1,659</strong>，偿债覆盖率降到 <strong>0.99 倍</strong>。资产仍有经营现金贡献，现金流却已不足以覆盖当年本息。</p><p>CSP 与 neocloud 的区别主要体现在风险归属。微软 FY27 Q1 披露 CapEx 452 亿美元，约四分之三是短寿命资产，同时披露融资租赁和现金 PP&amp;E 支付两种口径。CoreWeave 26Q3 的调整后 EBITDA 率约 62%，单季折旧摊销约 18.89 亿美元、净利息约 8.46 亿美元，GAAP 净亏损约 7.09 亿美元。对租赁项目，应分别看毛租金、折旧、借款期限与客户保底付款。<br/>
+来源 <a href="https://www.microsoft.com/en-us/Investor/events/fy-2027/earnings-fy-2027-q1">微软业绩会</a> · <a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/">CoreWeave 财报</a></p></section><section class="research-chapter"><h2>2. 模型公司的收入与成本</h2><h3>2.1 算力支出如何转化为 Claude 收入？</h3><div class="table"><table>
+<thead>
+<tr>
+<th>招股书口径</th>
+<th style="text-align: right;">26Q2</th>
+<th style="text-align: right;">26Q3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当季收入 ÷ 当季算力及基础设施费用</td>
+<td style="text-align: right;">2.08×</td>
+<td style="text-align: right;">1.72×</td>
+</tr>
+<tr>
+<td>套用到本例的年度 Claude 收入</td>
+<td style="text-align: right;">5,614</td>
+<td style="text-align: right;">4,642</td>
+</tr>
+<tr>
+<td>扣本例算力费后、其他费用前</td>
+<td style="text-align: right;">2,915</td>
+<td style="text-align: right;">1,943</td>
+</tr>
+<tr>
+<td>Anthropic 当季经调营业利润率</td>
+<td style="text-align: right;">19%</td>
+<td style="text-align: right;">15%</td>
+</tr>
+</tbody>
+</table></div><p>26Q3 约 <strong>170 亿美元收入、99 亿美元算力及基础设施费用</strong>。S‑1 提及当季有 <strong>50 亿美元算力来自短期承诺</strong>，价格显著高于可比的多年采购。这支持两种不同的理解。供应商看的是这批资产能锁定多少净租金，Anthropic 看的是每美元算力支出能换来多少收入。短期算力变贵时，即使终端需求强，模型公司的单位经济性也可能被压缩。</p><p><strong>1.72× 是全公司的同期比例。</strong> 分母覆盖客户推理、模型研发、内部用量及相关基础设施成本，可能包含租赁、折旧等。分子是公司收入，包含订阅和用量计费。S‑1 财务报表附注把客户服务算力主要列入营业成本，把模型研发和内部用量主要归入研发，把免费服务算力部分归入销售费用。把整体效率用于一组外购算力，隐含该组算力代表整体工作负载组合。专用于付费推理的一台机器，需要用实测吞吐与实际计价独立验证。<br/>
+来源 <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/anthropicpbc-sx1ax3.htm">Anthropic 11 月 17 日 S‑1/A，MD&amp;A 与财务报表附注</a> · <a href="javascript:void(0)" title="原始底表、Markdown底稿与PDF仅在本地私有工作站保留" style="opacity:.65;cursor:not-allowed">IPO 材料</a></p><section id="csp-distribution"><h3>2.2 云渠道如何分成？</h3>
+<p><strong>Anthropic 确认云渠道销售的全额收入，CSP 代收后扣费再划款。</strong> S‑1/A 将 Anthropic 认定为该交易的主要责任方，因此以总额确认收入。渠道伙伴费用进入「销售、营销与合作」费用，云算力采购则进入「算力及基础设施」费用。同一家 CSP 同时供算力和分销时，可以从两种服务收费。做产业链收入测算，应在终端只统计一次 Claude 销售额。<br/>
+来源 <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/anthropicpbc-sx1ax3.htm">Anthropic 11 月 17 日 S‑1/A，风险因素、收入确认政策及 MD&amp;A</a></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>怎么估抽成</th>
+<th style="text-align: right;">数据</th>
+<th>能说明什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>云渠道销售占比</td>
+<td style="text-align: right;">2025 年 <strong>47%</strong>，26H1 <strong>48%</strong>，26 年前九个月 <strong>44%</strong></td>
+<td>用来估整体收入中有多少走 AWS、GCP、Azure 等云渠道</td>
+</tr>
+<tr>
+<td>历史渠道费率</td>
+<td style="text-align: right;">Reuters 估算 2025 年约 <strong>3.51 亿美元</strong>分销费，对应 <strong>21.6 亿美元</strong>渠道销售额，约 <strong>16%</strong></td>
+<td>历史加权估计，逐家合同费率及当前加权费率未披露</td>
+</tr>
+<tr>
+<td>最新费用趋势</td>
+<td style="text-align: right;">26Q1 到 26Q3，「销售、营销与合作」费用占收入从 <strong>22% 降至 14%</strong></td>
+<td>公司归因于渠道销售占比下降和条款变化。该费用还含其他项目，不能直接当作抽成率</td>
+</tr>
+</tbody>
+</table></div>
+<p class="report-source">来源 <a href="https://www.reuters.com/world/anthropic-ipo-prospectus-lays-bare-deep-dependence-big-tech-partners-2026-09-29/">Reuters 2025 年费率估算</a> · <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm">Anthropic 10 月 26 日 S‑1（26H1 渠道占比）</a> · <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/anthropicpbc-sx1ax3.htm">Anthropic 11 月 17 日 S‑1/A</a></p>
+<h4>用每 10,000 美元 CapEx 的例子重算</h4>
+<p>沿用原模型的 <strong>4,642 美元 Claude 年收入</strong>和 <strong>2,699 美元算力费</strong>。用最新九个月 <strong>44%</strong> 的渠道占比、2025 年历史参照 <strong>16%</strong> 的费率，渠道费约 <strong>327 美元</strong>，占 Claude 总收入约 <strong>7.0%</strong>。若某笔 Claude 交易全经云渠道，按该费率示意，客户付 100 美元，CSP 留 16 美元并划付 84 美元，Anthropic 确认 100 美元收入及 16 美元渠道费用。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>年度示意</th>
+<th style="text-align: right;">美元</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anthropic 确认的 Claude 收入</td>
+<td style="text-align: right;"><strong>4,642</strong></td>
+</tr>
+<tr>
+<td>其中经云渠道的销售额</td>
+<td style="text-align: right;">2,043</td>
+</tr>
+<tr>
+<td>扣 CSP 渠道费</td>
+<td style="text-align: right;"><strong>−327</strong></td>
+</tr>
+<tr>
+<td>扣外购算力费</td>
+<td style="text-align: right;"><strong>−2,699</strong></td>
+</tr>
+<tr>
+<td><strong>扣两项后余额</strong></td>
+<td style="text-align: right;"><strong>约 1,616</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>余额还要覆盖其他费用。若同一家 CSP 独占两项业务，示意获得 <strong>2,699 美元算力服务收入 + 327 美元分销费</strong>，两项均未扣 CSP 自身成本。若 neocloud 供算力、另一家 CSP 分销，则按合同分别归属。历史费率与当前渠道占比混用仅用于情景测算。AWS Marketplace 通用 SaaS 标价 3% 适用于其标准公开刊登，不能据此估算 Claude 双边分销协议。<br/>
+来源 <a href="https://docs.aws.amazon.com/marketplace/latest/userguide/listing-fees.html">AWS Marketplace 刊登费规则</a></p></section><h3>2.3 Tokenomics 对照｜4,642 美元收入需要多少请求？</h3><p class="note"><strong>先看单位。</strong> 本节沿用达到 10% 税前项目回报所需的租金情景。每 1 万美元 CapEx 对应约 2,699 美元年算力费，按 Anthropic 26Q3 的 1.72 倍换算，约为 <strong>4,642 美元年收入、38.1 万次 API 请求</strong>。将同一情景等比放大到 <strong>1 万亿美元 CapEx</strong>，对应约 <strong>4,642 亿美元年收入、38.1 万亿次 API 请求</strong>。若改用前文 IREN 合同中值的 2,205 亿美元年租金，并假设全部由模型公司采购，则按同一倍数对应约 <strong>3,793 亿美元年收入</strong>。</p><p>沿用计算器的一种 <strong>Claude Sonnet 5.5 API 情景</strong>。每次 4,000 输入 Token，其中 35% 命中缓存读、10% 计缓存写，另有 800 个计费输出 Token，统一按公开价格的 90% 实现。按标准价 2／0.10／2.50／10 美元每百万 Token 计算，每 1,000 次请求实现约 <strong>12.19 美元</strong>收入。</p><div class="table"><table>
+<thead>
+<tr>
+<th>将 4,642 美元收入换成 API 请求</th>
+<th style="text-align: right;">所需规模</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全年请求量</td>
+<td style="text-align: right;">约 <strong>38.1 万次</strong></td>
+</tr>
+<tr>
+<td>全年计费输出 Token</td>
+<td style="text-align: right;">约 <strong>3.05 亿</strong></td>
+</tr>
+<tr>
+<td>65% 有效利用率下，运行期间需要完成的请求速率</td>
+<td style="text-align: right;">约 <strong>0.019 次／秒</strong></td>
+</tr>
+</tbody>
+</table></div><p class="note"><strong>38.1 万次请求有多大？</strong> 摊到全年约 <strong>1,044 次／天</strong>。如果集中在 250 个工作日，约 <strong>1,524 次／工作日</strong>，相当于一个 <strong>约 100 人的团队，每人每天发起约 15 次 API 调用</strong>。如果一个 Agent 任务平均触发 5 次同等计费量的模型调用，则约对应 <strong>7.6 万个任务／年</strong>，即每工作日约 305 个任务。这里的一次请求指本例的 4,000 输入 Token 加 800 计费输出 Token。团队人数和每任务调用次数仅用于帮助理解用量。</p><p>这里的运行期间速率是<strong>每 10,000 美元分摊资本对应的吞吐</strong>，用于和一个完整节点的归一化实测做比较。价格模板只代表示例 API 负载。若要替换成 Claude 实际收入结构，需要按渠道与模型组合输入实现价格，再以相同上下文、缓存复用、批量和延迟约束校验吞吐。训练和免费用量也要占用容量，不能全部拿来售卖付费请求。<br/>
+来源 <a href="https://platform.claude.com/docs/en/about-claude/pricing?v=20261011">Anthropic 官方定价</a></p></section><section class="research-chapter"><h2>3. 产业链分账</h2><section id="industry-split">
+<h3>3.1 交互分账｜拖动参数看各方收入</h3>
+<p>默认按下方滑条所示情景，并假设全部算力由模型公司采购。图中金额为亿美元，初始 CapEx 为一次性投入，其余为年度测算。</p>
+<div class="split-controls" id="split-controls"></div>
+<div aria-live="polite" class="split-map">
+<div class="split-box split-invest"><span>初始算力 CapEx</span><strong data-split="capex"></strong><small>可部署 <b data-split="capacity"></b> IT GW</small></div>
+<div aria-hidden="true" class="split-branches"><svg preserveaspectratio="none" viewbox="0 0 600 75"><defs><marker id="split-arrowhead" markerheight="8" markerunits="userSpaceOnUse" markerwidth="8" orient="auto" refx="7" refy="4"><path d="M0 0 L8 4 L0 8 Z" fill="currentColor"></path></marker></defs><path d="M270 4 L100 69 M330 4 L500 69" fill="none" marker-end="url(#split-arrowhead)" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg></div>
+<div class="split-box split-terminal"><span>终端客户付款</span><strong data-split="sales"></strong></div>
+<div class="split-down split-sales-arrow">↓ <span>模型公司按总额确认</span></div>
+<div class="split-box split-model"><span>大模型公司</span><strong data-split="sales"></strong><small>报表年收入</small></div>
+<div aria-label="模型厂向云侧支付的年度费用" class="split-transfer" role="group">
+<div class="split-payment"><span class="split-payment-label">支付算力服务费</span><strong data-split="rent"></strong></div>
+<div class="split-payment split-payment-channel"><span class="split-payment-label">支付云渠道分销费</span><strong data-split="fee"></strong></div>
+</div>
+<div class="split-box split-cloud"><span>CSP／neocloud 合计</span><strong data-split="cloud"></strong><small>算力归供应商，分销归实际渠道</small></div>
+<div aria-hidden="true" class="split-down split-keep-arrow">↓</div><div class="split-down split-dep-arrow">↓ <span>资产持有方承担</span></div>
+<div class="split-box split-keep"><span>模型侧扣算力和分销后留存</span><strong data-split="keep"></strong><small>仍需覆盖其他运营费用</small></div>
+<div class="split-box split-dep"><span>资产持有方年折旧</span><strong data-split="dep"></strong><small>投产后前五年 · 直线折旧</small></div>
+</div>
+<p class="note">总算力 CapEx 为 1 万亿美元时，按原模型的 70% 设备折旧 5 年、30% 机房折旧 20 年，前五年折旧为 1,550 亿美元。把「按五年折旧的资产占比」调到 100%，即为草图中的 2,000 亿美元。折旧属于资产持有方的成本；分销渠道只获得其分销费。</p>
+<p>可部署 IT GW = 总算力 CapEx ÷ 每 IT GW 全口径 CapEx。算力年收入 = 可部署 IT GW × 每 IT GW 算力服务年收入。终端收入 = 算力年收入 × 收入／算力成本倍数。分销费 = 终端收入 × 云渠道占比 × 分销费率。模型侧留存 = 终端收入 − 算力费 − 分销费。倍数采用 Anthropic 公司整体口径，分销费率采用 2025 年历史估算。</p>
+</section><details><summary>3.2 固定案例｜每 1 万美元 CapEx 的回本账</summary><blockquote>
+<p>一笔 <strong>10,000 美元</strong>的算力资产，按设备 5 年、机房 20 年、税前项目回报 10% 测算，前五年每年需要约 <strong>2,700 美元租金</strong>。供应商每年对应约 <strong>2,200 美元项目经营现金贡献</strong>、<strong>650 美元示意营业利润</strong>。假如 Anthropic 承担全额租金，并且这笔开支代表其整体算力成本组合，按 26Q3 的 <strong>1.72 倍</strong>收入／算力成本标尺，对应约 <strong>4,640 美元年度 Claude 收入</strong>。按 26Q2 的 <strong>2.08 倍</strong>，对应约 <strong>5,610 美元</strong>。</p>
+</blockquote><ol aria-label="算力资本回收路径" class="research-flow">
+<li>初始算力 CapEx<strong>$10,000</strong><small>期初投入</small></li>
+<li>CSP／neocloud 收租<strong>$2,700</strong><small>每年，前五年</small></li>
+<li>Anthropic 支付算力费<strong>$2,700</strong><small>每年，假设承担全部租金</small></li>
+<li>Claude 对应收入<strong>$4,640–5,610</strong><small>每年，按 26Q3／Q2 效率</small></li>
+</ol><div class="table"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th style="text-align: right;">现金或利润</th>
+<th>26Q3 基准口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSP／neocloud 建设</td>
+<td style="text-align: right;"><strong>−10,000，期初</strong></td>
+<td>7,000 短寿命设备 + 3,000 机房等长寿命资产</td>
+</tr>
+<tr>
+<td>CSP／neocloud 经营</td>
+<td style="text-align: right;"><strong>2,699 年租金 − 500 年度现金运维 = 2,199</strong></td>
+<td>项目层面、税前、折旧及融资前</td>
+</tr>
+<tr>
+<td>CSP／neocloud 利润</td>
+<td style="text-align: right;"><strong>2,199 − 1,550 折旧 = 649</strong></td>
+<td>前五年示意 EBIT，尚未计利息与总部费用</td>
+</tr>
+<tr>
+<td>Anthropic 采购</td>
+<td style="text-align: right;"><strong>−2,699／年</strong></td>
+<td>假定它是唯一算力买方，租金等于供应商收入</td>
+</tr>
+<tr>
+<td>Anthropic 商业化</td>
+<td style="text-align: right;"><strong>约 4,642／年</strong></td>
+<td>2,699 × 1.72；扣算力后余约 1,943，还需支付渠道、人员等其他费用</td>
+</tr>
+</tbody>
+</table></div><p><strong>租金在产业链里只出现一次。</strong> 当 CSP 从 neocloud 采购再转售给 Anthropic 时，应另列中间价差和各自承担的风险。按合并视角核算时，抵消内部转手的租金，底层资产按一份 CapEx 计算。</p></details></section><section class="research-chapter"><h2>4. 行业收入与付款压力</h2><section id="industry-revenue-snapshot">
+<h3>4.1 模型公司、CSP 与 Neocloud 收入对照</h3>
+<p>截至 2026 年 11 月 18 日可核对的代表样本。金额均为亿美元。季度收入为当季实际值，年化列分别注明公司披露、季度 × 4 或指引。</p>
+<div class="table gw-comparison"><table><thead><tr><th scope="col">环节</th><th scope="col">公司／业务</th><th scope="col">数据期间</th><th scope="col">季度收入</th><th scope="col">ARR／年化值</th><th scope="col">口径</th></tr></thead><tbody>
+<tr><td>大模型</td><th scope="row"><a href="javascript:void(0)" title="原始底表、Markdown底稿与PDF仅在本地私有工作站保留" style="opacity:.65;cursor:not-allowed">Anthropic</a></th><td>26Q3／26年10月</td><td>170</td><td><strong>约 810</strong></td><td>公司披露的收入运行率，包含用量和订阅。</td></tr>
+<tr><td>大模型</td><th scope="row"><a href="https://www.reuters.com/business/openais-annualized-revenue-20-billion-less-than-previously-signaled-ft-reports-2026-10-08/">OpenAI</a></th><td>26Q2／26年9月</td><td>67</td><td><strong>接近 500</strong></td><td>季度收入和9月年化值均据 Reuters，来自不同期间。</td></tr>
+<tr><td>大模型</td><th scope="row"><a href="https://www.fidelity.com/news/article/company-news/202609080100RTRSNEWSCOMBINED_L6N44Z0PP_1">Mistral AI</a></th><td>26年9月披露</td><td>—</td><td><strong>10（年末目标）</strong></td><td>CFO称有望年底达到；当前已实现值未列示。</td></tr>
+<tr><td>CSP</td><th scope="row"><a href="https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast">Microsoft Cloud</a></th><td>FY27 Q1（9月底）</td><td>639</td><td><strong>2,556</strong></td><td>季度 × 4；含 Azure、Microsoft 365 等；Azure 单独仅披露增长 48%。</td></tr>
+<tr><td>CSP</td><th scope="row"><a href="https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/">AWS</a></th><td>26Q3</td><td>459.84</td><td><strong>约 1,840</strong></td><td>公司披露年化；含传统云等业务。</td></tr>
+<tr><td>CSP</td><th scope="row"><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm">Google Cloud</a></th><td>26Q3</td><td>307</td><td><strong>1,228</strong></td><td>季度 × 4；含核心 GCP、AI 服务及 TPU 系统销售。</td></tr>
+<tr><td>CSP</td><th scope="row"><a href="https://www.oracle.com/news/announcement/q1fy27-earnings-release-2026-09-10/">Oracle Cloud Infra（IaaS）</a></th><td>FY27 Q1（8月底）</td><td>74</td><td><strong>296</strong></td><td>季度 × 4；IaaS 分项，含非 AI 基础设施。</td></tr>
+<tr><td>Neocloud</td><th scope="row"><a href="https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/">CoreWeave</a></th><td>26Q3</td><td>36.61</td><td><strong>146.44</strong></td><td>季度 × 4；另有 2026 年末 200–210 亿美元年化收入指引。</td></tr>
+<tr><td>Neocloud</td><th scope="row"><a href="https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm">Nebius</a></th><td>26Q3</td><td>9.81</td><td><strong>39.23</strong></td><td>季度 × 4，集团口径；公司预计 2027 年 2 月 ARR 超过 70 亿美元。</td></tr>
+<tr><td>Neocloud</td><th scope="row"><a href="https://www.sec.gov/Archives/edgar/data/1878848/000187884826000065/irenreportsq1-fy27result.htm">IREN AI Cloud</a></th><td>FY27 Q1（9月底）</td><td>2.00</td><td><strong>10（运营中 ARR）</strong></td><td>季度收入含 AI 云服务和租赁。10 亿为公司披露的运营中 ARR。</td></tr>
+</tbody></table></div>
+<p>上图模拟的是 AI 算力和模型服务的分账。CSP 整体收入含其他云业务，模型公司付给算力供应商的款项也可能在产业链两端分别体现，各行适合看规模，直接相加会重复计数。Anthropic 与 OpenAI 的最新可核对年化值分属不同月份。</p>
+<p class="report-source">补充来源：<a href="javascript:void(0)" title="原始底表、Markdown底稿与PDF仅在本地私有工作站保留" style="opacity:.65;cursor:not-allowed">Nebius 26Q3 股东信及指引</a>。</p>
+</section><h3>4.2 Anthropic 的付款承诺与收入节奏</h3><p>S‑1/A 披露，截至 2026 年 9 月底后 12 个月约有 <strong>707 亿美元</strong>算力承诺到期，10 月底收入运行率约 <strong>810 亿美元</strong>。若要用同期业务收入消化 707 亿美元，且允许算力支出占收入约 48%–58%，简单反推需约 <strong>1,220 亿–1,470 亿美元</strong>同期收入。该估算把合同付款与成本强度放在一起做量级压力测试，实际现金流还受预付款、交付、资本化、租赁和融资影响。810 亿是短期消费与订阅的年化值，比较时应跟踪未来 12 个月实际确认收入与收款。</p><p>招股书同时提示，早期 CSP 采购通常从算力可用时开始付款。随着 Anthropic 增加自建、设备租赁及基础设施承诺，部分付款会在产能可用前发生。这意味着<strong>每美元算力的商业化效率改善，仍可能与更大的建设期资金缺口同时出现</strong>。<br/>
+来源 <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/anthropicpbc-sx1ax3.htm">Anthropic 11 月 17 日 S‑1/A，Compute Investments 与 Liquidity and Capital Resources</a></p></section></article></div></main>
+<script>
+'use strict';
+const prices=[
+['GPT-6.2 Sol',2,.1,2.5,10,'OpenAI Standard · 短上下文 · 30 分钟缓存写入','https://developers.openai.com/api/docs/pricing'],
+['GPT-6.2 Astra',8,.4,10,40,'OpenAI Standard · 短上下文 · 30 分钟缓存写入','https://developers.openai.com/api/docs/pricing'],
+['Claude Fable 5.2',8,.2,10,40,'Anthropic 标准 · 5 分钟缓存写入','https://platform.claude.com/docs/en/about-claude/pricing?v=20261011'],
+['Claude Opus 5.5',4,.2,5,20,'Anthropic 标准 · 5 分钟缓存写入','https://platform.claude.com/docs/en/about-claude/pricing?v=20261011'],
+['Claude Sonnet 5.5',2,.1,2.5,10,'Anthropic 标准 · 5 分钟缓存写入','https://platform.claude.com/docs/en/about-claude/pricing?v=20261011'],
+['Gemini 3.8 Flash · 2026',.75,.075,.75,3.75,'年末前标准价；缓存写入按普通输入占位，另计存储费用','https://ai.google.dev/gemini-api/docs/pricing/'],
+['Gemini 3.8 Flash · 2027 公告价',1.5,.15,1.5,7.5,'2027-01-01 起公告标准价；另计缓存存储费用','https://ai.google.dev/gemini-api/docs/pricing/'],
+['Qwen4-Max',1.5,.075,1.875,4.5,'阿里云国际站 · 5 分钟显式缓存创建','https://modelstudio.console.alibabacloud.com/ap-southeast-1/model/market/detail/qwen4-max'],
+['Kimi K3.1 Pro',2,.2,2,10,'Moonshot 官方标准 API','https://platform.kimi.ai/'],
+['DeepSeek V4.1 Flash · 非高峰',.15,.003,.15,.6,'缓存未命中按普通输入；高峰价为两倍','https://api-docs.deepseek.com/quick_start/pricing/'],
+['DeepSeek V4.1 Flash · 高峰',.30,.006,.30,1.2,'高峰时段以官方公告为准','https://api-docs.deepseek.com/quick_start/pricing/'],
+['DeepSeek V4 Pro · 非高峰',.66,.022,.66,1.98,'V4-Pro-0813；缓存未命中按普通输入','https://api-docs.deepseek.com/quick_start/pricing/'],
+['DeepSeek V4 Pro · 高峰',1.32,.044,1.32,3.96,'V4-Pro-0813；高峰时段以官方公告为准','https://api-docs.deepseek.com/quick_start/pricing/']
+];
+prices.push(
+ ['GLM-5.3',1.4,.26,1.4,4.4,'Z.ai 官方 API；缓存写入按普通输入占位','https://docs.z.ai/guides/overview/pricing'],
+ ['GLM-5.3 Flash',.15,.03,.15,.5,'Z.ai 官方 API；缓存写入按普通输入占位','https://docs.z.ai/guides/overview/pricing']
+);
+const hgx='https://docs.nvidia.com/enterprise-reference-architectures/hgx-ai-factory/latest/components.html';
+const hardware=[['HGX B300',8,288,8,9.50,hgx],['HGX B200',8,180,8,8.50,hgx],['HGX H200',8,141,4.8,5.40,hgx],['Vera Rubin NVL72',72,288,19.2,null,'https://www.nvidia.com/en-gb/data-center/vera-rubin-nvl72/']];
+const specs={
+price:[['pin','普通输入 · $/百万',2],['pread','缓存读取 · $/百万',.1],['pwrite','缓存写入 · $/百万',2.5],['pout','输出 · $/百万',10],['hit','缓存读取占比 %',35,0,100],['write','缓存写入占比 %',10,0,100],['discount','报价折扣 %',10,0,100],['api','目标 API 年收入 · 百万美元',1000,0]],
+load:[['input','每请求输入 Token',4000,0],['output','每请求计费输出 Token',800,1],['reuse','缓存读取部分的计算复用 %',80,0,100],['util','部署有效利用率 %',65,0,100],['charged','云租计费小时占全年 %',100,0,100]],
+hardware:[['cards','每部署单元 GPU 数',8,1,10000,1],['prefill','每单元预填充 TPS',18000,0],['decode','每单元解码 TPS',3500,0],['direct','端到端请求/秒 · 0 使用分段估算',0],['rent','租价 · $/GPU 小时',9.5],['gear','设备购置 · 万美元/单元',50],['site','机房等长寿命资产 · 万美元/单元',22],['kw','平均 IT 功率 · kW/单元',10],['pue','PUE',1.3,1],['electric','电价 · $/kWh',.07],['ops','其他现金运维 · 万美元/年/单元',2]],
+memory:[['weights','总模型权重 · GB',0],['kv','每并发会话 KV · GB',0],['concurrent','峰值并发会话',1,1],['reserve','系统保留显存 %',15,0,99]],
+finance:[['contract','供应商实现租价 · $/GPU 小时 · 留空沿用云租', ''],['gearYears','设备寿命 · 年',5,1],['siteYears','机房等寿命 · 年',20,1],['return','税前项目要求回报 %',10,0,100],['billed','供应商项目有效计费率 %',80,0,100],['debt','债务占初始 CapEx %',65,0,100],['interest','债务利率 %',9,0,100],['term','偿债期限 · 年',5,1]],
+macro:[['capex','累计行业 CapEx · 亿美元',10000],['short','短寿命设备占比 %',70,0,100],['opex','年度现金运维 / 初始 CapEx %',5,0,100],['share','大模型承担份额 %',60,0,100],['spend','模型收入流向对应算力 %',45,.01,100]]
+};
+const hours=8760;
+const factor=(rate,years)=>rate===0?1/years:rate/(-Math.expm1(-years*Math.log1p(rate)));
+function calculate(v){
+ const pct=x=>x/100;
+ const w=v.output;
+ const effectiveInput=v.pin*(1-pct(v.hit+v.write))+v.pread*pct(v.hit)+v.pwrite*pct(v.write);
+ const perRequest=(effectiveInput*v.input+v.pout*w)*(1-pct(v.discount))/1e6;
+ const inputWork=v.input*(1-pct(v.hit)*pct(v.reuse));
+ const simultaneousCapacity=v.direct || (v.decode>0 && (inputWork===0 || v.prefill>0)?1/((inputWork?inputWork/v.prefill:0)+w/v.decode):0);
+ const yearRequests=simultaneousCapacity*hours*3600*pct(v.util);
+ const gear=v.gear*1e4, site=v.site*1e4, capex=gear+site;
+ const cash=(v.kw*v.pue*v.electric*hours)+v.ops*1e4;
+ const rate=pct(v.return);
+ const capital=gear*factor(rate,v.gearYears)+site*factor(rate,v.siteYears);
+ const own=cash+gear/v.gearYears+site/v.siteYears;
+ const fullRent=v.rent===null?null:v.rent*v.cards*hours;
+ const rented=fullRent===null?null:fullRent*pct(v.charged);
+ const revenue=v.api*1e6;
+ const requests=perRequest>0?revenue/perRequest:null;
+ const nodes=requests!==null&&yearRequests>0?Math.ceil(requests/yearRequests):null;
+ const debtPay=capex*pct(v.debt)*factor(pct(v.interest),v.term);
+ const fullSupplierRent=v.contract===null?fullRent:v.contract*v.cards*hours;
+ const supplierRevenue=fullSupplierRent===null?null:fullSupplierRent*pct(v.billed);
+ const industryCloud=v.capex*(pct(v.short)*factor(rate,v.gearYears)+(1-pct(v.short))*factor(rate,v.siteYears)+pct(v.opex));
+ return {effectiveInput,perRequest,yearRequests,requests,nodes,capex,cash,capital,own,rented,fullSupplierRent,debtPay,supplierRevenue,industryCloud,arr:industryCloud*v.share/v.spend,annual:v.capex*v.share/v.spend};
+}
+const $=id=>document.getElementById(id);
+const fmt=(x,d=2)=>x===null||!Number.isFinite(x)?'—':x.toLocaleString('zh-CN',{maximumFractionDigits:d});
+const div=(a,b)=>a===null||!(b>0)?null:a/b;
+const metric=(title,value)=>'<div class="metric"><span>'+title+'</span><b>'+value+'</b></div>';
+const usd=x=>x===null?'—':'$'+fmt(x,2);
+const usd4=x=>x===null?'—':'$'+fmt(x,4);
+const usdM=x=>x===null?'—':usd(x/1e6)+'M';
+const percent=x=>x===null?'—':fmt(x*100,1)+'%';
+function table(head,rows){
+ return '<table><thead><tr>'+head.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([name,...cells])=>'<tr><th scope="row">'+name+'</th>'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+Object.entries(specs).forEach(([group,fields])=>{
+ $(group).innerHTML=fields.map(([key,name,value,min=0,max,step])=>'<label for="'+key+'">'+name+'<input id="'+key+'" type="number" min="'+min+'" '+(max!==undefined?'max="'+max+'" ':'')+'step="'+(step??'any')+'" value="'+value+'"></label>').join('');
+});
+$('model').innerHTML=prices.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')+'<option value="manual">自定义实现报价</option>';
+$('gpu').innerHTML=hardware.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')+'<option value="manual">自定义硬件</option>';
+const workloads=[['对话',[1500,550,20,5]],['Agent',[12000,1500,55,10]],['长上下文',[64000,1200,60,5]]];
+workloads.forEach(([name,values])=>{
+ const button=document.createElement('button');
+ button.textContent=name;
+ button.onclick=()=>{['input','output','hit','write'].forEach((id,i)=>$(id).value=values[i]);render();};
+ $('workload').append(button);
+});
+$('model').onchange=()=>{
+ const row=prices[$('model').value];
+ if(row) ['pin','pread','pwrite','pout'].forEach((id,i)=>$(id).value=row[i+1]);
+ render();
+};
+$('gpu').onchange=()=>{
+ const row=hardware[$('gpu').value];
+ if(row){$('cards').value=row[1];$('rent').value=row[4]??'';}
+ render();
+};
+const priceSource=(row)=>'<a href="'+row[6]+'" target="_blank" rel="noopener">'+row[0]+'</a>';
+$('sourcePrices').innerHTML=table(['API / 美元每百万 Token','普通输入','缓存读','缓存写','输出'],prices.map(row=>[priceSource(row),...row.slice(1,5).map(x=>fmt(x,4))]));
+$('sourceGpu').innerHTML=table(['硬件规格','GPU / 单元','GB / GPU','TB/s / GPU','<a href="https://nebius.com/prices">Nebius 按需 $/GPU·h（10/1 起）</a>'],hardware.map(([name,n,hbm,bw,rent,url])=>['<a href="'+url+'">'+name+'</a>',n,hbm,bw,rent??'询价']));
+function render(){
+ const v={};
+ const issues=[];
+ Object.values(specs).flat().forEach(([id,label])=>{
+   const input=$(id);
+   const bad=(input.value===''&&!['rent','contract'].includes(id))||!input.validity.valid;
+   input.setAttribute('aria-invalid',bad?'true':'false');
+   if(bad)issues.push(label);
+   v[id]=input.value===''?null:input.valueAsNumber;
+ });
+ const selected=prices[$('model').value];
+ $('priceNote').textContent=selected?selected[5]+'。价格可编辑。':'手动输入；其余业务假设可独立调整。';
+ const gpu=hardware[$('gpu').value];
+ $('gpuNote').textContent=gpu?gpu[2]+' GB HBM / GPU · '+gpu[3]+' TB/s / GPU。切换规格只更新 GPU 数和公开租价；采购、功耗和吞吐需要按配置复核。':'硬件规格手动输入，显存检查需要已知的 HBM 容量。';
+ const hbm=gpu?gpu[2]*v.cards*(1-v.reserve/100):null;
+ const need=v.weights+v.kv*v.concurrent;
+ $('memoryResult').textContent=hbm===null?'自定义硬件没有预设 HBM。':(need>0?'估计使用 '+fmt(need)+' GB，':'填入权重和 KV 后可检查，')+'可用总 HBM '+fmt(hbm)+' GB。'+(need>hbm?' 超出节点显存。':'')+' 总量检查未计入跨卡切分和碎片。';
+ if(v.hit+v.write>100)issues.push('缓存读取与写入合计必须 ≤100%');
+ if(v.charged<v.util && v.rent!==null)issues.push('云租计费小时占比至少覆盖有效利用率');
+ if(issues.length){
+   $('warning').textContent='请检查：'+issues.join('、');
+   ['highlights','comparison','project','industry'].forEach(id=>$(id).innerHTML='');
+   return;
+ }
+ const x=calculate(v);
+ $('warning').textContent=x.nodes===null?'当前价格或有效吞吐为零，无法反推容量。':'';
+ const gpuCount=x.nodes===null?null:x.nodes*v.cards;
+ $('highlights').innerHTML=metric('每 1,000 请求实现收入',usd(x.perRequest*1000))+metric('所需部署单元 / GPU',fmt(x.nodes,0)+' / '+fmt(gpuCount,0))+metric('自建全口径 CapEx',usdM(x.nodes===null?null:x.nodes*x.capex));
+ const volume=x.yearRequests;
+ const revenue=v.api*1e6;
+ const col=(yearly)=>{
+   const total=yearly===null||x.nodes===null?null:yearly*x.nodes;
+   return [usdM(yearly),usd4(div(yearly===null?null:yearly*1e6,volume*v.output)),usdM(total),total!==null&&revenue>0?percent(1-total/revenue):'—'];
+ };
+ const left=col(x.own),right=col(x.rented);
+ $('comparison').innerHTML='<p>年请求量 <b>'+fmt(x.requests,0)+'</b> · 每单元有效年产能 <b>'+fmt(volume,0)+'</b> 请求 · API 年收入容量/单元 <b>'+usdM(x.perRequest*volume)+'</b>（按当前利用率）</p>'+table(['可比口径','自建 · 折旧口径','云租'],['单元年化成本','每百万输出 Token 成本¹','全部部署年成本','API 推理贡献率'].map((k,i)=>[k,left[i],right[i]]))+'<small>¹ 该指标以输出为分母，包含输入预填充成本。</small>';
+ const supplierCash=x.supplierRevenue===null?null:x.supplierRevenue-x.cash;
+ const threshold=(x.capital+x.cash);
+ $('project').innerHTML='<div class="metrics">'+metric('项目年收入门槛 / 单元',usd(threshold))+metric('经济回报所需计费率',percent(div(threshold,x.fullSupplierRent)))+metric('DSCR',x.debtPay>0?(supplierCash===null?'—':fmt(div(supplierCash,x.debtPay))+'×'):'无债务')+'</div><p>在当前计费率下，满足项目回报至少需要 '+usd(div(threshold,v.cards*hours*v.billed/100))+' / GPU·h。偿债所需计费率 '+(x.debtPay>0?percent(div(x.cash+x.debtPay,x.fullSupplierRent)):'—')+'。</p>';
+ $('industry').innerHTML='<div class="metrics">'+metric('所需模型 ARR',fmt(x.arr,0)+' 亿美元')+metric('年度算力收入门槛',fmt(x.industryCloud,0)+' 亿美元')+metric('年度新增自筹下限',fmt(x.annual,0)+' 亿美元')+'</div><p>年度新增情景仅计新增投资资金需求，运营现金支出与税费另计。</p>';
+}
+document.querySelectorAll('input').forEach(input=>input.addEventListener('input',render));
+render();
+
+const pageTabs=Array.from(document.querySelectorAll('.page-tabs [role="tab"]'));
+const calculatorNav=document.querySelector('header nav');
+function showPageTab(){
+ const research=location.hash==='#anthropic-capex';
+ pageTabs.forEach((tab,i)=>{
+   const selected=i===Number(research);
+   tab.setAttribute('aria-selected',String(selected));
+   tab.tabIndex=selected?0:-1;
+   $(tab.getAttribute('aria-controls')).hidden=!selected;
+ });
+ calculatorNav.hidden=research;
+}
+pageTabs.forEach((tab,i)=>{
+ tab.addEventListener('click',()=>{
+   const hash=i?'#anthropic-capex':'#calculator';
+   if(location.hash!==hash) history.pushState(null,'',hash);
+   showPageTab();
+ });
+ tab.addEventListener('keydown',event=>{
+   const keys=['ArrowLeft','ArrowRight','Home','End'];
+   if(!keys.includes(event.key))return;
+   event.preventDefault();
+   const next=pageTabs[event.key==='Home'?0:event.key==='End'?1:1-i];
+   next.click();
+   next.focus();
+ });
+});
+window.addEventListener('hashchange',showPageTab);
+showPageTab();
+
+const splitSpecs=[
+ ['capex','总算力 CapEx',1000,30000,100,10000,' 亿美元'],
+ ['ratio','Anthropic 当季收入 ÷ 当季算力及基础设施费用',0.8,3,0.01,2,'×'],
+ ['unitCapex','每 IT GW 全口径 CapEx',250,700,1,501,' 亿美元／GW'],
+ ['unitRevenue','每 IT GW 算力服务年收入',40,450,1,100,' 亿美元／GW／年'],
+ ['share','云渠道销售占比',0,100,1,45,'%'],
+ ['feeRate','云渠道分销费率',0,35,1,15,'%'],
+ ['short','按五年折旧的资产占比',0,100,1,70,'%']
+];
+const splitControls=$('split-controls');
+splitControls.innerHTML=splitSpecs.map(([id,label,min,max,step,value])=>'<label for="split-'+id+'">'+label+'<output id="split-out-'+id+'" for="split-'+id+'"></output><input type="range" id="split-'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label>').join('');
+function calculateSplit(capex,ratio,unitCapex,unitRevenue,share,feeRate,short){
+ const capacity=capex/unitCapex;
+ const rent=capacity*unitRevenue;
+ const sales=rent*ratio;
+ const fee=sales*share*feeRate/10000;
+ const cloud=rent+fee;
+ const dep=capex*(short/100/5+(1-short/100)/20);
+ return {capex,capacity,sales,rent,fee,cloud,keep:sales-cloud,dep};
+}
+function renderSplit(){
+ const values=splitSpecs.map(([id,,,,,,unit])=>{
+   const value=$('split-'+id).valueAsNumber;
+   $('split-out-'+id).textContent=fmt(value)+unit;
+   return value;
+ });
+ const result=calculateSplit(...values);
+ document.querySelectorAll('[data-split]').forEach(el=>el.textContent=fmt(result[el.dataset.split],el.dataset.split==='capacity'?1:0));
+}
+splitControls.addEventListener('input',renderSplit);
+renderSplit();
+</script></body></html>

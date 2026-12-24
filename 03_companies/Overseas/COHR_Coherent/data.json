@@ -1,0 +1,15 @@
+{
+  "id": "COHR_Coherent",
+  "code": "COHR",
+  "ticker": "COHR",
+  "name": "Coherent",
+  "market": "Overseas",
+  "sector": "海外光通信",
+  "industry_board": "/02_industries/optical_modules_passive/board.html",
+  "has_custom_board": true,
+  "has_profile": true,
+  "folder_path": "03_companies/Overseas/COHR_Coherent",
+  "financials": null,
+  "claims": [],
+  "public_mode": true
+}

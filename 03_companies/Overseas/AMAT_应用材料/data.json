@@ -1,0 +1,15 @@
+{
+  "id": "AMAT_应用材料",
+  "code": "AMAT",
+  "ticker": "AMAT",
+  "name": "应用材料",
+  "market": "Overseas",
+  "sector": "半导体设备",
+  "industry_board": "/02_industries/semi_equipment/board.html",
+  "has_custom_board": true,
+  "has_profile": false,
+  "folder_path": "03_companies/Overseas/AMAT_应用材料",
+  "financials": null,
+  "claims": [],
+  "public_mode": true
+}

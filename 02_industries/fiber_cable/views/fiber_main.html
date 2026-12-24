@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>光纤光缆 研究看板</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #f8f9fa;
+    --card: #ffffff;
+    --border: #e9ecef;
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --accent: #0891b2;
+    --up: #16a34a;
+    --down: #dc2626;
+    --neutral: #d97706;
+    --up-bg: #f0fdf4;
+    --down-bg: #fef2f2;
+    --neutral-bg: #fffbeb;
+    --tag-bg: #ecfeff;
+    --tag-text: #0e7490;
+    --ai-color: #7c3aed;
+    --ai-bg: #faf5ff;
+    --ai-border: #c4b5fd;
+    --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+  }
+  .header-left { display: flex; align-items: center; gap: 14px; }
+  .sector-name { font-size: 20px; font-weight: 700; }
+  .sector-sub { font-size: 13px; color: var(--text-secondary); }
+  .outlook-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600;
+    background: var(--up-bg); color: var(--up); border: 1px solid #86efac;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; color: var(--text-secondary);
+    text-decoration: none; padding: 4px 10px;
+    border: 1px solid var(--border); border-radius: 6px;
+    background: var(--bg);
+  }
+  .back-link:hover { color: var(--accent); border-color: #a5f3fc; }
+  .header-meta { font-size: 12px; color: var(--text-secondary); text-align: right; }
+  .container { max-width: 1340px; margin: 0 auto; padding: 24px 32px; }
+  .notice-bar {
+    background: #ecfeff; border: 1px solid #a5f3fc; border-radius: 8px;
+    padding: 10px 16px; margin-bottom: 20px;
+    font-size: 12px; color: #0e7490;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-title {
+    font-size: 14px; font-weight: 700; color: var(--text-primary);
+    margin-bottom: 14px; padding-bottom: 7px;
+    border-bottom: 2px solid var(--accent);
+    display: flex; align-items: center; gap: 7px;
+  }
+
+  /* KPI */
+  .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 26px; }
+  .kpi-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px 18px; box-shadow: var(--shadow);
+  }
+  .kpi-label { font-size: 11px; color: var(--text-secondary); margin-bottom: 5px; text-transform: uppercase; letter-spacing: .3px; }
+  .kpi-value { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .kpi-note { font-size: 11px; color: var(--text-secondary); }
+  .kpi-up { color: var(--up); }
+  .kpi-down { color: var(--down); }
+  .kpi-ai { color: var(--ai-color); }
+  .kpi-accent { color: var(--accent); }
+
+  /* Layout */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 26px; }
+  .two-col-l { display: grid; grid-template-columns: 3fr 2fr; gap: 14px; margin-bottom: 26px; }
+  .two-col-r { display: grid; grid-template-columns: 2fr 3fr; gap: 14px; margin-bottom: 26px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 26px; }
+
+  /* Chart */
+  .chart-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px 20px; box-shadow: var(--shadow);
+  }
+  .chart-card h3 { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 12px; text-transform: uppercase; letter-spacing: .4px; }
+  .chart-wrapper { position: relative; height: 240px; }
+  .chart-wrapper-sm { position: relative; height: 200px; }
+
+  /* Table */
+  .table-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px 20px; box-shadow: var(--shadow);
+    margin-bottom: 18px; overflow-x: auto;
+  }
+  .table-card h3 { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 12px; text-transform: uppercase; letter-spacing: .4px; }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    text-align: left; padding: 8px 12px; font-size: 11px; font-weight: 600;
+    color: var(--text-secondary); background: var(--bg);
+    border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  th.r, td.r { text-align: right; }
+  td { padding: 8px 12px; font-size: 13px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #fafbfc; }
+
+  /* Supply/demand table special rows */
+  .row-gap-pos td { color: var(--neutral); font-weight: 700; }
+  .row-gap-neg td { color: var(--down); font-weight: 700; }
+  .row-total td { background: #f0fdf4 !important; font-weight: 700; border-top: 2px solid #86efac; }
+  .row-sub td:first-child { padding-left: 22px; font-size: 12px; color: var(--text-secondary); }
+  .row-sub td { font-size: 12px; }
+  .row-ai td { background: var(--ai-bg); }
+  .row-ai td:first-child { color: var(--ai-color); font-weight: 700; }
+  .row-section td { background: #f8f9fa; font-weight: 700; font-size: 12px; color: var(--text-secondary); padding: 5px 12px; border-bottom: 1px solid var(--border); }
+  .num { font-variant-numeric: tabular-nums; text-align: right; }
+  .bold { font-weight: 700; }
+
+  /* Tags */
+  .tag {
+    display: inline-block; padding: 2px 8px; border-radius: 4px;
+    font-size: 11px; font-weight: 600;
+  }
+  .tag-focus   { background: var(--up-bg);      color: var(--up);           border: 1px solid #86efac; }
+  .tag-watch   { background: var(--neutral-bg); color: var(--neutral);     border: 1px solid #fcd34d; }
+  .tag-neutral { background: var(--bg);         color: var(--text-secondary); border: 1px solid var(--border); }
+  .tag-loc     { background: var(--tag-bg);     color: var(--tag-text);    border: 1px solid #a5f3fc; }
+  .tag-ai      { background: var(--ai-bg);      color: var(--ai-color);    border: 1px solid var(--ai-border); }
+  .tag-down    { background: var(--down-bg);    color: var(--down);        border: 1px solid #fca5a5; }
+
+  /* Progress bar */
+  .bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .bar { height: 6px; background: var(--border); border-radius: 3px; width: 72px; overflow: hidden; flex-shrink: 0; }
+  .bar-fill { height: 100%; border-radius: 3px; }
+  .bar-pct { font-size: 12px; color: var(--text-secondary); min-width: 36px; }
+
+  /* Insight box */
+  .insight-box {
+    background: var(--bg); border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0; padding: 12px 14px;
+    font-size: 12.5px; line-height: 1.75; margin-top: 12px;
+  }
+  .insight-box.ai { border-left-color: var(--ai-color); background: var(--ai-bg); }
+  .insight-box.warn { border-left-color: var(--neutral); background: var(--neutral-bg); }
+
+  /* Capacity section header */
+  .cap-header {
+    font-size: 11px; font-weight: 700; color: var(--tag-text);
+    background: var(--tag-bg); padding: 5px 12px;
+    border-bottom: 1px solid #a5f3fc;
+  }
+  .cap-total td { background: #ecfeff !important; font-weight: 700; border-top: 1px solid #a5f3fc; }
+
+  /* Timeline */
+  .tl-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-dot { width: 9px; height: 9px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+  .tl-dot-pending { background: var(--neutral); }
+  .tl-dot-track   { background: var(--accent); }
+  .tl-dot-done    { background: var(--up); }
+  .tl-date { font-size: 11px; color: var(--text-secondary); white-space: nowrap; min-width: 68px; margin-top: 2px; }
+  .tl-content { flex: 1; }
+  .tl-event { font-size: 13px; font-weight: 500; }
+  .tl-meta { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+  .tl-status { font-size: 11px; padding: 2px 7px; border-radius: 4px; white-space: nowrap; align-self: flex-start; margin-top: 2px; }
+  .status-pending { background: var(--neutral-bg); color: var(--neutral); }
+  .status-track   { background: var(--tag-bg);     color: var(--tag-text); }
+  .status-done    { background: var(--up-bg);      color: var(--up); }
+
+  /* Judgment */
+  .judgment-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 14px; margin-bottom: 26px; }
+  .judgment-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px 20px; box-shadow: var(--shadow);
+  }
+  .judgment-card h3 { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .4px; }
+  .logic-text { font-size: 13.5px; line-height: 1.8; background: var(--bg); border-radius: 6px; padding: 14px 16px; border-left: 3px solid var(--accent); }
+  .risk-item { display: flex; gap: 8px; margin-bottom: 8px; font-size: 13px; align-items: flex-start; }
+  .risk-num { background: var(--down-bg); color: var(--down); font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 3px; margin-top: 1px; flex-shrink: 0; }
+
+  code { font-size: 11px; background: var(--tag-bg); color: var(--tag-text); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+
+  .bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 26px; }
+
+  .sensitivity-workbench { display:grid; grid-template-columns:340px 1fr; gap:14px; margin-bottom:26px; }
+  .sensitivity-panel,.sensitivity-card,.sensitivity-table { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; box-shadow:var(--shadow); }
+  .sensitivity-panel { border-color:#a5f3fc; }
+  .sensitivity-panel h3,.sensitivity-table h3 { font-size:13px; margin-bottom:10px; }
+  .sensitivity-sub { font-size:11px; color:var(--text-secondary); margin:-7px 0 10px; }
+  .sensitivity-input-grid { display:grid; grid-template-columns:1fr 92px; gap:7px 10px; align-items:center; font-size:12px; }
+  .sensitivity-input { width:100%; border:1px solid #67e8f9; background:#ecfeff; border-radius:6px; padding:5px 7px; text-align:right; color:var(--text-primary); font-weight:600; }
+  .sensitivity-divider { border:0; border-top:1px solid var(--border); margin:14px 0; }
+  .sensitivity-company-grid { display:grid; grid-template-columns:1fr 82px 82px; gap:6px; align-items:center; font-size:11px; }
+  .sensitivity-company-grid .head { color:var(--text-secondary); text-align:center; }
+  .sensitivity-error { min-height:18px; color:var(--down); font-size:11px; margin-top:7px; }
+  .sensitivity-reset { width:100%; border:1px solid var(--border); background:var(--bg); border-radius:6px; padding:7px; cursor:pointer; }
+  .sensitivity-results { min-width:0; }
+  .sensitivity-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .sensitivity-card { border-top:3px solid var(--ai-color); }
+  .sensitivity-card .ticker { color:var(--text-secondary); font-size:11px; }
+  .sensitivity-profit { font-size:22px; font-weight:800; margin:9px 0 1px; }
+  .sensitivity-row { display:flex; justify-content:space-between; gap:8px; margin-top:7px; font-size:12px; }
+  .sensitivity-upside { color:var(--up); }
+  .sensitivity-table { margin-top:10px; overflow-x:auto; }
+  .sensitivity-table table { min-width:560px; }
+  .sensitivity-note { margin-top:9px; font-size:11px; color:var(--text-secondary); }
+  @media (max-width: 1000px) {
+    .sensitivity-workbench { grid-template-columns:1fr; }
+    .sensitivity-cards { grid-template-columns:1fr; }
+    .kpi-grid { grid-template-columns: repeat(3,1fr); }
+    .two-col, .two-col-l, .two-col-r, .bottom-grid, .judgment-grid, .three-col { grid-template-columns: 1fr; }
+  }
+</style>
+<style>
+/* industry-dashboard-shell:start */
+:root{--bg:#f4f6f1;--card:#fff;--paper:#fff;--border:#dce2d8;--line:#dce2d8;
+ --text:#1d292c;--text-primary:#1d292c;--text2:#667477;--text-secondary:#667477;
+ --accent:#247052;--deep:#23483f;--green:#247052}
+body{background:#f4f6f1!important;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif}
+.industry-shell{position:relative;z-index:101;display:flex;align-items:center;gap:10px 14px;
+ flex-wrap:wrap;padding:11px max(20px,calc((100vw - 1280px)/2));background:#23483f;
+ color:#fff;font:500 12px/1.5 "Microsoft YaHei","PingFang SC",sans-serif}
+.industry-shell *{box-sizing:border-box}
+.industry-shell a{color:#d7f2df!important;text-decoration:none!important;font-weight:700}
+.industry-shell a:hover{text-decoration:underline!important}
+.industry-shell__name{font-weight:800;font-size:13px;color:#fff}
+.industry-shell__kind{border:1px solid #91bd9e;border-radius:999px;padding:2px 8px;color:#e9f8ed}
+.industry-shell__asof{margin-left:auto;color:#e2efe5}
+body a[data-industry-legacy-back="1"]{display:none!important}
+@media(max-width:680px){.industry-shell{padding:10px 15px}.industry-shell__asof{margin-left:0;width:100%}}
+/* industry-dashboard-shell:end */
+</style></head>
+<body><!-- industry-dashboard-shell:start --><nav class="industry-shell" aria-label="行业看板统一导航"><a href="../../../工作站.html">行业看板</a><span aria-hidden="true">/</span><span class="industry-shell__name">光纤光缆 研究看板</span><span class="industry-shell__kind">行业总览</span><span class="industry-shell__asof">数据日期与口径见正文</span></nav><!-- industry-dashboard-shell:end --><!-- industry-review:start --><aside class="industry-review" style="padding:10px 20px;background:#fff8e5;color:#665424;font-size:12px;line-height:1.7;border-bottom:1px solid #e7ddbc"><strong>口径说明 · 页面修订2026-09-22</strong>｜交互测算使用2026-07-05周频底稿市值；历史0429比较表使用其原始市值。不同基准的上涨空间不可直接横比。模型利润率是情景结果，成本/产销假设仍需业务验证。</aside><!-- industry-review:end -->
+
+<header class="header">
+  <div class="header-left">
+    <span class="sector-name">光纤光缆</span>
+    <span class="sector-sub">光纤预制棒 · 光缆 · 海底缆 · AI 数据中心光纤</span>
+    <span class="outlook-badge">🟢 供需转紧</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <a class="back-link" href="../../../工作站.html" data-industry-legacy-back="1">← 行业基本面入口</a>
+    <div class="header-meta">
+      研究看板 · TMT 产业链<br>
+      更新：2026-06-17 · 数据源：AI光纤供需测算 20260519
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="notice-bar">
+    📊 数据源：<strong>AI光纤供需测算 20260519</strong>（主模型：光纤市场供需测算 / AI光纤需求测算 / 产能2025-27 / MPO需求测算）+
+    <strong>个股测算 0329/0429</strong>（弹性测算）。下方各节数据均回溯至原始工作表。
+  </div>
+
+  <!-- ══════════ KPI ══════════ -->
+  <div class="section-title"><span>📊</span>核心指标一览（基准情景）</div>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">光纤供需缺口 26E</div>
+      <div class="kpi-value kpi-down">−5.4%</div>
+      <div class="kpi-note">25A 已转缺口（−9.2%）→ 26E 持续偏紧</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">AI 光纤需求占比 26E</div>
+      <div class="kpi-value kpi-ai">15.9%</div>
+      <div class="kpi-note">↑ 25A 8.3% → 26E 15.9% → 27E 24.8%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">需求增量 25→26（亿芯km）</div>
+      <div class="kpi-value kpi-up">+1.5</div>
+      <div class="kpi-note">6.4→7.9，YoY +24.1%；AI+DCI贡献 1.0</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">全球光棒产能 26年底</div>
+      <div class="kpi-value kpi-accent">2.62<span style="font-size:13px">万吨</span></div>
+      <div class="kpi-note">+12.4% YoY；利用率从80%→95%是关键变量</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">SM-16光缆需求 26E</div>
+      <div class="kpi-value kpi-ai">9,204<span style="font-size:13px">万芯km</span></div>
+      <div class="kpi-note">800G/1.6T DR主力用缆，YoY +246%</div>
+    </div>
+  </div>
+
+  <!-- ══════════ 个股盈利弹性测算 ══════════ -->
+  <div class="section-title"><span>🧮</span>个股盈利弹性测算（2026E）</div>
+  <div class="sensitivity-workbench">
+    <div class="sensitivity-panel">
+      <h3>① 行业价格假设</h3>
+      <div class="sensitivity-sub">元/芯公里 · 联动三家公司</div>
+      <div class="sensitivity-input-grid">
+        <label for="g652-domestic-price">652D 国内价</label><input class="sensitivity-input" id="g652-domestic-price" type="number" min="0" max="1000" step="1">
+        <label for="g652-overseas-price">652D 海外价</label><input class="sensitivity-input" id="g652-overseas-price" type="number" min="0" max="1000" step="1">
+        <label for="non652-domestic-price">非 652D 国内基准价</label><input class="sensitivity-input" id="non652-domestic-price" type="number" min="0" max="1000" step="1">
+        <label for="non652-overseas-price">非 652D 海外基准价</label><input class="sensitivity-input" id="non652-overseas-price" type="number" min="0" max="1000" step="1">
+      </div>
+      <hr class="sensitivity-divider">
+      <h3>② 公司结构参数</h3>
+      <div class="sensitivity-company-grid">
+        <span></span><span class="head">652D占比</span><span class="head">非652D系数</span>
+        <strong>亨通</strong><input class="sensitivity-input" id="hengtong-g652-share" type="number" min="0" max="100" step="1"><input class="sensitivity-input" id="hengtong-realization" type="number" min="0" max="100" step="0.1">
+        <strong>中天</strong><input class="sensitivity-input" id="zhongtian-g652-share" type="number" min="0" max="100" step="1"><input class="sensitivity-input" id="zhongtian-realization" type="number" min="0" max="100" step="0.1">
+        <strong>长飞</strong><input class="sensitivity-input" id="yangtze-g652-share" type="number" min="0" max="100" step="1"><input class="sensitivity-input" id="yangtze-realization" type="number" min="0" max="100" step="0.1">
+      </div>
+      <div class="sensitivity-note">长飞默认实现价系数 71.4%，对应非 652D 实现价约 100 元，反映散纤较少、数据中心大单较多。</div>
+      <div class="sensitivity-error" id="sensitivity-error" aria-live="polite"></div>
+      <button class="sensitivity-reset" id="reset-sensitivity" type="button">恢复 Excel 基准值</button>
+    </div>
+    <div class="sensitivity-results">
+      <div class="sensitivity-cards" id="sensitivity-cards"></div>
+      <div class="sensitivity-table">
+        <h3>关键结果横向比较</h3>
+        <table>
+          <thead><tr><th>指标</th><th class="r">亨通</th><th class="r">中天</th><th class="r">长飞</th></tr></thead>
+          <tbody id="sensitivity-comparison"></tbody>
+        </table>
+      </div>
+      <div class="sensitivity-note">口径：复刻“弹性测算-复杂最新版”；产能利用率、地域结构、成本费用与 PE 按原表固定。当前市值取自 TMT周度涨跌幅.xlsx（2026-07-05）。</div>
+    </div>
+  </div>
+
+  <!-- ══════════ 供需总览 ══════════ -->
+  <div class="section-title"><span>⚖️</span>供需平衡总览</div>
+  <div class="two-col-l">
+    <div class="table-card" style="margin-bottom:0;align-self:start;">
+      <h3>供需平衡数据表（基准情景）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>指标</th>
+            <th class="r">CY23A</th>
+            <th class="r">CY24A</th>
+            <th class="r">CY25A</th>
+            <th class="r">CY26E</th>
+            <th class="r">CY27E</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-section"><td colspan="6">── 供给端</td></tr>
+          <tr>
+            <td>全球光棒产能（万吨）</td>
+            <td class="r num">2.3</td><td class="r num">2.3</td>
+            <td class="r num">2.3</td><td class="r num bold" style="color:var(--accent)">2.6</td>
+            <td class="r num">3.1</td>
+          </tr>
+          <tr class="row-sub">
+            <td>— 国内占比</td>
+            <td class="r">57%</td><td class="r">56%</td>
+            <td class="r">54%</td><td class="r">53%</td><td class="r">51%</td>
+          </tr>
+          <tr class="row-sub">
+            <td>— 产能利用率</td>
+            <td class="r">75%</td><td class="r">75%</td>
+            <td class="r">80%</td><td class="r bold" style="color:var(--neutral)">95%</td>
+            <td class="r bold" style="color:var(--neutral)">95%</td>
+          </tr>
+          <tr class="row-sub">
+            <td>— 拉丝效率（万芯km/吨）</td>
+            <td class="r">3.30</td><td class="r">3.30</td>
+            <td class="r">3.10</td><td class="r">3.00</td><td class="r">3.00</td>
+          </tr>
+          <tr>
+            <td class="bold">光纤产量（亿芯km）</td>
+            <td class="r num bold">5.6</td><td class="r num bold">5.7</td>
+            <td class="r num bold">5.8</td><td class="r num bold" style="color:var(--accent)">7.5</td>
+            <td class="r num bold">8.8</td>
+          </tr>
+          <tr class="row-sub">
+            <td>— YoY</td>
+            <td class="r">—</td><td class="r">+0.8%</td>
+            <td class="r">+1.7%</td><td class="r bold" style="color:var(--up)">+29.2%</td>
+            <td class="r">+17.5%</td>
+          </tr>
+          <tr class="row-section"><td colspan="6">── 需求端</td></tr>
+          <tr>
+            <td class="bold">光纤需求（亿芯km）</td>
+            <td class="r num bold">5.1</td><td class="r num bold">5.3</td>
+            <td class="r num bold">6.4</td><td class="r num bold">7.9</td>
+            <td class="r num bold">9.2</td>
+          </tr>
+          <tr class="row-sub">
+            <td>— YoY</td>
+            <td class="r">—</td><td class="r">+2.7%</td>
+            <td class="r bold" style="color:var(--up)">+21.1%</td>
+            <td class="r">+24.1%</td><td class="r">+15.8%</td>
+          </tr>
+          <tr class="row-section"><td colspan="6">── 供需平衡</td></tr>
+          <tr class="row-gap-pos">
+            <td>供需冗余/缺口</td>
+            <td class="r">+10.2%</td><td class="r">+8.2%</td>
+            <td class="r" style="color:var(--down)">−9.2%</td>
+            <td class="r" style="color:var(--down)">−5.4%</td>
+            <td class="r" style="color:var(--down)">−4.0%</td>
+          </tr>
+          <tr>
+            <td>供需状态</td>
+            <td class="r"><span class="tag tag-neutral">过剩</span></td>
+            <td class="r"><span class="tag tag-neutral">过剩</span></td>
+            <td class="r"><span class="tag tag-down">缺口</span></td>
+            <td class="r"><span class="tag tag-down">缺口</span></td>
+            <td class="r"><span class="tag tag-down">缺口</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══════════ 扩产追踪：新进入者/新增产能 ══════════ -->
+  <div class="section-title"><span>🏗️</span>扩产追踪：光纤/光棒新进入者与新增产能（2026年最新公告）</div>
+  <div class="table-card">
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot tl-dot-done"></div>
+        <div class="tl-date">2026-06</div>
+        <div class="tl-content">
+          <div class="tl-event">大族激光 002008 —— 张家港扩产，收购领纤科技切入空芯光纤</div>
+          <div class="tl-meta">公告收购领纤科技 <b style="color:var(--down)">51%</b> 股权切入空芯光纤，同时投资 <b style="color:var(--down)">25.2 亿元</b>在张家港建设光纤及预制棒项目，总规划年产 <b style="color:var(--down)">2000 吨</b>预制棒（含合成石英）+ <b style="color:var(--down)">6000 万芯公里</b>通信光纤（含空芯光纤），分二期：一期投 <b style="color:var(--down)">15.2 亿元</b>建 <b style="color:var(--down)">1200 吨</b>预制棒/<b style="color:var(--down)">3600 万芯公里</b>光纤，二期投 <b style="color:var(--down)">10 亿元</b>建 <b style="color:var(--down)">800 吨</b>预制棒/<b style="color:var(--down)">2400 万芯公里</b>光纤（一/二期建设期不超 <b style="color:var(--down)">12/24 个月</b>）；生产线兼容空芯/实心光纤，预制棒及合成石英设备由子公司永通智造自供。</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot tl-dot-done"></div>
+        <div class="tl-date">2026-07-10</div>
+        <div class="tl-content">
+          <div class="tl-event">领益智造 002600 —— 参与富通嘉善重整，取得控制权</div>
+          <div class="tl-meta">公告拟以不超过 <b style="color:var(--down)">40 亿元</b>重整投资成本取得富通集团(嘉善)通信技术公司控制权（整体估值约 <b style="color:var(--down)">70 亿</b>）。富通嘉善拥有成熟的光棒-光纤-光缆资产，光棒年综合产能约 <b style="color:var(--down)">1000—1500 吨</b>（对比康宁约 <b style="color:var(--down)">5000 吨</b>/长飞约 <b style="color:var(--down)">4500 吨</b>/亨通约 <b style="color:var(--down)">3500 吨</b>/中天约 <b style="color:var(--down)">3200 吨</b>）；产品含 G654E、G657A2/A1、G652D、保偏、空芯等。需注意：该产能属于整合行业现有产能，且据业内交流其缺少预制棒（芯棒）环节，套管需外购（如德国贺利氏）。</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot tl-dot-done"></div>
+        <div class="tl-date">2026-07</div>
+        <div class="tl-content">
+          <div class="tl-event">烽火通信 600498 —— 定增募资不超<b style="color:var(--down)">29.13亿元</b>，扩产预制棒+特种光纤</div>
+          <div class="tl-meta">拟非公开发行募资不超过 <b style="color:var(--down)">29.13 亿元</b>，投向 <b style="color:var(--down)">6</b> 个项目，新增产能包括：①多模及特种光纤智能制造——多模光纤 <b style="color:var(--down)">200 万芯公里</b>+特种光纤 <b style="color:var(--down)">17.3 万芯公里</b>（保偏、激光光纤等）；②烽火锐拓超大规格光纤预制棒项目——新增预制棒 <b style="color:var(--down)">600 吨</b>+芯棒 <b style="color:var(--down)">45 吨</b>；③藤仓烽火并购（光纤预制棒）；④泰国光纤基地——产能 <b style="color:var(--down)">2000 万芯公里</b>；⑤空芯光纤研发；⑥补流。公司现有光纤预制棒产能 <b style="color:var(--down)">2000 多吨</b>，此次增发后预制棒产能增加 <b style="color:var(--down)">600 吨</b>。</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot tl-dot-done"></div>
+        <div class="tl-date">2026-06-08</div>
+        <div class="tl-content">
+          <div class="tl-event">合盛硅业 603260 —— 年产<b style="color:var(--down)">3200吨</b>光纤预制棒项目备案通过</div>
+          <div class="tl-meta">"年产 <b style="color:var(--down)">3200 吨</b>光纤预制棒项目"备案审批通过；据产业调研，可能一次性上 <b style="color:var(--down)">3200 吨</b>，也可能先干一期 <b style="color:var(--down)">1600 吨</b>、二期再+<b style="color:var(--down)">1600 吨</b>（视设备采购谈判），老板目标今年年底开始设备安装。按行业口径，<b style="color:var(--down)">3200 吨</b>光棒大致对应 <b style="color:var(--down)">1 亿芯公里</b>左右光纤。逻辑基础：公司原有 <b style="color:var(--down)">5 万吨</b>多晶硅/光伏资产（厂房、洁净室现成），依托多晶硅副产四氯化硅（技改生产 <b style="color:var(--down)">2 万吨</b>高纯四氯化硅），不算完全跨行，且成本有优势；头部光纤成建制团队已入职、海外设备下半年逐步交付。</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot tl-dot-track"></div>
+        <div class="tl-date">洽谈中</div>
+        <div class="tl-content">
+          <div class="tl-event">晶澳科技 002459 —— 与康宁洽谈合作光纤预制棒</div>
+          <div class="tl-meta">据华创证券，晶澳正与康宁洽谈合作做光纤预制棒，一期<b style="color:var(--down)">数百吨</b>、长期<b style="color:var(--down)">数千吨</b>；合作基础较深（晶澳美国光伏组件产能卖给康宁、阿曼光伏电池产能亦有协同），后续或深入绑定。注意：此项属于合作洽谈阶段的信息（研报纪要口径），暂无正式产能公告，具体吨数尚未官方确认。</div>
+        </div>
+      </div>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-top:8px;">口径说明：以上均为跨界/新进入者及现有厂商新公告扩产项目，与上方"供给侧：光棒产能明细"（长飞/亨通/中天/烽火等存量测算）为两套口径，暂未并入供需平衡总览的产能假设，仅作为潜在增量跟踪。</div>
+  </div>
+
+  <!-- ══════════ 供需平衡总览（财通证券版，独立补充口径） ══════════ -->
+  <div class="section-title"><span>📎</span>供需平衡总览（财通证券版）</div>
+  <div class="table-card">
+    <h3>全球光纤&光棒行业供需预测（财通证券，独立测算口径，不替代上方基准情景）</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>模块</th>
+          <th>公司/需求场景</th>
+          <th class="r">单位</th>
+          <th class="r">2026E</th>
+          <th class="r">2027E</th>
+          <th class="r">2028E</th>
+          <th class="r">2029E</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-section"><td colspan="7">── 供给侧</td></tr>
+        <tr><td rowspan="14">供给侧</td><td>长飞光纤</td><td class="r">t</td><td class="r num">4000</td><td class="r num">4000</td><td class="r num">4000</td><td class="r num">4000</td></tr>
+        <tr><td>亨通光电</td><td class="r">t</td><td class="r num">3600</td><td class="r num">4400</td><td class="r num">4400</td><td class="r num">4400</td></tr>
+        <tr><td>烽火通信</td><td class="r">t</td><td class="r num">2500</td><td class="r num">2600</td><td class="r num">3500</td><td class="r num">3500</td></tr>
+        <tr><td>中天科技</td><td class="r">t</td><td class="r num">2800</td><td class="r num">3200</td><td class="r num">3800</td><td class="r num">3800</td></tr>
+        <tr><td>永鼎股份</td><td class="r">t</td><td class="r num">450</td><td class="r num">950</td><td class="r num">950</td><td class="r num">950</td></tr>
+        <tr><td>杭电股份（富春江）</td><td class="r">t</td><td class="r num">300</td><td class="r num">500</td><td class="r num">800</td><td class="r num">800</td></tr>
+        <tr><td>通鼎互联</td><td class="r">t</td><td class="r num">500</td><td class="r num">1200</td><td class="r num">1500</td><td class="r num">1500</td></tr>
+        <tr><td>特发信息</td><td class="r">t</td><td class="r num">0</td><td class="r num">300</td><td class="r num">600</td><td class="r num">1200</td></tr>
+        <tr><td>远东股份</td><td class="r">t</td><td class="r num">800</td><td class="r num">2000</td><td class="r num">2000</td><td class="r num">2000</td></tr>
+        <tr><td>合盛硅业</td><td class="r">t</td><td class="r num">0</td><td class="r num">0</td><td class="r num">0</td><td class="r num">0</td></tr>
+        <tr><td>大族激光</td><td class="r">t</td><td class="r num">0</td><td class="r num">0</td><td class="r num">0</td><td class="r num">0</td></tr>
+        <tr><td>俊知集团</td><td class="r">t</td><td class="r num">400</td><td class="r num">1000</td><td class="r num">1000</td><td class="r num">1000</td></tr>
+        <tr><td>其它国内企业（含复产）</td><td class="r">t</td><td class="r num">1000</td><td class="r num">1200</td><td class="r num">1500</td><td class="r num">2000</td></tr>
+        <tr><td>海外（美、日）</td><td class="r">t</td><td class="r num">6600</td><td class="r num">7500</td><td class="r num">9500</td><td class="r num">9500</td></tr>
+        <tr class="row-sub"><td></td><td class="bold">Total - 光棒</td><td class="r">t</td><td class="r num bold">20700</td><td class="r num bold">28850</td><td class="r num bold">33550</td><td class="r num bold">34650</td></tr>
+        <tr class="row-sub"><td></td><td class="bold">Total - 光纤（折算）</td><td class="r">亿芯公里</td><td class="r num bold">6.21</td><td class="r num bold">8.655</td><td class="r num bold">10.065</td><td class="r num bold">10.395</td></tr>
+        <tr class="row-section"><td colspan="7">── 需求侧</td></tr>
+        <tr><td rowspan="4">需求侧</td><td>全球运营商</td><td class="r">亿芯公里</td><td class="r num">4.5</td><td class="r num">4.73</td><td class="r num">4.91</td><td class="r num">5.11</td></tr>
+        <tr><td>全球AI数据中心（含DCI）</td><td class="r">亿芯公里</td><td class="r num">1.4</td><td class="r num">2.66</td><td class="r num">4.52</td><td class="r num">6.78</td></tr>
+        <tr><td>全球无人机（657 A2）</td><td class="r">亿芯公里</td><td class="r num">1.45</td><td class="r num">1.85</td><td class="r num">2.35</td><td class="r num">2.95</td></tr>
+        <tr class="row-sub"><td class="bold">Total</td><td class="r">亿芯公里</td><td class="r num bold">7.35</td><td class="r num bold">9.24</td><td class="r num bold">11.78</td><td class="r num bold">14.84</td></tr>
+        <tr class="row-section"><td colspan="7">── 供需缺口</td></tr>
+        <tr class="row-gap-pos">
+          <td colspan="2">缺口率（供给-需求）/需求</td><td class="r">%</td>
+          <td class="r" style="color:var(--down)">−15.51%</td>
+          <td class="r" style="color:var(--down)">−6.33%</td>
+          <td class="r" style="color:var(--down)">−14.56%</td>
+          <td class="r" style="color:var(--down)">−29.95%</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="font-size:12px;color:var(--muted);margin-top:8px;">数据源：财通证券《全球光纤&光棒行业供需预测》（截图录入，2026-07-13）。供给侧单位为光棒吨数，按折算系数换算为光纤亿芯公里；本表与上方"供需平衡数据表（基准情景）"为两套独立口径，暂不做合并调整，仅并列参考。</div>
+  </div>
+
+  <!-- ══════════ 需求侧拆解 ══════════ -->
+  <div class="section-title"><span>📉</span>需求侧拆解（亿芯公里）</div>
+  <div class="two-col-r">
+    <div class="table-card" style="margin-bottom:0;align-self:start;">
+      <h3>需求分项明细（光纤市场供需测算 · 基准情景）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>需求来源</th>
+            <th class="r">CY23A</th>
+            <th class="r">CY24A</th>
+            <th class="r">CY25A</th>
+            <th class="r">CY26E</th>
+            <th class="r">CY27E</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#f8f9fa;">
+            <td class="bold">电信市场合计</td>
+            <td class="r bold">4.6</td><td class="r bold">4.6</td>
+            <td class="r bold">4.7</td><td class="r bold">4.8</td><td class="r bold">5.0</td>
+          </tr>
+          <tr class="row-sub">
+            <td>— 国内电信</td>
+            <td class="r">2.3</td><td class="r">2.2</td>
+            <td class="r">2.2</td><td class="r">2.2</td><td class="r">2.2</td>
+          </tr>
+          <tr class="row-sub">
+            <td>— 海外电信</td>
+            <td class="r">2.3</td><td class="r">2.4</td>
+            <td class="r">2.5</td><td class="r">2.6</td><td class="r">2.8</td>
+          </tr>
+          <tr class="row-sub">
+            <td>— 电信占比</td>
+            <td class="r">90.4%</td><td class="r">86.5%</td>
+            <td class="r">73.6%</td>
+            <td class="r bold" style="color:var(--neutral)">60.9%</td>
+            <td class="r">54.0%</td>
+          </tr>
+          <tr class="row-ai">
+            <td>数据中心-AI</td>
+            <td class="r num">0.1</td><td class="r num">0.2</td>
+            <td class="r num">0.5</td><td class="r num bold">1.3</td>
+            <td class="r num bold">2.3</td>
+          </tr>
+          <tr class="row-sub row-ai" style="background:#faf5ff;">
+            <td style="color:var(--ai-color)">— AI占比</td>
+            <td class="r">1.1%</td><td class="r">3.9%</td>
+            <td class="r">8.3%</td>
+            <td class="r bold" style="color:var(--ai-color)">15.9%</td>
+            <td class="r bold" style="color:var(--ai-color)">24.8%</td>
+          </tr>
+          <tr class="row-sub row-ai" style="background:#faf5ff;">
+            <td style="color:var(--ai-color)">— YoY</td>
+            <td class="r">—</td>
+            <td class="r">+254%</td>
+            <td class="r">+158%</td>
+            <td class="r bold" style="color:var(--ai-color)">+138%</td>
+            <td class="r">+81%</td>
+          </tr>
+          <tr>
+            <td>数据中心-非AI</td>
+            <td class="r">0.2</td><td class="r">0.2</td>
+            <td class="r">0.2</td><td class="r">0.2</td><td class="r">0.2</td>
+          </tr>
+          <tr>
+            <td>DCI（数据中心互联）</td>
+            <td class="r">0.0</td><td class="r">0.1</td>
+            <td class="r">0.2</td><td class="r bold" style="color:var(--accent)">0.4</td>
+            <td class="r bold" style="color:var(--accent)">0.9</td>
+          </tr>
+          <tr class="row-sub">
+            <td>— DCI YoY</td>
+            <td class="r">—</td><td class="r">+431%</td>
+            <td class="r">+158%</td>
+            <td class="r">+178%</td><td class="r">+107%</td>
+          </tr>
+          <tr>
+            <td>其他</td>
+            <td class="r">0.2</td><td class="r">0.3</td>
+            <td class="r" style="color:var(--neutral)">0.8</td>
+            <td class="r">1.2</td><td class="r">0.9</td>
+          </tr>
+          <tr class="row-total">
+            <td>合计需求（亿芯km）</td>
+            <td class="r">5.1</td><td class="r">5.3</td>
+            <td class="r">6.4</td><td class="r">7.9</td><td class="r">9.2</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="insight-box ai">
+        <strong>AI+DCI 合计增量：</strong>23A 0.1 → 24A 0.3 → 25A 0.7 → <strong>26E 1.7 亿芯km</strong> → 27E 3.2 亿芯km。
+        25→26 单年增量 1.0 亿芯km，超过全部电信需求新增（0.1 亿芯km）的约 10 倍。
+        AI 成为边际定价权来源，电信周期不再是核心变量。
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h3>需求结构演变（堆叠，亿芯公里）</h3>
+      <div class="chart-wrapper" style="height:300px;">
+        <canvas id="demandStackChart"></canvas>
+      </div>
+      <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;">
+        <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text-secondary)"><span style="width:10px;height:10px;background:#64748b;border-radius:2px;display:inline-block"></span>国内电信</span>
+        <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text-secondary)"><span style="width:10px;height:10px;background:#94a3b8;border-radius:2px;display:inline-block"></span>海外电信</span>
+        <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--ai-color);font-weight:700"><span style="width:10px;height:10px;background:#7c3aed;border-radius:2px;display:inline-block"></span>DC-AI ▲</span>
+        <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text-secondary)"><span style="width:10px;height:10px;background:#c4b5fd;border-radius:2px;display:inline-block"></span>DC-非AI</span>
+        <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text-secondary)"><span style="width:10px;height:10px;background:#0891b2;border-radius:2px;display:inline-block"></span>DCI</span>
+        <span style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text-secondary)"><span style="width:10px;height:10px;background:#e2e8f0;border-radius:2px;display:inline-block"></span>其他</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ AI光纤室内需求细化 ══════════ -->
+  <div class="section-title"><span>🔬</span>AI光纤室内需求细化（数据中心内部）</div>
+  <div class="two-col">
+    <div class="table-card" style="margin-bottom:0;">
+      <h3>室内光缆需求 · 分类型（AI光纤需求测算 · output工作表）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>光缆类型</th>
+            <th>配套规格</th>
+            <th class="r">CY23A</th>
+            <th class="r">CY24A</th>
+            <th class="r">CY25E</th>
+            <th class="r">CY26E</th>
+            <th class="r">CY27E</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>单模8芯（SM-8）</td>
+            <td style="font-size:11px;color:var(--text-secondary)">SR方案，短距机柜间</td>
+            <td class="r">225</td><td class="r">630</td>
+            <td class="r">924</td><td class="r">827</td><td class="r">726</td>
+          </tr>
+          <tr class="row-ai">
+            <td>单模16芯（SM-16）</td>
+            <td style="font-size:11px;color:var(--ai-color)">800G/1.6T DR并行·Leaf-Spine主力</td>
+            <td class="r">127</td><td class="r">365</td>
+            <td class="r">2,659</td>
+            <td class="r bold">9,204</td>
+            <td class="r bold">17,027</td>
+          </tr>
+          <tr class="row-sub row-ai" style="background:#faf5ff;">
+            <td style="color:var(--ai-color)">— SM-16 YoY</td>
+            <td class="r" colspan="2">—</td>
+            <td class="r bold" style="color:var(--ai-color)">+628%</td>
+            <td class="r bold" style="color:var(--ai-color)">+246%</td>
+            <td class="r">+85%</td>
+          </tr>
+          <tr>
+            <td>单模2芯（SM-2）</td>
+            <td style="font-size:11px;color:var(--text-secondary)">FR规格，中长距离</td>
+            <td class="r">134</td><td class="r">450</td>
+            <td class="r">1,103</td><td class="r">2,193</td><td class="r">3,078</td>
+          </tr>
+          <tr style="background:#f8f9fa;">
+            <td class="bold">单模小计</td>
+            <td style="font-size:11px;color:var(--text-secondary)">单模占比↑</td>
+            <td class="r bold">486</td><td class="r bold">1,445</td>
+            <td class="r bold">4,685</td>
+            <td class="r bold" style="color:var(--ai-color)">12,224</td>
+            <td class="r bold">20,830</td>
+          </tr>
+          <tr class="row-sub" style="background:#f8f9fa;">
+            <td>— 单模占比</td>
+            <td></td>
+            <td class="r">77%</td><td class="r">72%</td>
+            <td class="r">87%</td>
+            <td class="r bold" style="color:var(--ai-color)">94%</td>
+            <td class="r">96%</td>
+          </tr>
+          <tr>
+            <td>多模16芯（OM3/4/5）</td>
+            <td style="font-size:11px;color:var(--text-secondary)">多模SR，机架内超短距</td>
+            <td class="r">143</td><td class="r">559</td>
+            <td class="r">695</td><td class="r">740</td><td class="r">939</td>
+          </tr>
+          <tr class="row-total">
+            <td>合计（万芯公里）</td>
+            <td></td>
+            <td class="r">629</td><td class="r">2,003</td>
+            <td class="r">5,380</td>
+            <td class="r bold">12,964</td>
+            <td class="r bold">21,769</td>
+          </tr>
+          <tr class="row-sub">
+            <td>合计（折亿芯km）</td>
+            <td></td>
+            <td class="r">0.1</td><td class="r">0.2</td>
+            <td class="r">0.5</td>
+            <td class="r bold" style="color:var(--ai-color)">1.3</td>
+            <td class="r bold">2.2</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="insight-box ai">
+        <strong>SM-16 是核心爆发品种。</strong>每根 16 芯单模光缆长 80m，配套 800G/1.6T DR 并行方案（Leaf-Spine 互联）。
+        1.6T 主力 MPO 从 12 芯切换到 <strong>24 芯</strong>（需两段 16 芯），单支光模块带动的光纤用量是 400G 的 4-6 倍。
+        24 芯 MT 插芯良率仍在爬坡（12 孔×2 排比单排 16 孔更难），这是 SM-16 用量从 25E 起爆发的工艺约束放松窗口。
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h3>MPO 市场规模（亿美元，按芯数/类型）</h3>
+      <div class="chart-wrapper-sm">
+        <canvas id="mpoChart"></canvas>
+      </div>
+      <div style="margin-top:14px;">
+        <h3 style="margin-bottom:8px;">MPO 市场规模表（MPO需求测算工作表）</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>MPO 类型</th>
+              <th>主要配套</th>
+              <th class="r">CY24A</th>
+              <th class="r">CY25E</th>
+              <th class="r">CY26E</th>
+              <th class="r">CY27E</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>12芯单模</td>
+              <td style="font-size:11px;color:var(--text-secondary)">400G DR单模</td>
+              <td class="r">5.2</td><td class="r">12.3</td>
+              <td class="r">21.6</td><td class="r">21.4</td>
+            </tr>
+            <tr>
+              <td>16芯多模</td>
+              <td style="font-size:11px;color:var(--text-secondary)">800G多模SR</td>
+              <td class="r">8.3</td><td class="r">11.1</td>
+              <td class="r">11.7</td><td class="r">14.8</td>
+            </tr>
+            <tr>
+              <td>16芯单模</td>
+              <td style="font-size:11px;color:var(--text-secondary)">800G单模DR</td>
+              <td class="r">0.2</td><td class="r">1.7</td>
+              <td class="r">5.8</td><td class="r">7.0</td>
+            </tr>
+            <tr class="row-ai">
+              <td>24芯单模</td>
+              <td style="font-size:11px;color:var(--ai-color)">1.6T主力↑↑</td>
+              <td class="r">0.2</td><td class="r">4.4</td>
+              <td class="r bold">20.6</td>
+              <td class="r bold">50.8</td>
+            </tr>
+            <tr class="row-total">
+              <td colspan="2">合计（亿美元）</td>
+              <td class="r">13.9</td><td class="r">29.5</td>
+              <td class="r bold">59.7</td><td class="r bold">93.9</td>
+            </tr>
+            <tr class="row-sub">
+              <td colspan="2">合计（亿元 RMB）</td>
+              <td class="r">100</td><td class="r">213</td>
+              <td class="r bold">430</td><td class="r bold">676</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 供给侧：光棒产能明细 ══════════ -->
+  <div class="section-title"><span>🏭</span>供给侧：光棒产能明细（产能2025-27工作表）</div>
+  <div class="two-col">
+    <!-- 国内 -->
+    <div class="table-card" style="margin-bottom:0;">
+      <h3>国内光棒产能（年底存量，吨）</h3>
+      <div class="cap-header">国内合计：13,420 → 15,210 → 18,532 吨（占全球 57%→58%→60%）</div>
+      <table>
+        <thead>
+          <tr>
+            <th>厂商</th>
+            <th class="r">25年底</th>
+            <th class="r">26年底</th>
+            <th class="r">27年底</th>
+            <th class="r">26市占</th>
+            <th>备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>长飞光纤</strong> <code>6869.HK</code></td>
+            <td class="r">4,200</td><td class="r bold">4,500</td><td class="r">5,000</td>
+            <td class="r">
+              <div class="bar-wrap"><div class="bar"><div class="bar-fill" style="width:29.6%;background:var(--accent)"></div></div><span class="bar-pct">29.6%</span></div>
+            </td>
+            <td style="font-size:11px;color:var(--text-secondary)">国内第一，预制棒自给率最高</td>
+          </tr>
+          <tr>
+            <td><strong>亨通光电</strong> <code>600487</code></td>
+            <td class="r">3,200</td><td class="r bold">3,600</td><td class="r">4,200</td>
+            <td class="r">
+              <div class="bar-wrap"><div class="bar"><div class="bar-fill" style="width:23.7%;background:var(--accent)"></div></div><span class="bar-pct">23.7%</span></div>
+            </td>
+            <td style="font-size:11px;color:var(--text-secondary)">海底缆+海外业务占比高</td>
+          </tr>
+          <tr>
+            <td><strong>中天科技</strong> <code>600522</code></td>
+            <td class="r">2,800</td><td class="r bold">3,200</td><td class="r">3,800</td>
+            <td class="r">
+              <div class="bar-wrap"><div class="bar"><div class="bar-fill" style="width:21.0%;background:var(--accent)"></div></div><span class="bar-pct">21.0%</span></div>
+            </td>
+            <td style="font-size:11px;color:var(--text-secondary)">光缆/海缆/电缆三线协同</td>
+          </tr>
+          <tr>
+            <td><strong>烽火通信</strong> <code>600498</code></td>
+            <td class="r">2,000</td><td class="r bold">2,200</td><td class="r">3,000</td>
+            <td class="r">
+              <div class="bar-wrap"><div class="bar"><div class="bar-fill" style="width:14.5%;background:var(--accent)"></div></div><span class="bar-pct">14.5%</span></div>
+            </td>
+            <td style="font-size:11px;color:var(--text-secondary)">含锐拓（100%控股）+藤仓股权回购中</td>
+          </tr>
+          <tr>
+            <td><strong>永鼎</strong> <code>600105</code></td>
+            <td class="r">300</td><td class="r bold">350</td><td class="r">500</td>
+            <td class="r"><span class="bar-pct">2.3%</span></td>
+            <td style="font-size:11px;color:var(--text-secondary)">公司指引 27 年底达 1,000 吨</td>
+          </tr>
+          <tr>
+            <td>山东宏安</td>
+            <td class="r">500</td><td class="r">500</td><td class="r">500</td>
+            <td class="r"><span class="bar-pct">3.3%</span></td>
+            <td style="font-size:11px;color:var(--text-secondary)">暂无扩产计划</td>
+          </tr>
+          <tr>
+            <td>富通</td>
+            <td class="r" style="color:var(--text-secondary)">0</td>
+            <td class="r bold" style="color:var(--up)">300</td><td class="r">800</td>
+            <td class="r"><span class="bar-pct">2.0%</span></td>
+            <td style="font-size:11px;color:var(--up)">产能复产，26起贡献增量</td>
+          </tr>
+          <tr>
+            <td>富春江（杭电）<code>600793</code></td>
+            <td class="r">120</td><td class="r">200</td><td class="r">300</td>
+            <td class="r"><span class="bar-pct">1.3%</span></td>
+            <td style="font-size:11px;color:var(--text-secondary)">二线弹性标的</td>
+          </tr>
+          <tr>
+            <td>其他</td>
+            <td class="r">300</td><td class="r">360</td><td class="r">432</td>
+            <td class="r"><span class="bar-pct">2.4%</span></td>
+            <td></td>
+          </tr>
+          <tr class="cap-total">
+            <td>国内光棒产能合计</td>
+            <td class="r">13,420</td><td class="r bold" style="color:var(--accent)">15,210</td>
+            <td class="r">18,532</td>
+            <td class="r">100%</td>
+            <td style="font-size:11px">YoY +13.3% → +21.8%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 海外 -->
+    <div>
+      <div class="table-card" style="margin-bottom:14px;">
+        <h3>海外光棒产能（年底存量，吨）</h3>
+        <div class="cap-header">海外合计：9,900 → 11,005 → 12,276 吨（占全球 43%→42%→40%）</div>
+        <table>
+          <thead>
+            <tr>
+              <th>厂商</th>
+              <th class="r">25年底</th>
+              <th class="r">26年底</th>
+              <th class="r">27年底</th>
+              <th>备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>康宁 GLW</strong></td>
+              <td class="r">3,300</td><td class="r bold">3,960</td><td class="r">4,752</td>
+              <td style="font-size:11px;color:var(--text-secondary)">全球龙头，标准制定者；+20% YoY</td>
+            </tr>
+            <tr>
+              <td>Prysmian（普睿司曼）</td>
+              <td class="r">1,300</td><td class="r">1,430</td><td class="r">1,573</td>
+              <td style="font-size:11px;color:var(--text-secondary)">欧洲最大海缆厂</td>
+            </tr>
+            <tr>
+              <td>Lightera（古河/OFS）</td>
+              <td class="r">1,300</td><td class="r">1,365</td><td class="r">1,433</td>
+              <td style="font-size:11px;color:var(--text-secondary)"></td>
+            </tr>
+            <tr>
+              <td>藤仓</td>
+              <td class="r">1,000</td><td class="r">1,100</td><td class="r">1,210</td>
+              <td style="font-size:11px;color:var(--text-secondary)">25H1 宣布 450 亿日元投资 Sakura 新工厂（FY2029 投产，光棒→拉丝全流程）</td>
+            </tr>
+            <tr>
+              <td>住友</td>
+              <td class="r">1,000</td><td class="r">1,050</td><td class="r">1,103</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>斯德雷特</td>
+              <td class="r">1,000</td><td class="r">1,050</td><td class="r">1,103</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>信越化工</td>
+              <td class="r">1,000</td><td class="r">1,050</td><td class="r">1,103</td>
+              <td></td>
+            </tr>
+            <tr class="cap-total">
+              <td>海外合计</td>
+              <td class="r">9,900</td><td class="r bold">11,005</td><td class="r">12,276</td>
+              <td style="font-size:11px">YoY +11.2% → +11.5%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chart-card">
+        <h3>国内光棒产能格局（26年底，吨）</h3>
+        <div class="chart-wrapper-sm">
+          <canvas id="shareChart"></canvas>
+        </div>
+        <div class="insight-box" style="margin-top:8px;">
+          <strong>供给关键约束：</strong>26E 产能利用率从 80%→<strong>95%</strong>，即使产能扩张 12.4%，有效光纤产量仍增 29.2%（瓶颈松动）。但需求同步增 24.1%，缺口仍持续。
+          国内光棒相比海外生产效率（拉丝效率）略低（3.00 vs 历史 3.30 万芯km/吨），因高端纤品种占比提升导致效率下滑是重要假设。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 历史调整记录 ══════════ -->
+  <div class="section-title"><span>🕓</span>历史调整记录（测算版本演进）</div>
+  <div class="table-card">
+    <div style="display:flex;gap:0;flex-wrap:wrap;margin-bottom:16px;border:1px solid var(--border);border-radius:8px;overflow:hidden">
+      <div style="flex:1;min-width:150px;padding:11px 13px;border-right:1px solid var(--border);background:#fafbfc">
+        <div style="font-size:11px;color:var(--text-secondary)">2026-01　基线</div>
+        <div style="font-size:13px;font-weight:700;margin:3px 0">个股测算（简单版）</div>
+        <div style="font-size:11px;color:var(--text-secondary)">原始弹性测算，涨价情景</div>
+      </div>
+      <div style="flex:1;min-width:150px;padding:11px 13px;border-right:1px solid var(--border)">
+        <div style="font-size:11px;color:var(--text-secondary)">2026-03-29</div>
+        <div style="font-size:13px;font-weight:700;margin:3px 0">复杂版 · 引入光棒产能</div>
+        <div style="font-size:11px;color:var(--text-secondary)">26 国内单价 60 元 / G652D 65%</div>
+      </div>
+      <div style="flex:1;min-width:150px;padding:11px 13px;border-right:1px solid var(--border);background:#f0fdf4">
+        <div style="font-size:11px;color:var(--up);font-weight:700">2026-04-29　最新弹性版</div>
+        <div style="font-size:13px;font-weight:700;margin:3px 0">上修 + 转高端纤</div>
+        <div style="font-size:11px;color:var(--text-secondary)">单价 60→70 / G652D 65→35% / 新增杭电·永鼎</div>
+      </div>
+      <div style="flex:1;min-width:150px;padding:11px 13px;background:#ecfeff">
+        <div style="font-size:11px;color:var(--accent);font-weight:700">2026-05-19　最新</div>
+        <div style="font-size:13px;font-weight:700;margin:3px 0">AI 光纤供需大模型</div>
+        <div style="font-size:11px;color:var(--text-secondary)">25 起转缺口 / AI 占比 8%→25% / MPO 室内测算</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:4px">个股目标市值与 upside 调整（复杂版 0329 → 0429）</h3>
+    <table>
+      <thead>
+        <tr><th>标的</th><th>口径</th><th>2026-03-29</th><th>2026-04-29</th><th>变动</th><th>调整原因</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="2"><strong>亨通光电 <code>600487</code></strong></td>
+          <td style="color:var(--text-secondary)">目标市值</td><td>1,690 亿</td><td><strong>2,047 亿</strong></td>
+          <td><span class="tag tag-focus">↑ +21%</span></td>
+          <td rowspan="2" style="font-size:11px;color:var(--text-secondary)">净利 85→102 亿</td>
+        </tr>
+        <tr><td style="color:var(--text-secondary)">upside</td><td>+41%</td><td><strong>+71%</strong></td><td><span class="tag tag-focus">上修</span></td></tr>
+        <tr>
+          <td rowspan="2"><strong>中天科技 <code>600522</code></strong></td>
+          <td style="color:var(--text-secondary)">目标市值</td><td>1,620 亿</td><td><strong>1,950 亿</strong></td>
+          <td><span class="tag tag-focus">↑ +20%</span></td>
+          <td rowspan="2" style="font-size:11px;color:var(--text-secondary)">净利 81→98 亿，弹性最大</td>
+        </tr>
+        <tr><td style="color:var(--text-secondary)">upside</td><td>+77%</td><td><strong>+112%</strong></td><td><span class="tag tag-focus">上修</span></td></tr>
+        <tr>
+          <td rowspan="2"><strong>长飞光纤 <code>6869.HK</code></strong></td>
+          <td style="color:var(--text-secondary)">目标市值</td><td>1,850 亿</td><td><strong>1,734 亿</strong></td>
+          <td><span class="tag tag-watch">↓ −6%</span></td>
+          <td rowspan="2" style="font-size:11px;color:var(--text-secondary)">港股估值口径调整</td>
+        </tr>
+        <tr><td style="color:var(--text-secondary)">upside</td><td>+48%</td><td><strong>+39%</strong></td><td><span class="tag tag-watch">略下修</span></td></tr>
+      </tbody>
+    </table>
+    <div class="insight-box" style="margin-top:12px;">
+      <strong>调整逻辑（0329 → 0429）</strong>：① <strong>国内光纤单价假设 60→70 元/芯公里</strong>（4 月电信框采涨价兑现）；
+      ② <strong>2026 G652D 占比 65%→35%</strong>，产品结构转向高端纤（657A/654E 等更高 ASP）；
+      ③ 亨通/中天净利润弹性上修；长飞因港股估值口径略下修；
+      ④ 新增 <strong>杭电（富春江）/永鼎</strong> 两只标的入测算池。
+    </div>
+  </div>
+
+  <!-- ══════════ 竞争格局 ══════════ -->
+  <div class="section-title"><span>🏭</span>竞争格局</div>
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>公司</th>
+          <th>光棒市占（26年底）</th>
+          <th>属性</th>
+          <th>核心优势</th>
+          <th>26E 净利测算</th>
+          <th>目标市值 / upside</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>长飞光纤 <code>6869.HK</code></strong></td>
+          <td><div class="bar-wrap"><div class="bar"><div class="bar-fill" style="width:30%;background:var(--accent)"></div></div><span class="bar-pct">~30%</span></div></td>
+          <td><span class="tag tag-neutral">港股</span></td>
+          <td>光棒产能国内第一（4500吨），预制棒自给率最高</td>
+          <td>~61 亿</td>
+          <td>1,734 亿（+39%）</td>
+        </tr>
+        <tr>
+          <td><strong>亨通光电 <code>600487</code></strong></td>
+          <td><div class="bar-wrap"><div class="bar"><div class="bar-fill" style="width:24%;background:var(--accent)"></div></div><span class="bar-pct">~24%</span></div></td>
+          <td><span class="tag tag-loc">A股</span></td>
+          <td>光棒 3600 吨；海底缆+海外业务占比高</td>
+          <td>~102 亿（上修）</td>
+          <td><strong>2,047 亿（+71%）</strong></td>
+        </tr>
+        <tr>
+          <td><strong>中天科技 <code>600522</code></strong></td>
+          <td><div class="bar-wrap"><div class="bar"><div class="bar-fill" style="width:21%;background:var(--accent)"></div></div><span class="bar-pct">~21%</span></div></td>
+          <td><span class="tag tag-loc">A股</span></td>
+          <td>光棒 3200 吨；光缆/海缆/电缆协同，海缆强</td>
+          <td>~98 亿（上修）</td>
+          <td><strong>1,950 亿（+112%，弹性最大）</strong></td>
+        </tr>
+        <tr>
+          <td><strong>烽火通信 <code>600498</code></strong></td>
+          <td><div class="bar-wrap"><div class="bar"><div class="bar-fill" style="width:14%;background:var(--accent)"></div></div><span class="bar-pct">~15%</span></div></td>
+          <td><span class="tag tag-loc">A股</span></td>
+          <td>光棒 2200 吨；锐拓 100% 控股 + 藤仓股权回购中</td>
+          <td>待更新</td>
+          <td>运营商背景，采购稳定</td>
+        </tr>
+        <tr>
+          <td><strong>康宁 GLW</strong></td>
+          <td><div class="bar-wrap"><div class="bar"><div class="bar-fill" style="width:15%;background:#64748b"></div></div><span class="bar-pct">海外</span></div></td>
+          <td><span class="tag tag-neutral">美股</span></td>
+          <td>全球光棒龙头（26底 3960 吨），标准制定者</td>
+          <td>—</td>
+          <td>海外对标，详见美股映射</td>
+        </tr>
+        <tr>
+          <td><strong>永鼎 / 杭电(富春江)</strong></td>
+          <td><div class="bar-wrap"><div class="bar"><div class="bar-fill" style="width:4%;background:var(--accent)"></div></div><span class="bar-pct">~4%</span></div></td>
+          <td><span class="tag tag-loc">A股</span></td>
+          <td>二线弹性：永鼎(350吨)、杭电(200吨)、富通复产</td>
+          <td>—</td>
+          <td>0429 测算新增入池</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══════════ A股标的 + 催化剂 ══════════ -->
+  <div class="bottom-grid">
+    <div>
+      <div class="section-title"><span>📈</span>A股标的映射</div>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr><th>代码</th><th>公司名</th><th>产业链位置</th><th>海外对标</th><th>观点</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>600522</code></td><td><strong>中天科技</strong></td>
+              <td style="color:var(--text-secondary)">光缆/海缆/电缆</td><td>Corning/Prysmian</td>
+              <td><span class="tag tag-focus">🟢 核心 +112%</span></td>
+            </tr>
+            <tr>
+              <td><code>600487</code></td><td><strong>亨通光电</strong></td>
+              <td style="color:var(--text-secondary)">光纤光缆/海底缆</td><td>Corning</td>
+              <td><span class="tag tag-focus">🟢 核心 +71%</span></td>
+            </tr>
+            <tr>
+              <td><code>6869.HK</code></td><td><strong>长飞光纤</strong></td>
+              <td style="color:var(--text-secondary)">光纤/预制棒，光棒自给率最高</td><td>Corning</td>
+              <td><span class="tag tag-watch">🟡 关注 +39%</span></td>
+            </tr>
+            <tr>
+              <td><code>600498</code></td><td><strong>烽火通信</strong></td>
+              <td style="color:var(--text-secondary)">光纤/通信设备</td><td>—</td>
+              <td><span class="tag tag-neutral">⚪ 中性</span></td>
+            </tr>
+            <tr>
+              <td><code>600105/600793</code></td><td><strong>永鼎/杭电(富春江)</strong></td>
+              <td style="color:var(--text-secondary)">二线弹性</td><td>—</td>
+              <td><span class="tag tag-watch">🟡 弹性</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title"><span>📅</span>催化剂跟踪</div>
+      <div class="table-card">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot tl-dot-pending"></div>
+            <div class="tl-date">2026-Q2/Q3</div>
+            <div class="tl-content">
+              <div class="tl-event">三大运营商年度光纤集采量价落地</div>
+              <div class="tl-meta">验证 70 元/芯km 假设；Q2 集采结果是关键</div>
+            </div>
+            <span class="tl-status status-pending">🕐 待观察</span>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot tl-dot-pending"></div>
+            <div class="tl-date">持续跟踪</div>
+            <div class="tl-content">
+              <div class="tl-event">AI 光纤实际订单节奏（DC-AI 占比验证）</div>
+              <div class="tl-meta">800G/1.6T 光模块出货量 × 室内光缆系数；SM-16 订单是核心指标</div>
+            </div>
+            <span class="tl-status status-pending">🕐 待观察</span>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot tl-dot-pending"></div>
+            <div class="tl-date">持续跟踪</div>
+            <div class="tl-content">
+              <div class="tl-event">亨通/中天海缆中标情况</div>
+              <div class="tl-meta">国内外海底缆项目招标与中标公告</div>
+            </div>
+            <span class="tl-status status-pending">🕐 待观察</span>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot tl-dot-track"></div>
+            <div class="tl-date">持续跟踪</div>
+            <div class="tl-content">
+              <div class="tl-event">光纤均价走势（月度价格跟踪）</div>
+              <div class="tl-meta">供需拐点信号，关注价格企稳/加速上行节点</div>
+            </div>
+            <span class="tl-status status-track">📊 跟踪中</span>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot tl-dot-track"></div>
+            <div class="tl-date">持续跟踪</div>
+            <div class="tl-content">
+              <div class="tl-event">预制棒国产化进展</div>
+              <div class="tl-meta">长飞/亨通预制棒自给率提升，成本结构改善</div>
+            </div>
+            <span class="tl-status status-track">📊 跟踪中</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 当前判断 ══════════ -->
+  <div class="section-title"><span>💡</span>当前判断</div>
+  <div class="judgment-grid">
+    <div class="judgment-card">
+      <h3>核心逻辑（三条线）</h3>
+      <div class="logic-text">
+        ① <strong>供需反转：CY25 起转缺口</strong>——光纤需求从 5.3（24）跳升至 6.4（25，+21.1%），供给因产能利用率约束仅增 1.7%。
+        26E 需求进一步升至 7.9 亿芯km，产能利用率压至 95% 上限，缺口维持 −5.4%。<br><br>
+
+        ② <strong>AI 是边际定价权来源</strong>——DC-AI 需求 25→26 翻 2.4 倍（0.5→1.3 亿芯km），AI+DCI 合计增量 1.0 亿，是电信增量的约 10 倍。
+        单模高端纤（特别是 SM-16 室内光缆，+246% YoY）成为供应短缺的焦点品种。<br><br>
+
+        ③ <strong>涨价兑现 + 产品结构升级</strong>——国内单价假设 23（25）→<strong>70 元/芯km（26E）</strong>，
+        叠加 G652D 占比 65→35%（转向 657A/654E），量价双升下中天弹性最大（+112%）、亨通次之（+71%）。
+        预制棒自给率（长飞最高）是成本端关键变量。
+      </div>
+    </div>
+    <div class="judgment-card">
+      <h3>主要风险</h3>
+      <div class="risk-item"><span class="risk-num">R1</span><span>运营商资本开支削减或集采延期（国内需求基盘风险，70元/芯km假设面临证伪风险）</span></div>
+      <div class="risk-item"><span class="risk-num">R2</span><span>光纤价格竞争加剧，供给过剩压制毛利率（国内 18,532 吨产能 27E 全部投产的话）</span></div>
+      <div class="risk-item"><span class="risk-num">R3</span><span>海底缆竞争格局恶化（日韩欧厂商竞争，Prysmian/Lightera 抢份额）</span></div>
+      <div class="risk-item"><span class="risk-num">R4</span><span>AI 数据中心光纤实际渗透低于模型假设（SM-16 需求兑现节奏）</span></div>
+      <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);">
+        <div style="font-size:11px;color:var(--text-secondary);font-weight:600;margin-bottom:6px;">证伪清单</div>
+        <div style="font-size:12px;color:var(--text-primary);">
+          F1：26Q2 电信集采价格低于 65 元/芯km<br>
+          F2：800G/1.6T 光模块出货量 QoQ 停滞 → SM-16 订单回落<br>
+          F3：长飞/亨通 26H1 毛利率不及预期（成本端未改善）
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+// MODEL_START
+const DEFAULT_PARAMS = {
+  g652DomesticPrice: 70, g652OverseasPrice: 50,
+  non652DomesticBasePrice: 140, non652OverseasBasePrice: 140,
+  companies: {
+    hengtong: { g652Share: 0.35, non652Realization: 1 },
+    zhongtian: { g652Share: 0.35, non652Realization: 1 },
+    yangtze: { g652Share: 0.45, non652Realization: 100 / 140 },
+  },
+};
+const COMPANY_MODELS = {
+  hengtong: { name:"亨通光电",ticker:"600487.SH",capacity:3300,util:0.95,production25:8302.8,fiberRevenue25:23.563122,cablingRevenue25:31.436878,cost25:39.8585,periodExpense25:10.7415,opticalProfit25:4.4,originalProfit:37,pe:20,marketCap:2205.4479562094 },
+  zhongtian:{ name:"中天科技",ticker:"600522.SH",capacity:3000,util:0.95,production25:7548,fiberRevenue25:21.42102,cablingRevenue25:28.57898,cost25:37.5,periodExpense25:8.5,opticalProfit25:4,originalProfit:38,pe:20,marketCap:1713.9833152344 },
+  yangtze:  { name:"长飞光纤",ticker:"6869.HK",capacity:4200,util:0.95,production25:10567.2,fiberRevenue25:29.989428,cablingRevenue25:53.510572,cost25:53.5235,periodExpense25:24.9665,opticalProfit25:5.01,originalProfit:13,pe:25,marketCap:1665.7450773 },
+};
+function validateNumber(value,{min,max}) { return Number.isFinite(value) && value >= min && value <= max; }
+function calculateCompany(key,params) {
+  const c=COMPANY_MODELS[key], p=params.companies[key];
+  const g652Qty=c.capacity*c.util*p.g652Share*3.4;
+  const otherQty=c.capacity*c.util*(1-p.g652Share)*0.7*3.4;
+  const fiberRevenue=(g652Qty*0.5*params.g652DomesticPrice+g652Qty*0.5*params.g652OverseasPrice+
+    otherQty*0.45*params.non652DomesticBasePrice*p.non652Realization+
+    otherQty*0.55*params.non652OverseasBasePrice*p.non652Realization)/10000;
+  const production=g652Qty+otherQty;
+  const totalRevenue=fiberRevenue+c.cablingRevenue25*production/c.production25;
+  const operatingCost=c.cost25*production/c.production25;
+  const opticalProfit=totalRevenue-operatingCost-c.periodExpense25*1.1;
+  const newNetProfit=c.originalProfit+opticalProfit-c.opticalProfit25;
+  const targetMarketCap=newNetProfit*c.pe;
+  return {...c,fiberRevenue,totalRevenue,newNetProfit,targetMarketCap,upside:targetMarketCap/c.marketCap-1};
+}
+// MODEL_END
+
+const sensitivityIds={
+  g652DomesticPrice:"g652-domestic-price",g652OverseasPrice:"g652-overseas-price",
+  non652DomesticBasePrice:"non652-domestic-price",non652OverseasBasePrice:"non652-overseas-price",
+};
+let lastValidSensitivity=structuredClone(DEFAULT_PARAMS);
+const fmt1=v=>v.toLocaleString("zh-CN",{minimumFractionDigits:1,maximumFractionDigits:1});
+function writeSensitivityInputs(p){
+  Object.entries(sensitivityIds).forEach(([k,id])=>document.getElementById(id).value=p[k]);
+  Object.entries(p.companies).forEach(([k,v])=>{
+    document.getElementById(`${k}-g652-share`).value=(v.g652Share*100).toFixed(1);
+    document.getElementById(`${k}-realization`).value=(v.non652Realization*100).toFixed(1);
+  });
+}
+function readSensitivityParams(){
+  const p=structuredClone(lastValidSensitivity);
+  for(const [k,id] of Object.entries(sensitivityIds)){
+    const v=Number(document.getElementById(id).value);
+    if(!validateNumber(v,{min:0,max:1000})) return null; p[k]=v;
+  }
+  for(const k of Object.keys(p.companies)){
+    const share=Number(document.getElementById(`${k}-g652-share`).value)/100;
+    const realization=Number(document.getElementById(`${k}-realization`).value)/100;
+    if(!validateNumber(share,{min:0,max:1})||!validateNumber(realization,{min:0,max:1})) return null;
+    p.companies[k]={g652Share:share,non652Realization:realization};
+  }
+  return p;
+}
+function renderSensitivity(p){
+  const keys=["hengtong","zhongtian","yangtze"], results=keys.map(k=>calculateCompany(k,p));
+  document.getElementById("sensitivity-cards").innerHTML=results.map(r=>`<div class="sensitivity-card"><strong>${r.name}</strong><div class="ticker">${r.ticker}</div><div class="sensitivity-profit">${fmt1(r.newNetProfit)} 亿</div><div class="ticker">新测算净利润</div><div class="sensitivity-row"><span>目标市值</span><strong>${fmt1(r.targetMarketCap)} 亿</strong></div><div class="sensitivity-row sensitivity-upside"><span>上涨空间</span><strong>${fmt1(r.upside*100)}%</strong></div></div>`).join("");
+  const rows=[["光纤收入","fiberRevenue"],["光纤缆总收入","totalRevenue"],["新测算净利润","newNetProfit"],["目标市值","targetMarketCap"],["上涨空间","upside"]];
+  document.getElementById("sensitivity-comparison").innerHTML=rows.map(([label,k])=>`<tr><td>${label}</td>${results.map(r=>`<td class="r ${k==="upside"?"sensitivity-upside":""}">${k==="upside"?fmt1(r[k]*100)+"%":fmt1(r[k])}</td>`).join("")}</tr>`).join("");
+}
+function updateSensitivity(){
+  const p=readSensitivityParams(), err=document.getElementById("sensitivity-error");
+  if(!p){err.textContent="请输入有效范围：价格 0–1000，占比与系数 0–100%。";return;}
+  err.textContent=""; lastValidSensitivity=p; renderSensitivity(p);
+}
+function resetSensitivity(){lastValidSensitivity=structuredClone(DEFAULT_PARAMS);writeSensitivityInputs(lastValidSensitivity);renderSensitivity(lastValidSensitivity);document.getElementById("sensitivity-error").textContent="";}
+function initSensitivityWorkbench(){
+  writeSensitivityInputs(lastValidSensitivity); renderSensitivity(lastValidSensitivity);
+  document.querySelectorAll(".sensitivity-input").forEach(el=>el.addEventListener("input",updateSensitivity));
+  document.getElementById("reset-sensitivity").addEventListener("click",resetSensitivity);
+}
+initSensitivityWorkbench();
+
+// ── 供需总览折线图
+if (document.getElementById('supplyDemandChart')) new Chart(document.getElementById("supplyDemandChart"), {
+  type: "line",
+  data: {
+    labels: ["CY23A","CY24A","CY25A","CY26E","CY27E"],
+    datasets: [
+      {
+        label: "光纤产量",
+        data: [5.64, 5.69, 5.79, 7.48, 8.79],
+        borderColor: "#94a3b8",
+        backgroundColor: "rgba(148,163,184,0.06)",
+        tension: 0.3, fill: false, borderWidth: 2, pointRadius: 4,
+      },
+      {
+        label: "光纤需求",
+        data: [5.12, 5.26, 6.37, 7.91, 9.16],
+        borderColor: "#0891b2",
+        backgroundColor: "rgba(8,145,178,0.10)",
+        tension: 0.3, fill: true, borderWidth: 2.5, pointRadius: 4,
+      },
+    ],
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: "top", labels: { font: { size: 11 }, padding: 10 } },
+      tooltip: { mode: "index", intersect: false },
+      annotation: {},
+    },
+    scales: {
+      x: { grid: { color: "#f1f5f9" }, ticks: { font: { size: 11 } } },
+      y: {
+        grid: { color: "#f1f5f9" }, ticks: { font: { size: 10 } },
+        title: { display: true, text: "亿芯公里", font: { size: 10 }, color: "#94a3b8" },
+        min: 4.5,
+      },
+    },
+  },
+});
+
+// ── 需求结构堆叠柱图
+new Chart(document.getElementById("demandStackChart"), {
+  type: "bar",
+  data: {
+    labels: ["CY23A","CY24A","CY25A","CY26E","CY27E"],
+    datasets: [
+      { label: "国内电信",   data: [2.32, 2.16, 2.19, 2.19, 2.19], backgroundColor: "#64748b", stack: "s" },
+      { label: "海外电信",   data: [2.32, 2.38, 2.50, 2.63, 2.76], backgroundColor: "#94a3b8", stack: "s" },
+      { label: "DC-AI ▲",   data: [0.058, 0.204, 0.527, 1.256, 2.274], backgroundColor: "#7c3aed", stack: "s" },
+      { label: "DC-非AI",   data: [0.173, 0.173, 0.173, 0.173, 0.173], backgroundColor: "#c4b5fd", stack: "s" },
+      { label: "DCI",       data: [0.012, 0.061, 0.158, 0.440, 0.909], backgroundColor: "#0891b2", stack: "s" },
+      { label: "其他",      data: [0.247, 0.272, 0.822, 1.222, 0.855], backgroundColor: "#e2e8f0", stack: "s" },
+    ],
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        mode: "index", intersect: false,
+        callbacks: {
+          label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(3)} 亿芯km`,
+        },
+      },
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+      y: {
+        grid: { color: "#f1f5f9" }, stacked: true,
+        ticks: { font: { size: 10 } },
+        title: { display: true, text: "亿芯公里", font: { size: 10 }, color: "#94a3b8" },
+      },
+    },
+  },
+});
+
+// ── MPO市场规模堆叠柱图
+new Chart(document.getElementById("mpoChart"), {
+  type: "bar",
+  data: {
+    labels: ["CY24A","CY25E","CY26E","CY27E"],
+    datasets: [
+      { label: "12芯单模", data: [5.2, 12.3, 21.6, 21.4], backgroundColor: "#67e8f9", stack: "m" },
+      { label: "16芯多模", data: [8.3, 11.1, 11.7, 14.8], backgroundColor: "#94a3b8", stack: "m" },
+      { label: "16芯单模", data: [0.2, 1.7, 5.8, 7.0],   backgroundColor: "#0891b2", stack: "m" },
+      { label: "24芯单模（1.6T）", data: [0.2, 4.4, 20.6, 50.8], backgroundColor: "#7c3aed", stack: "m" },
+    ],
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: "top", labels: { font: { size: 10 }, padding: 6 } },
+      tooltip: {
+        mode: "index", intersect: false,
+        callbacks: { label: ctx => ` ${ctx.dataset.label}: $${ctx.parsed.y.toFixed(1)}亿` },
+      },
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+      y: {
+        stacked: true, grid: { color: "#f1f5f9" },
+        ticks: { font: { size: 10 } },
+        title: { display: true, text: "亿美元", font: { size: 10 }, color: "#94a3b8" },
+      },
+    },
+  },
+});
+
+// ── 国内光棒产能格局饼图（26年底）
+new Chart(document.getElementById("shareChart"), {
+  type: "doughnut",
+  data: {
+    labels: ["长飞 4500", "亨通 3600", "中天 3200", "烽火 2200", "其他 1710"],
+    datasets: [{
+      data: [4500, 3600, 3200, 2200, 1710],
+      backgroundColor: ["#0e7490","#0891b2","#22d3ee","#67e8f9","#e2e8f0"],
+      borderColor: "#fff",
+      borderWidth: 2,
+    }],
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: "right", labels: { font: { size: 11 }, padding: 8 } },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.label} 吨 (${(ctx.parsed/15210*100).toFixed(0)}%)` } },
+      title: {
+        display: true,
+        text: "国内产能合计 15,210 吨",
+        font: { size: 10 }, color: "#94a3b8",
+      },
+    },
+    cutout: "58%",
+  },
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "id": "000660_SK海力士",
+  "code": "000660",
+  "ticker": "000660",
+  "name": "SK海力士",
+  "market": "Overseas",
+  "sector": "存储与HBM",
+  "industry_board": "/02_industries/memory_hbm/board.html",
+  "has_custom_board": true,
+  "has_profile": false,
+  "folder_path": "03_companies/Overseas/000660_SK海力士",
+  "financials": null,
+  "claims": [],
+  "public_mode": true
+}

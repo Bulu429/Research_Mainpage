@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-20",
+  "page": "无源器件/无源器件_看板.html",
+  "checks": {
+    "research_rule_tests": 4,
+    "a_share_companies": 12,
+    "taiwan_references": 4,
+    "matrix_products": 10,
+    "evidence_documents": 51,
+    "financial_pairs_matched_to_official_excerpts": 8,
+    "html_local_links_and_ids": "passed",
+    "rebuild_byte_identical": true,
+    "desktop_browser": "passed at 1280px",
+    "narrow_browser": "passed at 390px; no page overflow",
+    "interactions": [
+      "company search",
+      "empty search",
+      "reset",
+      "PE sort",
+      "company expansion",
+      "matrix filter",
+      "value scene switch",
+      "forecast filter",
+      "CSV export 12 rows/11 columns"
+    ],
+    "console_errors": 0,
+    "entry_cards": 25,
+    "source_links_http_status": 200,
+    "independent_review": "no blocking issues"
+  },
+  "boundaries": {
+    "primary_sources": "partial; original financial figures preserved; not all financial/forecast values independently verified",
+    "global_suite": "6/8 passed; existing YAML vendor read permission and unrelated AI Labs/model price page shared-format mismatch",
+    "global_report": "../_audit/20261020-103555-602490/validation.json",
+    "published": false
+  },
+  "sha256": {
+    "无源器件_看板.html": "5def95cb597085132ed43a7a82a043cad7d660d56895f1a06f7a4a27c88fb60e",
+    "无源器件_看板.md": "2c8d2a3ba2d2be622ec48bf2d3b333feb53a2f4677fe269f52fc2cdf62525ebe",
+    "无源器件_data.json": "a215473ec2554e83f7a989d64f0c13d59d6b1074e5397a6c9d4536e6e6c207d3"
+  }
+}

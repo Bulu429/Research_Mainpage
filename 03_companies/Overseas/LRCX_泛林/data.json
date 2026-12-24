@@ -1,0 +1,15 @@
+{
+  "id": "LRCX_泛林",
+  "code": "LRCX",
+  "ticker": "LRCX",
+  "name": "泛林",
+  "market": "Overseas",
+  "sector": "半导体设备",
+  "industry_board": "/02_industries/semi_equipment/board.html",
+  "has_custom_board": true,
+  "has_profile": false,
+  "folder_path": "03_companies/Overseas/LRCX_泛林",
+  "financials": null,
+  "claims": [],
+  "public_mode": true
+}

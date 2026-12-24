@@ -1,0 +1,15 @@
+{
+  "id": "CRWV_CoreWeave",
+  "code": "CRWV",
+  "ticker": "CRWV",
+  "name": "CoreWeave",
+  "market": "Overseas",
+  "sector": "云与NeoCloud",
+  "industry_board": "/02_industries/csp_capex_cloud/board.html",
+  "has_custom_board": true,
+  "has_profile": true,
+  "folder_path": "03_companies/Overseas/CRWV_CoreWeave",
+  "financials": null,
+  "claims": [],
+  "public_mode": true
+}

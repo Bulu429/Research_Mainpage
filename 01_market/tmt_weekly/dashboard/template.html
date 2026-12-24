@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TMT周频看板</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F6F3;
+  --card: #FFFFFF;
+  --border: #E2E0DB;
+  --text-primary: #1C1917;
+  --text-secondary: #78716C;
+  --accent: #2563EB;
+  --accent-light: #DBEAFE;
+  --positive: #DC2626;
+  --negative: #059669;
+  --warning: #D97706;
+  --font-sans: 'IBM Plex Sans', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --font-serif: 'IBM Plex Serif', 'Noto Serif SC', 'Source Han Serif CN', serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 14px; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── HEADER ─── */
+header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 40px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+header .title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+header .subtitle {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+}
+header .date-badge {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 10px;
+}
+
+/* ─── MAIN ─── */
+.main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 28px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px 24px;
+}
+.card-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ─── 每周一句话 ─── */
+.weekly-summary {
+  background: linear-gradient(135deg, #1F4E79 0%, #2C6CA0 100%);
+  color: #FFFFFF;
+  border: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 26px;
+}
+.weekly-summary .ws-tag {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 4px 12px;
+  border-radius: 4px;
+  white-space: nowrap;
+  margin-top: 3px;
+}
+.weekly-summary .ws-text {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.65;
+  color: #FFFFFF;
+}
+.weekly-summary .ws-meta {
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 6px;
+}
+
+/* ─── 棋盘图 ─── */
+.weekly-treemap-head { display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:10px; }
+.weekly-treemap-meta { font-size:0.75rem;color:var(--text-secondary);text-align:right;line-height:1.6; }
+.weekly-treemap-wrap { padding:8px;background:#F8F7F4;border:1px solid var(--border);border-radius:8px;overflow:hidden; }
+.weekly-treemap-svg { width:100%;height:auto;display:block;background:#fff; }
+.weekly-treemap-l1 { fill:none;stroke:#fff;stroke-width:5;pointer-events:none; }
+.weekly-treemap-l2 { fill:none;stroke:#fff;stroke-width:2.5;pointer-events:none; }
+.weekly-treemap-cell { stroke:#fff;stroke-width:1; }
+.weekly-treemap-group-label { fill:#243548;font-weight:850;font-size:12px;paint-order:stroke;stroke:#fff;stroke-width:3px;pointer-events:none; }
+.weekly-treemap-sub-label { fill:#4F5963;font-weight:750;font-size:9px;paint-order:stroke;stroke:#fff;stroke-width:3px;pointer-events:none; }
+.weekly-treemap-name { fill:#17212B;font-weight:750;font-size:10px;text-anchor:middle;pointer-events:none; }
+.weekly-treemap-pct { fill:#17212B;font-size:9px;text-anchor:middle;pointer-events:none; }
+
+/* ─── 棋盘图下钻 ─── */
+.weekly-treemap-leaf { cursor: pointer; }
+.weekly-treemap-leaf:hover .weekly-treemap-cell { stroke:#57534E;stroke-width:1.5px; }
+.weekly-treemap-leaf.selected .weekly-treemap-cell { stroke:#1C1917;stroke-width:2.5px; }
+.treemap-detail { display: none; margin-top: 14px; }
+.treemap-detail.show { display: block; }
+.treemap-detail-head { font-size: 0.82rem; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; }
+.treemap-detail-head .hint { font-weight: 400; font-size: 0.72rem; color: var(--text-secondary); }
+
+/* ─── 个股本周信息汇总 ─── */
+.stock-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 14px; }
+.ss-col { border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; background: #FBFBF9; }
+.ss-col-title { font-size: 0.8rem; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.ss-col-title .sub { font-weight: 400; font-size: 0.7rem; color: var(--text-secondary); margin-left: 6px; }
+.ss-item { display: flex; align-items: center; gap: 8px; padding: 3.5px 0; font-size: 0.78rem; }
+.ss-rank { width: 16px; text-align: center; font-size: 0.7rem; color: var(--text-secondary); flex-shrink: 0; }
+.ss-name { flex: 1; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ss-code { color: var(--text-secondary); font-size: 0.68rem; flex-shrink: 0; }
+.ss-val { font-weight: 600; flex-shrink: 0; }
+.ss-divider { border-top: 1px dashed var(--border); margin: 8px 0; }
+.ss-empty { font-size: 0.75rem; color: var(--text-secondary); padding: 8px 0; }
+.up { color: var(--positive); }
+.down { color: var(--negative); }
+.stock-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+.stock-table th { text-align: left; color: var(--text-secondary); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.stock-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); }
+.stock-table tr:last-child td { border-bottom: none; }
+.stock-table td.num, .stock-table th.num { text-align: right; }
+.stock-table .hl-52w { display: inline-block; font-size: 0.62rem; color: #fff; background: #B45309; border-radius: 3px; padding: 1px 5px; font-weight: 600; }
+@media (max-width: 900px) { .stock-summary-grid { grid-template-columns: 1fr; } }
+
+/* ─── 海外科技龙头 ─── */
+.os-section-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 16px 0 8px;
+}
+.os-section-title:first-child { margin-top: 0; }
+.os-leaders { display: flex; flex-wrap: wrap; gap: 10px; }
+.os-leader {
+  flex: 1 1 0;
+  min-width: 92px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: #FAFAF8;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.os-leader .name { font-size: 0.78rem; font-weight: 600; color: var(--text-primary); }
+.os-leader .pct { font-size: 1.05rem; font-weight: 700; font-family: var(--font-serif); line-height: 1; }
+.os-leader .cap { font-size: 0.66rem; color: var(--text-secondary); }
+.os-leader .pct.up { color: var(--positive); }
+.os-leader .pct.down { color: var(--negative); }
+
+.os-compare {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-light);
+  border-radius: 6px;
+  font-size: 0.84rem;
+  color: #1E3A8A;
+  line-height: 1.6;
+}
+.os-compare b { font-weight: 700; }
+.os-warn {
+  color: #9A3412;
+  background: #FEF3C7;
+  border: 1px solid #FCD34D;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.os-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.os-cat {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #FAFAF8;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.os-cat .cname { font-size: 0.72rem; font-weight: 600; color: var(--text-primary); }
+.os-cat .cpct { font-size: 0.95rem; font-weight: 700; font-family: var(--font-serif); line-height: 1.1; }
+.os-cat .cmeta { font-size: 0.64rem; color: var(--text-secondary); }
+.os-cat .cpct.up { color: var(--positive); }
+.os-cat .cpct.down { color: var(--negative); }
+
+.os-note {
+  margin-top: 12px;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ─── 科技大事时间线 ─── */
+.timeline-card { grid-column: 1 / -1; }
+.timeline-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #1F4E79;
+  color: #FFFFFF;
+  padding: 9px 16px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+}
+.timeline-range {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.14);
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+.tl-list { padding: 2px 4px; }
+.tl-week { position: relative; padding-left: 30px; }
+.tl-rail {
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #E2E8F0;
+}
+.tl-week:last-child .tl-rail { height: 14px; bottom: auto; }
+.tl-dot {
+  position: absolute;
+  left: 4px;
+  top: 5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #1F4E79;
+  box-sizing: border-box;
+  z-index: 1;
+}
+.tl-week.kind-outlook .tl-dot { border-color: #B45309; }
+.tl-week-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  margin-bottom: 6px;
+}
+.tl-week-head:hover { background: #F1F5F9; }
+.tl-kind {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 3px;
+  color: #fff;
+  line-height: 1.5;
+}
+.kind-recap .tl-kind { background: #1F4E79; }
+.kind-outlook .tl-kind { background: #B45309; }
+.tl-label { font-weight: 600; font-size: 0.88rem; color: var(--text-primary); }
+.tl-toggle { margin-left: auto; color: var(--text-secondary); font-size: 0.8rem; transition: transform .18s; }
+.tl-week.open .tl-toggle { transform: rotate(180deg); }
+.tl-week-body {
+  display: none;
+  padding: 2px 4px 8px 12px;
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: var(--text-primary);
+}
+.tl-week.open .tl-week-body { display: block; }
+.tl-week-body p { margin: 0 0 10px; }
+.tl-week-body p.lead { font-size: 0.9rem; font-weight: 500; }
+.tl-week-body h2 { font-size: 0.85rem; font-weight: 600; margin: 14px 0 6px; color: #1F4E79; }
+.tl-week-body h2:first-of-type { margin-top: 4px; }
+.tl-week-body ul { padding-left: 22px; margin: 6px 0 10px; }
+.tl-week-body li { margin: 5px 0; }
+.tl-week-body .hl { color: #C0392B; font-weight: 600; }
+/* 时间线内的卖方解读折叠块 */
+.tl-sellside {
+  margin-top: 12px;
+  border: 1px solid #F1C40F;
+  border-radius: 6px;
+  background: #FFFDF5;
+  overflow: hidden;
+}
+.tl-sellside-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #8A6D00;
+  background: #FFF9E6;
+}
+.tl-sellside-head:hover { background: #FFF3CD; }
+.tl-sellside-icon { font-size: 0.9rem; }
+.tl-sellside-toggle { margin-left: auto; transition: transform .18s; color: #B7950B; font-size: 0.8rem; }
+.tl-sellside.open .tl-sellside-toggle { transform: rotate(180deg); }
+.tl-sellside-body {
+  display: none;
+  padding: 10px 14px 12px;
+  font-size: 0.82rem;
+  line-height: 1.75;
+  border-top: 1px solid #F1C40F;
+}
+.tl-sellside.open .tl-sellside-body { display: block; }
+.tl-sellside-concl {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  background: #FFF3CD;
+  border-left: 3px solid #F1C40F;
+  border-radius: 4px;
+  font-weight: 500;
+  color: #6B5500;
+}
+.tl-sellside-body h2 { font-size: 0.82rem; font-weight: 600; margin: 12px 0 6px; color: #8A6D00; }
+.tl-sellside-body h2:first-of-type { margin-top: 2px; }
+.tl-sellside-body ul { padding-left: 20px; margin: 4px 0 8px; }
+.tl-sellside-body li { margin: 4px 0; }
+.tl-sellside-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 0.78rem;
+}
+.tl-sellside-body th, .tl-sellside-body td {
+  border: 1px solid #EADCA8;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.tl-sellside-body th { background: #FFF3CD; font-weight: 600; color: #6B5500; white-space: nowrap; }
+.tl-sellside-body td { background: #FFFEF8; }
+.tl-sellside-src {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #EADCA8;
+  font-size: 0.72rem;
+  color: #A0894A;
+}
+.tl-sellside-body .hl { color: #C0392B; font-weight: 600; }
+</style>
+<style id="back-to-main-style">.back-to-main{display:inline-block;margin-bottom:16px;padding:7px 13px;border:1px solid #ddd8ce;border-radius:6px;background:#fffefa;color:#1b3a5c;font:13px/1.6 "Noto Sans SC","Microsoft YaHei",sans-serif;text-decoration:none}.back-to-main:hover{border-color:#1b3a5c}.back-to-main:focus-visible{outline:2px solid #1b3a5c;outline-offset:3px}</style>
+<style id="weekly-heading-unified">.hub-nav{padding:30px 40px 0;background:var(--card)}header{padding-top:0;gap:16px;flex-wrap:wrap}header .title{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;font-size:27px;line-height:1.6;font-weight:700;letter-spacing:-.03em;color:#1c1917}header .title span{color:#1b3a5c}@media(max-width:900px){.hub-nav{padding:22px 18px 0}header{padding-left:18px;padding-right:18px}}</style>
+</head>
+<body>
+<div class="hub-nav"><a class="back-to-main" href="../../../工作站.html">← 回到主看板</a></div>
+<header>
+  <div>
+    <div class="title">TMT<span>周频看板</span></div>
+    <div class="subtitle">TMT 目录周涨跌幅棋盘图 · 数据来自 TMT周度涨跌幅.xlsx</div>
+  </div>
+  <span class="date-badge" id="dateBadge">—</span>
+</header>
+
+<div class="main">
+  <!-- 每周一句话 -->
+  <div class="card weekly-summary" id="weeklySummaryCard">
+    <span class="ws-tag">每周一句话</span>
+    <div>
+      <div class="ws-text" id="weeklySummaryText">—</div>
+      <div class="ws-meta" id="weeklySummaryMeta"></div>
+    </div>
+  </div>
+
+  <div class="card" id="marketValueCard">
+    <div class="weekly-treemap-head">
+      <div class="card-title">TMT目录周涨跌幅棋盘图</div>
+      <div class="weekly-treemap-meta" id="weeklyTreemapMeta"></div>
+    </div>
+    <div class="weekly-treemap-wrap">
+      <svg id="weeklyTreemapSvg" class="weekly-treemap-svg" viewBox="0 0 1180 620" role="img" aria-label="按一级二级三级目录分区的市值加权周涨跌幅棋盘图"></svg>
+    </div>
+    <div class="treemap-detail" id="treemapDetail">
+      <div class="treemap-detail-head" id="treemapDetailHead"></div>
+      <div id="treemapDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- 个股本周信息汇总 -->
+  <div class="card">
+    <div class="card-title">个股本周信息汇总</div>
+    <div class="stock-summary-grid">
+      <div class="ss-col">
+        <div class="ss-col-title">涨跌幅最大<span class="sub">红涨 / 绿跌</span></div>
+        <div id="moversList"></div>
+      </div>
+      <div class="ss-col">
+        <div class="ss-col-title">放量最明显<span class="sub">量比 = 本周成交额 ÷ 前4周均值</span></div>
+        <div id="volumeList"></div>
+      </div>
+      <div class="ss-col">
+        <div class="ss-col-title">52周收盘新高<span class="sub">周收盘价口径</span></div>
+        <div id="highsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 海外科技龙头 -->
+  <div class="card" id="overseasCard">
+    <div class="card-title">海外科技龙头 · 外盘锚</div>
+    <div class="os-section-title">核心龙头（市值 Top 12 · 单位：亿美元）</div>
+    <div class="os-leaders" id="osLeaders"></div>
+    <div class="os-compare" id="osCompare"></div>
+    <div class="os-section-title">产业链分类全景（等权平均）</div>
+    <div class="os-cats" id="osCats"></div>
+    <div class="os-note" id="osNote"></div>
+  </div>
+
+  <!-- 科技大事时间线 -->
+  <div class="card timeline-card">
+    <div class="timeline-header">
+      科技大事时间线
+      <span class="timeline-range" id="timelineRange"></span>
+    </div>
+    <div class="tl-list" id="timelineList"></div>
+  </div>
+</div>
+
+<script>
+/*** DATA ***/
+const DATA = null;
+
+function normalizeCode(code) {
+  const raw = String(code || '').trim();
+  if (!raw) return '';
+  if (raw.includes('.')) return raw;
+  if (/^\d{6}$/.test(raw)) return raw.startsWith('6') ? raw + '.SH' : raw + '.SZ';
+  return raw + '.HK';
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+function shortCode(code) {
+  return String(code || '').replace(/\.(SH|SZ|HK|BJ)$/, '');
+}
+
+function fmtPct(v) {
+  if (v == null || !Number.isFinite(v)) return '—';
+  return (v > 0 ? '+' : '') + v.toFixed(2) + '%';
+}
+
+function renderWeeklyTreemap(marketValueMap, weeklyPool) {
+  const card = document.getElementById('marketValueCard');
+  const svg = document.getElementById('weeklyTreemapSvg');
+  const meta = document.getElementById('weeklyTreemapMeta');
+  if (!card || !svg || !marketValueMap) return;
+
+  const weeklyByCode = new Map((weeklyPool || []).map(stock => [normalizeCode(stock.code), stock]));
+  const items = (marketValueMap.stocks || []).map(stock => {
+    const weekly = weeklyByCode.get(normalizeCode(stock.code));
+    const level1 = String(stock.level1 || weekly?.level1 || '').trim();
+    const level2 = String(stock.level2 || weekly?.level2 || level1 || '未分类').trim();
+    const level3 = String(stock.level3 || weekly?.level3 || level2 || level1 || '未分类').trim();
+    return {
+      code: normalizeCode(stock.code),
+      name: stock.name || weekly?.name || '—',
+      level1,
+      level2,
+      level3,
+      marketCap: Number(stock.market_cap),
+      weekReturn: weekly && typeof weekly.pct_w === 'number' ? weekly.pct_w : null,
+    };
+  }).filter(stock => stock.level1 && stock.level1 !== '指数' && Number.isFinite(stock.marketCap) && stock.marketCap > 0 && Number.isFinite(stock.weekReturn));
+  if (!items.length) return;
+
+  const escapeHtml = value => String(value ?? '').replace(/[&<>"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char]));
+  const groupBy = (rows, key) => {
+    const groups = new Map();
+    rows.forEach(row => {
+      const name = row[key] || '未分类';
+      if (!groups.has(name)) groups.set(name, []);
+      groups.get(name).push(row);
+    });
+    return [...groups].map(([name, children]) => {
+      const value = children.reduce((sum, row) => sum + row.marketCap, 0);
+      const weightedReturn = children.reduce((sum, row) => sum + row.marketCap * row.weekReturn, 0) / value;
+      return { name, children, value, weightedReturn };
+    }).sort((a, b) => b.value - a.value);
+  };
+  const binaryLayout = (nodes, x, y, width, height) => {
+    if (!nodes.length || width <= 0 || height <= 0) return [];
+    if (nodes.length === 1) return [{ node: nodes[0], x, y, w: width, h: height }];
+    const total = nodes.reduce((sum, node) => sum + node.value, 0);
+    let running = 0;
+    let split = 1;
+    for (let index = 0; index < nodes.length - 1; index += 1) {
+      running += nodes[index].value;
+      split = index + 1;
+      if (running >= total / 2) break;
+    }
+    const first = nodes.slice(0, split);
+    const second = nodes.slice(split);
+    const firstValue = first.reduce((sum, node) => sum + node.value, 0);
+    const ratio = total > 0 ? firstValue / total : 0.5;
+    if (width >= height) {
+      const firstWidth = width * ratio;
+      return binaryLayout(first, x, y, firstWidth, height).concat(binaryLayout(second, x + firstWidth, y, width - firstWidth, height));
+    }
+    const firstHeight = height * ratio;
+    return binaryLayout(first, x, y, width, firstHeight).concat(binaryLayout(second, x, y + firstHeight, width, height - firstHeight));
+  };
+  const heat = value => {
+    if (!Number.isFinite(value) || Math.abs(value) < 0.005) return '#E8E5DF';
+    const alpha = 0.18 + Math.min(Math.abs(value), 12) / 12 * 0.68;
+    return value > 0 ? `rgba(220,64,64,${alpha})` : `rgba(42,157,105,${alpha})`;
+  };
+  const signed = value => `${value > 0 ? '+' : ''}${value.toFixed(2)}%`;
+  // 格子内文字自适应：先缩字号，缩到下限仍放不下就截断加省略号。
+  // 原则：再小的格子也要有字，不允许空白格（旧版按 w>42/h>25 直接隐藏，小格子全空）。
+  const charWidth = ch => (/[\x00-\xff]/.test(ch) ? 0.55 : 1.0);
+  const textWidth = (text, size) => [...String(text)].reduce((sum, ch) => sum + charWidth(ch), 0) * size;
+  const fitLabel = (text, maxW, baseSize, minSize) => {
+    const chars = [...String(text ?? '')];
+    if (!(maxW > 0) || !chars.length) return null;
+    const units = chars.reduce((sum, ch) => sum + charWidth(ch), 0);
+    const size = Math.min(baseSize, maxW / units);
+    if (size >= minSize) return { text: String(text), size: Math.max(minSize, size) };
+    let out = '';
+    let used = 0;
+    for (const ch of chars) {
+      const cw = charWidth(ch) * minSize;
+      if (used + cw > maxW - minSize * 0.9) break;
+      out += ch;
+      used += cw;
+    }
+    if (!out) return null;
+    return { text: out + (out.length < chars.length ? '…' : ''), size: minSize };
+  };
+  const svgLabel = (cls, label, x, y) => (label
+    ? `<text class="${cls}" x="${x}" y="${y}" style="font-size:${label.size.toFixed(1)}px">${escapeHtml(label.text)}</text>`
+    : '');
+  const width = 1180;
+  const height = 620;
+  const level1Groups = groupBy(items, 'level1');
+  let markup = '';
+  binaryLayout(level1Groups, 0, 0, width, height).forEach(level1Rect => {
+    markup += `<rect class="weekly-treemap-l1" x="${level1Rect.x}" y="${level1Rect.y}" width="${level1Rect.w}" height="${level1Rect.h}"/>`;
+    const level1Head = level1Rect.h > 45 ? 21 : 0;
+    if (level1Head > 0 && level1Rect.w > 48) {
+      const shortLabel = `${level1Rect.node.name} ${signed(level1Rect.node.weightedReturn)}`;
+      const fullLabel = `${shortLabel} · ${(level1Rect.node.value / 10000).toFixed(2)}万亿`;
+      const label = textWidth(fullLabel, 8) <= level1Rect.w - 16
+        ? fitLabel(fullLabel, level1Rect.w - 14, 12, 7)
+        : fitLabel(shortLabel, level1Rect.w - 14, 12, 7);
+      markup += svgLabel('weekly-treemap-group-label', label, level1Rect.x + 7, level1Rect.y + 16);
+    }
+    const level2Groups = groupBy(level1Rect.node.children, 'level2');
+    binaryLayout(level2Groups, level1Rect.x + 3, level1Rect.y + level1Head, level1Rect.w - 6, level1Rect.h - level1Head - 3).forEach(level2Rect => {
+      markup += `<rect class="weekly-treemap-l2" x="${level2Rect.x}" y="${level2Rect.y}" width="${level2Rect.w}" height="${level2Rect.h}"/>`;
+      const level2Head = level2Rect.h > 38 ? 15 : 0;
+      if (level2Head > 0 && level2Rect.w > 38) {
+        const label = fitLabel(`${level2Rect.node.name} ${signed(level2Rect.node.weightedReturn)}`, level2Rect.w - 10, 9, 5.5);
+        markup += svgLabel('weekly-treemap-sub-label', label, level2Rect.x + 5, level2Rect.y + 11);
+      }
+      const level3Groups = groupBy(level2Rect.node.children, 'level3');
+      binaryLayout(level3Groups, level2Rect.x + 1, level2Rect.y + level2Head, level2Rect.w - 2, level2Rect.h - level2Head - 1).forEach(level3Rect => {
+        const pct = level3Rect.node.weightedReturn;
+        const centerX = level3Rect.x + level3Rect.w / 2;
+        const centerY = level3Rect.y + level3Rect.h / 2;
+        const title = `${level1Rect.node.name} / ${level2Rect.node.name} / ${level3Rect.node.name} | ${level3Rect.node.children.length}只 | 合计市值 ${level3Rect.node.value.toFixed(1)}亿 | 市值加权 ${signed(pct)}`;
+        markup += `<g class="weekly-treemap-leaf" data-l1="${escapeHtml(level1Rect.node.name)}" data-l2="${escapeHtml(level2Rect.node.name)}" data-l3="${escapeHtml(level3Rect.node.name)}" onclick="selectTreemapCell(this)"><title>${escapeHtml(title)}</title><rect class="weekly-treemap-cell" fill="${heat(pct)}" x="${level3Rect.x}" y="${level3Rect.y}" width="${level3Rect.w}" height="${level3Rect.h}"/>`;
+        // 无论格子多小都要出字：优先「名称 + 涨跌幅」两行，放不下退单行涨跌幅，
+        // 再放不下用整数百分比，最后只留数字，字号下限 4.2px。
+        const innerW = level3Rect.w - 3;
+        const innerH = level3Rect.h - 2;
+        if (innerW > 4 && innerH > 4) {
+          const pctText = signed(pct);
+          const pctShort = `${pct > 0 ? '+' : ''}${Math.round(pct)}%`;
+          const pctNano = `${Math.round(pct)}`;
+          const pctLabel = fitLabel(pctText, innerW, 9, 4.2)
+            || fitLabel(pctShort, innerW, 8, 4.2)
+            || fitLabel(pctNano, innerW, 8, 4.2);
+          if (innerH >= 17) {
+            const nameLabel = fitLabel(level3Rect.node.name, innerW, 10, 4.6);
+            if (nameLabel) {
+              const blockH = nameLabel.size + (pctLabel ? pctLabel.size * 1.15 : 0);
+              const nameY = centerY - blockH / 2 + nameLabel.size * 0.92;
+              markup += svgLabel('weekly-treemap-name', nameLabel, centerX, nameY);
+              if (pctLabel) {
+                markup += svgLabel('weekly-treemap-pct', pctLabel, centerX, nameY + pctLabel.size * 1.18);
+              }
+            } else if (pctLabel) {
+              markup += svgLabel('weekly-treemap-pct', pctLabel, centerX, centerY + pctLabel.size * 0.36);
+            }
+          } else if (pctLabel) {
+            markup += svgLabel('weekly-treemap-pct', pctLabel, centerX, centerY + pctLabel.size * 0.36);
+          }
+        }
+        markup += '</g>';
+      });
+    });
+  });
+  const level3Count = new Set(items.map(stock => `${stock.level1}\u0000${stock.level2}\u0000${stock.level3}`)).size;
+  meta.innerHTML = `最小单位 = 三级目录 · 面积 = 目录内股票总市值<br>周涨跌幅 = 内部个股按总市值加权 · 覆盖 ${items.length} 只股票 / ${level3Count} 个三级目录`;
+  svg.innerHTML = markup;
+  card.style.display = '';
+}
+
+function selectTreemapCell(leaf) {
+  const svg = document.getElementById('weeklyTreemapSvg');
+  if (svg) svg.querySelectorAll('.weekly-treemap-leaf').forEach(g => g.classList.remove('selected'));
+  leaf.classList.add('selected');
+  const l1 = leaf.dataset.l1, l2 = leaf.dataset.l2, l3 = leaf.dataset.l3;
+  // 与 renderWeeklyTreemap 相同的兜底逻辑，保证 level 为空的股票也能匹配
+  const stocks = (DATA.stock_metrics || []).filter(s => {
+    const sl1 = String(s.level1 || '').trim();
+    const sl2 = String(s.level2 || sl1 || '未分类').trim();
+    const sl3 = String(s.level3 || sl2 || sl1 || '未分类').trim();
+    return sl1 === l1 && sl2 === l2 && sl3 === l3;
+  });
+  renderTreemapDetail(l1, l2, l3, stocks);
+}
+
+function renderTreemapDetail(l1, l2, l3, stocks) {
+  const detail = document.getElementById('treemapDetail');
+  const head = document.getElementById('treemapDetailHead');
+  const body = document.getElementById('treemapDetailBody');
+  if (!detail || !head || !body) return;
+  const sorted = stocks.slice().sort((a, b) => (b.pct_w ?? -999) - (a.pct_w ?? -999));
+  head.innerHTML = `${esc(l1)} / ${esc(l2)} / ${esc(l3)} <span class="hint">共 ${sorted.length} 只，按周涨跌幅排序</span>`;
+  body.innerHTML = `<table class="stock-table">
+    <thead><tr><th>名称</th><th>代码</th><th class="num">周涨跌幅</th><th class="num">市值(亿)</th><th class="num">周成交额(亿)</th><th class="num">量比</th><th>52周新高</th></tr></thead>
+    <tbody>${sorted.map(s => `
+      <tr>
+        <td>${esc(s.name)}</td>
+        <td>${esc(shortCode(s.code))}</td>
+        <td class="num ${s.pct_w >= 0 ? 'up' : 'down'}">${fmtPct(s.pct_w)}</td>
+        <td class="num">${s.market_cap != null ? Number(s.market_cap).toFixed(0) : '—'}</td>
+        <td class="num">${s.turnover != null ? Number(s.turnover).toFixed(0) : '—'}</td>
+        <td class="num">${s.volume_ratio != null ? Number(s.volume_ratio).toFixed(2) + '×' : '—'}</td>
+        <td>${s.is_52w_high ? '<span class="hl-52w">新高</span>' : ''}</td>
+      </tr>`).join('')}
+    </tbody>
+  </table>`;
+  detail.classList.add('show');
+}
+
+function ssItem(rank, stock, valHtml) {
+  return `<div class="ss-item"><span class="ss-rank">${rank}</span><span class="ss-name" title="${esc(stock.code)}">${esc(stock.name)}</span><span class="ss-code">${esc(shortCode(stock.code))}</span><span class="ss-val">${valHtml}</span></div>`;
+}
+
+function renderStockSummary() {
+  const gainers = (DATA.top_gainers || []).slice(0, 5);
+  const losers = (DATA.top_losers || []).slice(0, 5);
+  const volume = DATA.top_volume || [];
+  const highs = DATA.new_highs || [];
+
+  const movers = document.getElementById('moversList');
+  const volumeList = document.getElementById('volumeList');
+  const highsList = document.getElementById('highsList');
+
+  if (movers) {
+    let html = gainers.map((s, i) => ssItem(i + 1, s, `<span class="up">${fmtPct(s.pct_w)}</span>`)).join('');
+    html += '<div class="ss-divider"></div>';
+    html += losers.map((s, i) => ssItem(i + 1, s, `<span class="down">${fmtPct(s.pct_w)}</span>`)).join('');
+    movers.innerHTML = html;
+  }
+  if (volumeList) {
+    volumeList.innerHTML = volume.map((s, i) => ssItem(i + 1, s, `<span>${Number(s.volume_ratio).toFixed(2)}×</span>`)).join('') || '<div class="ss-empty">无数据</div>';
+  }
+  if (highsList) {
+    highsList.innerHTML = highs.map((s, i) => ssItem(i + 1, s, `<span class="up">${fmtPct(s.pct_w)}</span>`)).join('') || '<div class="ss-empty">本周无 52 周收盘新高</div>';
+  }
+}
+
+function renderMarkdown(md) {
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt = s => esc(s).replace(/\s*\[\d+\]/g, '').replace(/\*\*([^*]+)\*\*/g, '<span class="hl">$1</span>');
+  const lines = String(md || '').split('\n');
+  const html = [];
+  let inUl = false, contentSeen = false;
+  let tableBuf = null;
+  const lead = [];
+  const closeUl = () => { if (inUl) { html.push('</ul>'); inUl = false; } };
+  const flushTable = () => {
+    if (!tableBuf || !tableBuf.length) return;
+    const rows = tableBuf.filter(l => !/^\s*\|[\s:|-]+\|\s*$/.test(l));
+    if (rows.length) {
+      const splitRow = l => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+      const head = splitRow(rows[0]).map(c => `<th>${fmt(c)}</th>`).join('');
+      let body = '';
+      for (let i = 1; i < rows.length; i++) {
+        body += `<tr>${splitRow(rows[i]).map(c => `<td>${fmt(c)}</td>`).join('')}</tr>`;
+      }
+      html.push(`<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`);
+    }
+    tableBuf = null;
+  };
+  for (const raw of lines) {
+    const t = raw.trim();
+    if (!t) { closeUl(); flushTable(); continue; }
+    if (t.startsWith('|')) {
+      closeUl();
+      (tableBuf = tableBuf || []).push(t);
+      contentSeen = true;
+      continue;
+    }
+    flushTable();
+    if (t.startsWith('## ')) {
+      closeUl();
+      html.push(`<h2>${fmt(t.slice(3))}</h2>`);
+      contentSeen = true;
+    } else if (t.startsWith('- ')) {
+      if (!inUl) { html.push('<ul>'); inUl = true; }
+      html.push(`<li>${fmt(t.slice(2))}</li>`);
+      contentSeen = true;
+    } else if (contentSeen && t.length <= 4 && /^[\u4e00-\u9fa5]{1,4}$/.test(t)) {
+      closeUl();
+      html.push(`<h2>${fmt(t)}</h2>`);
+    } else if (!contentSeen) {
+      lead.push(fmt(raw));
+    } else {
+      closeUl();
+      html.push(`<p>${fmt(raw)}</p>`);
+    }
+  }
+  flushTable();
+  closeUl();
+  if (lead.length) html.unshift(`<p class="lead">${lead.join(' ')}</p>`);
+  return html.join('\n');
+}
+
+function renderSellside(c) {
+  if (!c) return '';
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  const fmt = s => esc(s).replace(/\s*\[\d+\]/g, '').replace(/\*\*([^*]+)\*\*/g, '<span class="hl">$1</span>');
+  const insts = (c.insts || []).join('、');
+  const concl = c.conclusion ? `<p class="tl-sellside-concl">${fmt(c.conclusion)}</p>` : '';
+  return `<div class="tl-sellside">
+    <div class="tl-sellside-head" onclick="this.parentElement.classList.toggle('open')">
+      <span class="tl-sellside-icon">📊</span>
+      <span>卖方解读 · CIOE 2026 光博会</span>
+      <span class="tl-sellside-toggle">▾</span>
+    </div>
+    <div class="tl-sellside-body">
+      ${concl}
+      ${renderMarkdown(c.body)}
+      <div class="tl-sellside-src">来源：${esc(insts || '—')} · ${c.references_count || 0} 条引用 · 更新 ${c.fetched_at || '—'}</div>
+    </div>
+  </div>`;
+}
+
+function renderTimeline(t) {
+  const list = document.getElementById('timelineList');
+  const range = document.getElementById('timelineRange');
+  if (!list || !t || !t.weeks || !t.weeks.length) return;
+  const weeks = t.weeks;
+  const recapCount = weeks.filter(w => w.kind === 'recap').length;
+  const outlookCount = weeks.filter(w => w.kind === 'outlook').length;
+  if (range) range.textContent = `复盘 ${recapCount} 周 · 前瞻 ${outlookCount} 周 · 更新 ${t.fetched_at || ''}`;
+  const cioe = DATA && DATA.cioe_sellside;
+  list.innerHTML = weeks.map(w => {
+    const kindLabel = w.kind === 'recap' ? '复盘' : '前瞻';
+    const kindCls = w.kind === 'recap' ? 'kind-recap' : 'kind-outlook';
+    const openCls = w.expanded ? ' open' : '';
+    const hasCioe = w.kind === 'recap' && cioe && /CIOE|光博会/.test(w.content || '');
+    const sellside = hasCioe ? renderSellside(cioe) : '';
+    return `<div class="tl-week ${kindCls}${openCls}">
+      <div class="tl-rail"></div>
+      <div class="tl-dot"></div>
+      <div class="tl-week-head" onclick="this.parentElement.classList.toggle('open')">
+        <span class="tl-kind">${kindLabel}</span>
+        <span class="tl-label">${w.label || ''}</span>
+        <span class="tl-toggle">▾</span>
+      </div>
+      <div class="tl-week-body">${renderMarkdown(w.content)}${sellside}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderWeeklySummary() {
+  const card = document.getElementById('weeklySummaryCard');
+  const text = document.getElementById('weeklySummaryText');
+  const meta = document.getElementById('weeklySummaryMeta');
+  const ws = DATA && DATA.weekly_summary;
+  if (!card || !text) return;
+  if (!ws || !ws.summary) {
+    card.style.display = 'none';
+    return;
+  }
+  text.textContent = ws.summary;
+  if (meta) {
+    meta.textContent = `由 alpha派 基于本周量化数据生成 · 数据日期 ${ws.data_date || DATA.data_date || ''}`;
+  }
+}
+
+function fmtCapYi(v) {
+  if (v == null || !Number.isFinite(v)) return '—';
+  if (v >= 10000) return (v / 10000).toFixed(2) + '万亿';
+  return v.toFixed(0) + '亿';
+}
+
+// 美股美元市值格式化（输入单位：亿美元）
+function fmtCapUsd(v) {
+  if (v == null || !Number.isFinite(v)) return '—';
+  if (v >= 10000) return (v / 10000).toFixed(2) + '万亿美元';
+  return v.toFixed(0) + '亿美元';
+}
+
+function renderOverseas() {
+  const os = DATA && DATA.overseas;
+  const leadersEl = document.getElementById('osLeaders');
+  if (!os || !leadersEl) return;
+
+  leadersEl.innerHTML = (os.leaders || []).map(s => `
+    <div class="os-leader">
+      <span class="name">${esc(s.name)}</span>
+      <span class="pct ${s.w0 == null ? '' : (s.w0 >= 0 ? 'up' : 'down')}">${fmtPct(s.w0)}</span>
+      <span class="cap">${fmtCapUsd(s.market_cap)}</span>
+    </div>`).join('');
+
+  const compareEl = document.getElementById('osCompare');
+  if (compareEl) {
+    const chip = os.chip_anchor;
+    const ac = os.a_share_compute;
+    const osDate = os.as_of || '';
+    const cnDate = (DATA && DATA.data_date) || '';
+    const misaligned = osDate && cnDate && osDate !== cnDate;
+    if (chip != null && ac != null) {
+      const gap = chip - ac;
+      const ver = gap >= 0 ? '跑输' : '跑赢';
+      let html = `海外算力芯片加权(截至${osDate || '—'}) <b>${fmtPct(chip)}</b> vs A股「算力」大类(截至${cnDate || '—'}) <b>${fmtPct(ac)}</b> → A股${ver}海外 <b>${Math.abs(gap).toFixed(2)}</b> 个百分点`;
+      if (misaligned) {
+        html += ` <span class="os-warn">⚠ 海外数据未更新至本周（${osDate} vs ${cnDate}），对照为不同周口径，仅供参考</span>`;
+      }
+      compareEl.innerHTML = html;
+    } else {
+      compareEl.innerHTML = '本周 A股算力 vs 海外算力芯片数据不完整，跳过对照';
+    }
+  }
+
+  const catsEl = document.getElementById('osCats');
+  if (catsEl) {
+    catsEl.innerHTML = (os.categories || []).map(c => `
+      <div class="os-cat">
+        <span class="cname">${esc(c.cat)}</span>
+        <span class="cpct ${c.w0 == null ? '' : (c.w0 >= 0 ? 'up' : 'down')}">${fmtPct(c.w0)}</span>
+        <span class="cmeta">${c.n}只</span>
+      </div>`).join('');
+  }
+
+  const noteEl = document.getElementById('osNote');
+  if (noteEl) {
+    const md = os.market_dist || {};
+    const parts = [];
+    if (md.US) parts.push(`美股 ${md.US} 只（美元）`);
+    if (md.KRX) parts.push(`韩股 ${md.KRX} 只（韩元）`);
+    if (md.TSE) parts.push(`日股 ${md.TSE} 只（日元）`);
+    if (md.HKEX) parts.push(`港股 ${md.HKEX} 只（港元）`);
+    const dist = parts.length ? parts.join(' · ') : '';
+    noteEl.innerHTML = `市值单位按各市场本币计：${dist}。龙头榜仅取美股（统一为亿美元）；韩股/日股因本币口径不同未计入龙头与加权锚，如需要可加汇率换算后并入。`;
+  }
+}
+
+function init() {
+  const dateBadge = document.getElementById('dateBadge');
+  if (dateBadge) dateBadge.textContent = DATA && DATA.data_date ? `数据日期 ${DATA.data_date}` : '—';
+  renderWeeklySummary();
+  renderWeeklyTreemap(DATA.market_value_map, DATA.weekly_pool);
+  renderStockSummary();
+  renderOverseas();
+  if (DATA && DATA.timeline) {
+    renderTimeline(DATA.timeline);
+  }
+}
+init();
+</script>
+</body>
+</html>

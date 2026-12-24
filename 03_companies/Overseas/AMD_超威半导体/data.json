@@ -1,0 +1,15 @@
+{
+  "id": "AMD_超威半导体",
+  "code": "AMD",
+  "ticker": "AMD",
+  "name": "超威半导体",
+  "market": "Overseas",
+  "sector": "AI算力芯片",
+  "industry_board": "/02_industries/advanced_packaging_cowos/board.html",
+  "has_custom_board": true,
+  "has_profile": false,
+  "folder_path": "03_companies/Overseas/AMD_超威半导体",
+  "financials": null,
+  "claims": [],
+  "public_mode": true
+}

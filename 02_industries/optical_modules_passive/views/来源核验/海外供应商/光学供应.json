@@ -1,0 +1,123 @@
+{
+  "code": 200000,
+  "message": "success",
+  "data": [
+    {
+      "id": "TRANSMT00004249449",
+      "type": "roadShow",
+      "contextInfo": "发布时间为: 2026-08-10 23:32:07,行业: 通信,机构: 兴业证券,标题: 兴证通信｜热点扰动下光通信板块如何配置",
+      "chunks": [
+        "那这样的话也就是说，全球AI数据中心实际已经高度依赖于国内的光模块公司。并且越先进的产品它依赖程度会越来越高。所以我们可以看到海外虽然说有像Coherent和Lumentum，包括AOI这些公司。他们确实从底层的一些能力上确实是比较强的一个技术积累。但是我们可以看到在放量层面，产能扩张层面，他们其实是显著落后于国内的这个公司，这是一方面。然后另外一方面，这次针对的是新产品。比方说我们如果看后面新产品在明年会有的像2.4T的相干，包括NPO那这些新产品目前现阶段而言，我们可以看到是很明显国内的公司是显著的领先于海外公司的。所以从这个点上来看，其实我们会发现，如果说去限制这些国内的公司，那很明显最直接受到影响的就是海外美国自身的AI发展。这样做反而会让他们自己的发展受到更严重的限制。那在这种情况下，反而国内的发展，就是我们大陆国内的整个AI的发展可能会更加快一些些。"
+      ],
+      "sentenceIds": [],
+      "contextText": "",
+      "answer": "",
+      "title": "兴证通信｜热点扰动下光通信板块如何配置",
+      "time": "2026-08-10 23:32:07",
+      "industry": "通信",
+      "institution": "兴业证券",
+      "highlights": [
+        "TRANSMT00004249449_13"
+      ]
+    },
+    {
+      "id": "RRP0000000006438255",
+      "type": "report",
+      "contextInfo": "发布时间为: 2026-08-02,行业: 通信,机构: 中泰证券,标题: 蘅东光(920045)首次覆盖报告：AI光互联无源器件核心供应商，CPO卡位打开成长空间",
+      "chunks": [
+        "3.2客户壁垒：深度绑定AFL、Coherent等海外龙头. 公司深度绑定海外头部客户，是其能切入北美算力供应链的关键。 公司主要 采用直销模式面向全球客户，2025年外销占比高达91.22%。 凭借可靠的产 品质量、快速响应能力与技术优势,公司已与AFL、Coherent、Jabil、Telamon、 Cloud Light、飞速创新等国内外知名企业建立长期合作关系；产品广泛服务 于AT&T、Verizon、谷歌、亚马逊、微软、甲骨文、腾讯、IBM、Cadence、 英伟达等全球领先的大型品牌企业。 其中，AFL是全球知名光纤产品制造 商，Coherent是全球光模块行业龙头，两家客户均入选\"2024年全球光器 件最具竞争力企业10强\"，对公司技术与品质的认可本身即为重要背书。"
+      ],
+      "sentenceIds": [],
+      "contextText": "",
+      "answer": "",
+      "title": "蘅东光(920045)首次覆盖报告：AI光互联无源器件核心供应商，CPO卡位打开成长空间",
+      "time": "2026-08-02",
+      "industry": "通信",
+      "institution": "中泰证券",
+      "highlights": [
+        "RRP0000000006438255_64"
+      ]
+    },
+    {
+      "id": "RRP0000000006274506",
+      "type": "report",
+      "contextInfo": "发布时间为: 2026-04-26,行业: 建筑装饰,机构: 国盛证券,标题: 汇绿生态(001267)光模块的“新玩家”——整合、扩产与突破",
+      "chunks": [
+        "Coherent是全球光模块排名第二的龙头企业，也是美国本土光模块厂商中垂直整合能力最强的企业之一，通过收购Finisar 实现了从器件到模块的全产业链布局。 2026 年3 月，英伟达宣布向Coherent战略投资20 亿美元并锁定其未来先进激光器产能，其作为美国本土关键供应商的战略地位得到 AI算力龙头的强力背书，在 AI算力基础设施建设浪潮中占据着不可替代的关键位置。 3. 2 技术布局：布局前沿科技，平台化优势显著。 钧恒科技在技术上紧跟技术前沿布局，构建了面向未来的核心竞争力。"
+      ],
+      "sentenceIds": [],
+      "contextText": "",
+      "answer": "",
+      "title": "汇绿生态(001267)光模块的“新玩家”——整合、扩产与突破",
+      "time": "2026-04-26",
+      "industry": "建筑装饰",
+      "institution": "国盛证券",
+      "highlights": [
+        "RRP0000000006274506_65"
+      ]
+    },
+    {
+      "id": "RRP0000000006323658",
+      "type": "report",
+      "contextInfo": "发布时间为: 2026-06-15,行业: ,机构: 招银国际,标题: 招财日报：每日投资策略",
+      "chunks": [
+        "Coherent 不同于纯模块厂商，也不同于以激光器为核心的供应商，其优势在 于能够沿 AI 光学全产业链实现变现。 相较纯模块公司，Coherent 具备更强 的上游器件控制能力；相较以激光器为核心的供应商，公司在光模块、 coherent DCI、光学子系统和系统级产品方面拥有更广泛的敞口。 随着云厂 商为 AI 基础设施锁定长期光学供应，Coherent 具备多条增长路径。"
+      ],
+      "sentenceIds": [],
+      "contextText": "",
+      "answer": "",
+      "title": "招财日报：每日投资策略",
+      "time": "2026-06-15",
+      "industry": "",
+      "institution": "招银国际",
+      "highlights": [
+        "RRP0000000006323658_24"
+      ]
+    },
+    {
+      "id": "HANNCU00005374175",
+      "type": "us_announcement",
+      "contextInfo": "发布时间为: 2026-08-14 20:10:05,行业: ,机构: ,标题: Coherent | 10-K：年度报告",
+      "chunks": [
+        "General Description of Business. Coherent develops, manufactures, and markets lasers, transceivers, and other optical and optoelectronic devices, modules, and systems, as well as engineered materials, for use in datacenter & communications, as well as industrial applications, including precision manufacturing, energy, semiconductor & display capital equipment, and instrumentation. We generate nearly all of our revenues, earnings, and cash flows from developing, manufacturing, and marketing a wide range of products and services for our end markets. Coherent has broad technical expertise and a deep technology stack in areas of importance to our products, including materials growth and fabrication of specialty materials, lasers including semiconductor and high power lasers, passive optics including isolators, transceivers, transport equipment, high power lasers for semiconductor capital equipment, display manufacturing, precision manufacturing, consumer electronics, life sciences applications, and scientific research. Many of our products include custom integrated software that we develop internally, leveraging our deep domain expertise. Information Regarding Reporting Segments and Foreign Operations. Effective July 1, 2025, the Company realigned its organizational structure and now identifies multiple operating segments, which are aggregated into two reportable segments: (i) Datacenter & Communications, and (ii) Industrial. In accordance with ASC 280 “Segment Reporting,” the aggregation of the company’s segments is based on similarities in economic characteristics, product and service types, production processes, type or class of customers, and distribution methods. Previously, financial results had been reported in the following three segments: (i) Networking, (ii) Materials, and (iii) Lasers. All applicable segment information has been restated to reflect this change.",
+        "Sources of Supply. In our production processes, we use certain substrates, along with numerous optical, electrical, and mechanical parts that are sourced from third-party suppliers. These include InP substrates, ICs, DSPs, mechanical housings, and optical components, and we commonly refer to them as raw materials. Raw materials or subcomponents required in the manufacturing process are generally available from several sources. However, in the Industrial segment, we currently purchase several key components and materials used in the manufacture of our products, including exotic materials, crystals, and optics, from sole-source or limited- source suppliers. We also purchase assemblies and turnkey solutions from contract manufacturers, based on our proprietary designs. We rely on our own production and design capability to manufacture and specify certain strategic components, crystals, fibers, semiconductor lasers, and laser-based systems. We use rare-earth materials in some of our production processes. Like with other materials, we continuously work to strengthen and diversify our supply chain, including maintaining buffer inventory and developing multiple sources of supply.",
+        "of transceivers and many of their critical components, including lasers, detectors, ICs, passive optics, thermal solutions, and PICs. InP is a foundational technology for next-generation AI optical interconnects. We continue to expand our global 6-inch InP manufacturing capacity the United States and Europe to support increasing customer demand, while also operating multiple 6-inch GaAs VCSEL manufacturing facilities. During fiscal 2026, we announced the expansion of our Sherman, Texas, manufacturing facility, entered into a strategic multi-year supply agreement with NVIDIA for advanced lasers and optical networking products supporting next-generation AI infrastructure, and received a $50 million preliminary memorandum of terms under the CHIPS and Science Act to support the Sherman expansion. Our portfolio also includes silicon photonics, CPO, OCS, and other advanced optical technologies that support evolving AI datacenter architectures. Communications Market Vertical. We develop optical communications technologies that enable high-speed transmission systems, transport networks, and datacenter connectivity supporting the growing bandwidth demands of AI, cloud computing, and next-generation communications networks. Our customers include optical component and module manufacturers, networking equipment manufacturers, datacenter operators, enterprises, and telecom service providers.",
+        "Our portfolio includes coherent transmission components and transceivers, transport products, optical amplifiers, passive optical components, optica line systems, and our multi-rail platform. As AI infrastructure expands across geographically distributed datacenters, demand for DCI solutions continues to grow. Our expertise across the optical networking stack enables us to deliver components, modules, subsystems, and integrated solutions that provide low power consumption, compact form factors, and efficient deployment for AI networking and communications applications. Industrial Market Group. Precision Manufacturing Market Vertical. Our Precision Manufacturing vertical encompasses a broad range of applications across very diverse markets. With complete verticality, from materials to laser solutions, we intersect with any industrial laser process within the application areas of medical device manufacturing, machine tools, consumer goods, and industrial electrical and electronics. Our portfolio of optics, components, and lasers enables a wide variety of applications including EV battery welding, fine processing of medical devices, additive manufacturing, high- temperature superconducting wires and tapes, and even bleaching of jeans. Semiconductor Capital Equipment Market Vertical. Semiconductor capital equipment requires advanced materials to meet the need for tighter tolerances, enhanced thermal stability, faster wafer transfer speeds, and reduced stage settling times. Our metal-matrix composites and reaction- bonded ceramics enable these applications, thanks to their optimum combination of light weight, strength, hardness, and coefficient of thermal expansion.",
+        "Coherent Corp. and Subsidiaries Notes to Consolidated Financial Statements. Note 1. Nature of Business and Summary of Significant Accounting Policies. Nature of Business. Coherent Corp. (“Coherent,” the “Company,” “we,” “us” or “our”) is a vertically integrated manufacturing company that develops, manufactures and markets lasers, transceivers, and other optical and optoelectronic devices, modules, and systems, as well as engineered materials, for use in data center and communications, as well as industrial applications, including precision manufacturing, energy, semiconductor & display capital equipment, and instrumentation. We generate nearly all of our revenues, earnings, and cash flows from developing, manufacturing, and marketing a wide range of products and services for our end markets. Coherent has broad technical expertise and a deep technology stack in areas of importance to our products, including materials growth and fabrication of specialty materials, lasers including semiconductor and high power lasers, passive optics including isolators, transceivers, transport equipment, high power lasers for semiconductor capital equipment, display manufacturing, precision manufacturing, consumer electronics, life sciences applications, and scientific research. Many of our products include custom integrated software that we develop internally, leveraging our deep domain expertise. The Company markets its products through its direct sales force and through distributors and agents.",
+        "Subsidiary. Jurisdiction o Formation. Kailight Photonics, Inc. LightSmyth Technologies, Inc. Coherent Ceramics, Inc. Optium Corporation Rofin-Sinar Technologies LLC Silicon Carbide LLC 3 Wide Bandgap EmployCo LLC Wide Bandgap Holdings Corp. Corelase Oy Coherent France SAS CBL Verwaltungsgesellschaft GmbH Coherent (Deutschland) GmbH Coherent Germany GmbH Coherent GmbH Coherent Holding BV & Co. KG Coherent Kaiserslautern GmbH Coherent LaserSystems GmbH & Co. KG Coherent Real Estate 1 GmbH & Co. KG Coherent Real Estate GmbH DILAS Diodenlaser GmbH Electro-Optics Technology GmbH Finisar Germany GmbH HIGHYAG Lasertechnologie GmbH II-VI GmbH RASANT-ALCOTEC Beschichtungstechnik GmbH ROFIN-SINAR Laser GmbH SiC Germany GmbH 1 Allied Rising Investment Limited CoAdna (HK) Limited Coherent Hong Kong Limited Richly World Investment Limited EpiWorks, Inc. Finisar Technology India Private Limited Coherent Israel Ltd. Finisar Israel Ltd. Coherent Italia S.r.l Coherent Japan, Inc. II-VI Japan Incorporated SiC Japan GK 1 Coherent Malaysia Sdn. Bhd. COHR Malaysia SDN. BHD. ROFIN-BAASEL Inc. Electro-Optics Technology, Incorporated Delaware Delaware Delaware Delaware Delaware Delaware Delaware Delaware Finland France Germany Germany Germany Germany Germany Germany Germany Germany Germany Germany Germany Germany Germany Germany Germany Germany Germany Hong Kong Hong Kong Hong Kong Hong Kong Illinois India Israel Israel Italy Japan Japan Japan Malaysia Malaysia Massachusett Michigan."
+      ],
+      "sentenceIds": [],
+      "contextText": "",
+      "answer": "",
+      "title": "Coherent | 10-K：年度报告",
+      "time": "2026-08-14 20:10:05",
+      "industry": "",
+      "institution": "",
+      "highlights": [
+        "HANNCU00005374175_29",
+        "HANNCU00005374175_541",
+        "HANNCU00005374175_54",
+        "HANNCU00005374175_55",
+        "HANNCU00005374175_344"
+      ]
+    },
+    {
+      "id": "RRP0000000006427738_t_7",
+      "type": "reporttable",
+      "contextInfo": "发布时间为: 2026-07-16 00:00:00,行业: {'code': 'HINDUSTRY00000001029', 'name': '通信'},机构: 国金证券,标题: 仕佳光子(688313)“无源＋有源”平台型光器件厂商，卡位AI高成长赛道",
+      "chunks": [
+        "光芯片下游直接客户为光模块厂商，光模块与光芯片的国产化率出现明显的“剪刀差”。国产光模块厂商在技术、成本、市场、运营等方面的优势逐渐凸显，占全球光模块市场的份额逐步提升。根据 Lightcounting 的数据，2025 年全球光模块市场格局上，中际旭创位列全球第一，市占率前十的厂商中有 7 家中国厂商，分别是中际旭创（排名第 1）、新易盛（排名第 2）、光迅科技（排名第4）、纳真科技（排名第6）、华工正源（排名第 7）、索尔思光电（排名第 8）、剑桥科技（排名第 10）。而光芯片国产化率总体较低，目前中低速光芯片基本实现国产化，高速光芯片仍依赖进口，国产替代空间巨大。在海外数通市场向1.6T 迭代以及国内数通市场向 800G 迭代的技术升级背景下，国内的光芯片厂商有望加速国产替代。图表32：全球光模块厂商排名\n<html><body><table><tr><td>排名</td><td>2010年</td><td>2018年</td><td>2024年</td><td>2025年</td></tr><tr><td>1</td><td>Finisar</td><td>Finisar</td><td>Innolight</td><td>Innolight</td></tr><tr><td>2</td><td>Opnext</td><td>Innolight</td><td>Coherent</td><td>Eoptolink</td></tr><tr><td>3</td><td>Sumitomo</td><td>Hisense</td><td>Eoptolink</td><td>Coherent</td></tr><tr><td>4</td><td>Avago</td><td>Accelink</td><td>Accelink</td><td>Accelink</td></tr><tr><td>5</td><td>Source Photonics</td><td>FOIT(Avago)</td><td>HGGenuine</td><td>Molex</td></tr><tr><td>6</td><td>Fujitsu</td><td>Lumentum/Oclaro</td><td>Ligent(Hisense)</td><td>Ligent(Hisense)</td></tr><tr><td>7</td><td>JDSU</td><td>Acacia</td><td>Source Photonics</td><td>HGGenuine</td></tr><tr><td>8</td><td>Emcore</td><td>Intel</td><td>Molex</td><td>Source Photonics</td></tr><tr><td>9</td><td>WTD</td><td>AOI</td><td>Lumentum</td><td>Lumentum</td></tr><tr><td>10</td><td>NeoPhotonics</td><td>Sumitomo</td><td>CIG</td><td>CIG</td></tr></table></body></html>"
+      ],
+      "sentenceIds": [],
+      "contextText": "",
+      "answer": "",
+      "title": "仕佳光子(688313)“无源＋有源”平台型光器件厂商，卡位AI高成长赛道",
+      "time": "2026-07-16 00:00:00",
+      "industry": "{'code': 'HINDUSTRY00000001029', 'name': '通信'}",
+      "institution": "国金证券",
+      "highlights": [
+        "RRP0000000006427738_t_7"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,864 @@
+{
+  "verified_at": "2026-10-20",
+  "scope": "AI服务器体系中已采用光互连的链路：模块内无源、纤芯耦合、连接器、机柜/集群布线。公开证据支持的代表供应商，非完整采购清单；CPO开发与现有可插拔供货分别标注。",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "NVIDIA Spectrum-X / Quantum-X Photonics生态名单",
+      "publisher": "NVIDIA",
+      "date": "2025-03-18",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-spectrum-x-co-packaged-optics-networking-switches-ai-factories",
+      "finding": "点名Browave、Coherent、Corning、SENKO、Sumitomo Electric、TFC及其他制造/有源/封装伙伴。名单本身不披露各类无源器件份额或采购额。"
+    },
+    {
+      "id": "S02",
+      "title": "SENKO为NVIDIA光子交换机提供连接方案",
+      "publisher": "SENKO",
+      "date": "2025-03-18",
+      "url": "https://www.senko.com/senko-advanced-components-joins-nvidia-photonics-ecosystem/",
+      "finding": "披露为Spectrum-X及Quantum-X Photonics提供可拆卸纤芯到芯片连接方案。"
+    },
+    {
+      "id": "S03",
+      "title": "Corning与NVIDIA的光互连合作",
+      "publisher": "Corning",
+      "date": "2025-03-18",
+      "url": "https://www.corning.com/optical-communications/worldwide/en/home/the-signal-network-blog/corning-and-nvidia-to-propel-ai-connectivity.html",
+      "finding": "对应NVIDIA光子交换机的高密度光缆、Shuffle与工厂预端接MMC方案。"
+    },
+    {
+      "id": "S04",
+      "title": "Marvell 6.4T光引擎与SENKO 36通道连接器",
+      "publisher": "SENKO（含Marvell发言）",
+      "date": "2025-04-04",
+      "url": "https://www.senko.com/marvell-and-senko-advance-ai-infrastructure-with-detachable-36-channel-optical-pic-connector-for-co-packaged-optics/",
+      "finding": "明确36通道可拆卸MPC被集成至Marvell自定义XPU CPO架构；未披露批量销售额。"
+    },
+    {
+      "id": "S05",
+      "title": "US Conec公司与产品概况",
+      "publisher": "US Conec",
+      "date": "未标注；2026-10-20核验",
+      "url": "https://www.usconec.com/about-us/company-overview",
+      "finding": "产品包括MT插芯、MTP品牌MPO和MMC等；股东为Corning、Fujikura、NTT-AT。"
+    },
+    {
+      "id": "S06",
+      "title": "PRIZM TMT / MMC多源制造协议",
+      "publisher": "US Conec发布，PR Newswire分发；US Conec官网链接",
+      "date": "2026-03-11",
+      "url": "https://www.prnewswire.com/news-releases/us-conec-corning-incorporated-fujikura-and-sumitomo-electric-lightwave-announce-multi-source-framework-for-prizm-tmt-expanded-beam-ferrules-and-associated-mmc-connectors-302710483.html",
+      "finding": "Corning、Fujikura、Sumitomo Electric Lightwave获准生产相关插芯及连接器组件，扩充AI工厂连接方案。协议不等于已实现的产量。"
+    },
+    {
+      "id": "S07",
+      "title": "Fujikura高密度布线与AFL产品",
+      "publisher": "Fujikura",
+      "date": "未标注；2026-10-20核验",
+      "url": "https://www.optic-product.fujikura.com/jp/multi-fiber-optical-cabling-solutions/",
+      "finding": "AFL为全资子公司，销售北美超大规模数据中心认证的配线架、主干缆、跳线等；未指名云客户。"
+    },
+    {
+      "id": "S08",
+      "title": "Amphenol完成收购CommScope CCS",
+      "publisher": "Amphenol",
+      "date": "2026-01-12",
+      "url": "https://s21.q4cdn.com/564806605/files/doc_news/2026/Jan/12/2026_01_12-PR-Closes-acq-of-CCS.pdf",
+      "finding": "完成CCS业务收购，获得面向IT数据通信和通信网络的光纤互连能力。"
+    },
+    {
+      "id": "S09",
+      "title": "Propel 400G/800G模块化光纤布线",
+      "publisher": "CommScope品牌官网",
+      "date": "未标注；2026-10-20核验",
+      "url": "https://www.commscope.com/solutions/data-center/portfolio/propel/",
+      "finding": "产品含MPO/LC/SN适配器、预端接线缆、配线模块；结合CCS交易按Amphenol集团口径理解。"
+    },
+    {
+      "id": "S10",
+      "title": "Molex AI光互连与CPO工具组合",
+      "publisher": "Molex",
+      "date": "2026-03-17",
+      "url": "https://www.molex.com/en-us/news/molex-accelerates-ai-cluster-deployment-with-one-stop-optical-interconnect-architecture-and-debut-of-high-radix-optical-circuit-switch-platform",
+      "finding": "公布VFI光背板、ELSFP连接器以及与Teramount结合的可拆卸连接方案；具体客户订单和规模未公开。"
+    },
+    {
+      "id": "S11",
+      "title": "TE OFC 2026端到端光基础设施",
+      "publisher": "TE Connectivity",
+      "date": "2026-03-13",
+      "url": "https://www.te.com/en/about-te/news-center/te-ofc-2026.html",
+      "finding": "收购RAM Photonics后展示高密度FAU；演示CPO/NPO接口、ELSFP、盲插连接和光背板。"
+    },
+    {
+      "id": "S12",
+      "title": "AI hyperscale光纤布线产品",
+      "publisher": "HUBER+SUHNER",
+      "date": "未标注；2026-10-20核验",
+      "url": "https://www.hubersuhner.com/en/markets/communication/data-center/hyperscale",
+      "finding": "列示AI集群跳线、高密度光纤管理和带状光纤端接；POLATIS OCS整机另外识别。"
+    },
+    {
+      "id": "S13",
+      "title": "数据中心相关业务增长战略",
+      "publisher": "Sumitomo Electric",
+      "date": "2025-11（文档路径）",
+      "url": "https://sumitomoelectric.com/sites/default/files/2025-11/download_documents/Growth%20strategy%20for%20data%20center-related%20business_2025.pdf",
+      "finding": "列示CPO光IC连接件、光纤、插芯、外置光源连接器；部分仍在开发。CW激光器是有源业务。"
+    },
+    {
+      "id": "S14",
+      "title": "CPO用O波段抗弯保偏光纤",
+      "publisher": "Lightera",
+      "date": "2025-04-01",
+      "url": "https://lightera.com/n/lightera-introduces-micro-connect-o-band-bend-insensitive-polarization-maintaining-fiber-for-co-packaged-optics/",
+      "finding": "发布Micro Connect 1310nm抗弯保偏原纤，面向CPO；未披露特定平台供货份额。"
+    },
+    {
+      "id": "S15",
+      "title": "Furukawa光纤业务统一为Lightera",
+      "publisher": "Furukawa Electric",
+      "date": "2025-03-06",
+      "url": "https://www.furukawaelectric.com/en/release/2025/comm_20250306.html",
+      "finding": "2025-04-01整合日本光纤缆、OFS及拉美光纤业务；不再把Lightera与OFS当两家独立集团。"
+    },
+    {
+      "id": "S16",
+      "title": "Coherent ECOC 2026光学组件与产品演示",
+      "publisher": "Coherent IR",
+      "date": "2026-09-20",
+      "url": "https://ir.coherent.com/news-releases/news-release-details/coherent-showcases-optical-innovations-scale-ai-infrastructure",
+      "finding": "展示OptiAlign FAU、FlexConnect、OptiFocus耦合透镜、FiberPack无源组件及特种光纤；新增产品的量产采购未披露。"
+    },
+    {
+      "id": "S17",
+      "title": "通信微光学产品",
+      "publisher": "Coherent",
+      "date": "未标注；2026-10-20核验",
+      "url": "https://www.coherent.com/optics/general-optics/communications-optics",
+      "finding": "提供C/D透镜、数通滤光片等光学产品，供组件和模块制造；客户名单未公开。"
+    },
+    {
+      "id": "S18",
+      "title": "无源光组件目录",
+      "publisher": "Coherent",
+      "date": "未标注；2026-10-20核验",
+      "url": "https://www.coherent.com/networking/communication-components/passive-components",
+      "finding": "列示自由空间隔离器、隔离器芯等无源产品；不等于全部收入都是无源。"
+    },
+    {
+      "id": "S19",
+      "title": "FOCI光纤阵列与保偏阵列",
+      "publisher": "FOCI上诠",
+      "date": "未标注；2026-10-20核验",
+      "url": "https://www.foci.com.tw/en-gb/product/29",
+      "finding": "提供可定制通道、间距、研磨角的FA及保偏FA；未在该页披露5亿美元订单或终端客户。"
+    },
+    {
+      "id": "S20",
+      "title": "FOCI高精度光子集成技术",
+      "publisher": "FOCI上诠",
+      "date": "未标注；2026-10-20核验",
+      "url": "https://www.foci.com.tw/en-gb/index.php?article_id=3&route=newsblog/tcly_article",
+      "finding": "列示CPO系统定制与芯片到模块组装能力；客户量产状态不由能力页证明。"
+    },
+    {
+      "id": "S21",
+      "title": "Browave获选NVIDIA硅光生态伙伴",
+      "publisher": "Browave波若威",
+      "date": "2025-03-25",
+      "url": "https://www.browave.com/news/16",
+      "finding": "公司公告链接NVIDIA官方生态名单；未披露独家产品和份额。"
+    },
+    {
+      "id": "S22",
+      "title": "Browave MPO/MTP线缆与组件",
+      "publisher": "Browave波若威",
+      "date": "未标注；2026-10-20核验",
+      "url": "https://www.browave.com/product/category/45",
+      "finding": "产品覆盖8/12/16/24/48芯MPO/MTP跳线，可与光纤阵列、准直器和MT组合。"
+    },
+    {
+      "id": "S23",
+      "title": "光通信陶瓷封装、基板和盖板",
+      "publisher": "KYOCERA",
+      "date": "未标注；2026-10-20核验",
+      "url": "https://global.kyocera.com/prdct/semicon/application/detail/ici.html",
+      "finding": "提供光通信封装、submount、盖板等；具体AI模块客户未公开。"
+    },
+    {
+      "id": "S24",
+      "title": "面向800G和CPO的陶瓷封装展示",
+      "publisher": "KYOCERA",
+      "date": "2023-02-24",
+      "url": "https://americas.kyocera.com/news/2023/02/24145045.html",
+      "finding": "800G光通信产品经验及CPO封装开发展示；旧技术资料不作2026批量订单证明。"
+    },
+    {
+      "id": "S25",
+      "title": "无源与精密光学代工能力",
+      "publisher": "Fabrinet",
+      "date": "未标注；2026-10-20核验",
+      "url": "https://fabrinet.com/services/optical-components",
+      "finding": "制造透镜、棱镜、滤光片、隔离器、准直器、尾纤等；代工身份与自有品牌方案商不同。"
+    },
+    {
+      "id": "S26",
+      "title": "PLC与AWG产品及应用",
+      "publisher": "NTT Innovative Devices",
+      "date": "未标注；2026-10-20核验",
+      "url": "https://ntt-innovative-devices.com/en/optical_communications/app_roadm_nodes.html",
+      "finding": "PLC覆盖电信和数据中心，提供AWG；特定AI服务器短距模块设计与客户仍待核。"
+    },
+    {
+      "id": "S27",
+      "title": "Hakusan、SANWA与US Conec多源协议",
+      "publisher": "US Conec发布，官网新闻目录链接",
+      "date": "2026-02（US Conec官网目录）",
+      "url": "https://www.prnewswire.com/news-releases/us-conec-hakusan-and-sanwa-technologies-announce-agreements-to-multi-source-and-develop-mmc-very-small-form-factor-vsff-connector-and-tmt-ferrule-solutions-302689168.html",
+      "finding": "协议扩充MMC连接器与TMT插芯生态；不据协议推断已实现的AI量产订单。"
+    },
+    {
+      "id": "S28",
+      "title": "FOCI无源光学产品目录",
+      "publisher": "FOCI上诠",
+      "date": "未标注；2026-10-20核验",
+      "url": "https://www.foci.com.tw/en-gb/product-category/2",
+      "finding": "除FA外还列示保偏跳线、WDM、滤光片、隔离器与环形器；各项AI收入未披露。"
+    },
+    {
+      "id": "S29",
+      "title": "GlassBridge技术相关声明",
+      "publisher": "Corning",
+      "date": "2026-07（文档路径）；2026-10-20核验",
+      "url": "https://www.corning.com/cn/zh/about-us/news-events/news-releases/2026/07/corning_statement.html",
+      "finding": "官方说明仍属早期开发，未商业化、未达商业规模生产；只可能作为特定场景FAU备选，不是通用替代。"
+    },
+    {
+      "id": "S30",
+      "title": "Molex光连接器、跳线与Shuffle产品目录",
+      "publisher": "Molex",
+      "date": "未标注；2026-10-20核验",
+      "url": "https://www.molex.com/en-us/products/optical-solutions/fiber-optic-connectors-and-adapters",
+      "finding": "可确认现有MPO/MMC/SN、VersaBeam及OptoConnect Shuffle Box；不同于新CPO组合的演示状态。"
+    }
+  ],
+  "suppliers": [
+    {
+      "id": "corning",
+      "name": "Corning 康宁",
+      "group": "美国 · GLW",
+      "roles": [
+        "布线与Shuffle",
+        "连接器与插芯",
+        "光纤与保偏"
+      ],
+      "products": "高密度光缆、预端接MMC、Shuffle；CPO纤芯连接方案；GlassBridge仅属早期开发",
+      "grade": "项目关系",
+      "stage": "已有布线产品；CPO合作公开",
+      "relationship": "NVIDIA Quantum-X / Spectrum-X Photonics兼容布线与Shuffle方案，客户平台及供应商双方有公开材料。",
+      "boundary": "未披露各产品独立收入、直接采购金额或独家份额。 GlassBridge尚未商业化，不能当作已量产的FAU通用替代。",
+      "sources": [
+        "S03",
+        "S01",
+        "S06",
+        "S29"
+      ]
+    },
+    {
+      "id": "senko",
+      "name": "SENKO 扇港",
+      "group": "日本系 · 未单独上市",
+      "roles": [
+        "连接器与插芯",
+        "FAU与纤芯耦合"
+      ],
+      "products": "MPO/SN-MT、可拆卸PIC连接器、36通道MPC",
+      "grade": "项目关系",
+      "stage": "NVIDIA连接方案及Marvell集成公开",
+      "relationship": "为NVIDIA两类光子交换机提供可拆卸连接；36通道MPC集成到Marvell 6.4T光引擎XPU CPO架构。",
+      "boundary": "连接方案与合作明确，不等于已披露所有平台的批量采购额；不能由此确认某家A股代工份额。",
+      "sources": [
+        "S02",
+        "S04"
+      ]
+    },
+    {
+      "id": "usconec",
+      "name": "US Conec",
+      "group": "美国 · 合资未上市",
+      "roles": [
+        "连接器与插芯"
+      ],
+      "products": "MT/TMT插芯、MTP品牌MPO、MMC连接器与技术许可",
+      "grade": "产品能力",
+      "stage": "现有产品与多源生态",
+      "relationship": "服务连接组件与布线厂；与Corning、Fujikura、Sumitomo Electric Lightwave建立PRIZM TMT/MMC多源安排。",
+      "boundary": "股东为Corning、Fujikura、NTT-AT；不能把US Conec收入、股东收入与许可生态产值简单加总。",
+      "sources": [
+        "S05",
+        "S06"
+      ]
+    },
+    {
+      "id": "fujikura",
+      "name": "Fujikura / AFL",
+      "group": "日本 / 北美 · 藤仓集团",
+      "roles": [
+        "布线与Shuffle",
+        "连接器与插芯",
+        "光纤与保偏"
+      ],
+      "products": "高密度主干缆、预端接跳线、配线架及连接方案",
+      "grade": "产品能力",
+      "stage": "现有数据中心产品",
+      "relationship": "官方称AFL数据中心产品取得北美超大规模客户全球认证；同时参与MMC多源生态。",
+      "boundary": "AFL为藤仓全资子公司，按同一集团识别；超大规模客户未被指名，不能自行填成Google/Meta。",
+      "sources": [
+        "S07",
+        "S06"
+      ]
+    },
+    {
+      "id": "amphenol",
+      "name": "Amphenol / 原CommScope CCS",
+      "group": "美国 · APH",
+      "roles": [
+        "布线与Shuffle",
+        "连接器与插芯"
+      ],
+      "products": "CCS光纤互连、Propel预端接主干/跳线、MPO/LC/SN模块",
+      "grade": "产品能力",
+      "stage": "现有400G/800G布线平台",
+      "relationship": "面向IT数据通信及通信网络客户提供物理连接；Propel官网有可采购产品与规格。",
+      "boundary": "2026-01-12完成收购CommScope CCS，不能将原CCS与Amphenol作为两个独立集团重复计数；未核具体CSP份额。",
+      "sources": [
+        "S08",
+        "S09"
+      ]
+    },
+    {
+      "id": "molex",
+      "name": "Molex 莫仕",
+      "group": "美国 · 未单独上市",
+      "roles": [
+        "布线与Shuffle",
+        "连接器与插芯",
+        "FAU与纤芯耦合"
+      ],
+      "products": "MPO/MMC/SN线缆与OptoConnect Shuffle；VFI、ELSFP及新CPO连接组合",
+      "grade": "产品能力",
+      "stage": "既有线缆/Shuffle可供；新CPO组合另看演示",
+      "relationship": "OFC 2026公布与Teramount TeraVERSE结合的连接方案，并披露在Arista展台的XPO数据传输演示。",
+      "boundary": "不能把Arista展台演示扩大成全部VFI/FAU产品获Arista批量订单；OCS整机不按无源器件计价。",
+      "sources": [
+        "S10",
+        "S30"
+      ]
+    },
+    {
+      "id": "te",
+      "name": "TE Connectivity / RAM Photonics",
+      "group": "全球 · TEL",
+      "roles": [
+        "FAU与纤芯耦合",
+        "连接器与插芯",
+        "布线与Shuffle"
+      ],
+      "products": "高密度FAU、CPO/NPO接口、ELSFP连接、盲插光背板",
+      "grade": "开发演示",
+      "stage": "收购增强能力；OFC 2026系统演示",
+      "relationship": "官方披露收购RAM Photonics后增加高密度FAU能力，展示机柜端到端无源光路。",
+      "boundary": "产品与收购真实，但该公告没有指名批量AI客户或披露收入；不能因其传统连接器地位假定已获FAU大份额。",
+      "sources": [
+        "S11"
+      ]
+    },
+    {
+      "id": "huber",
+      "name": "HUBER+SUHNER",
+      "group": "瑞士 · 上市集团",
+      "roles": [
+        "布线与Shuffle",
+        "连接器与插芯"
+      ],
+      "products": "AI集群跳线、高密度光纤管理、带状光纤端接",
+      "grade": "产品能力",
+      "stage": "现有AI数据中心产品目录",
+      "relationship": "官网明确对应GPU集群、交换机—服务器—加速器的低损耗物理连接。",
+      "boundary": "终端客户及份额未公开；POLATIS OCS为系统产品，不把整机收入计入被动布线。",
+      "sources": [
+        "S12"
+      ]
+    },
+    {
+      "id": "sumitomo",
+      "name": "Sumitomo Electric / SEL",
+      "group": "日本 / 北美 · 住友电工集团",
+      "roles": [
+        "连接器与插芯",
+        "光纤与保偏",
+        "FAU与纤芯耦合"
+      ],
+      "products": "光纤、插芯、光IC连接件、外置光源连接器与MMC",
+      "grade": "平台点名",
+      "stage": "现有光纤/连接业务；部分CPO件仍开发",
+      "relationship": "NVIDIA点名硅光生态；公司材料列出CPO光连接组件，SEL参与MMC多源制造。",
+      "boundary": "生态点名不披露器件份额；CW激光器属有源，不能全部归入无源口径。",
+      "sources": [
+        "S01",
+        "S13",
+        "S06"
+      ]
+    },
+    {
+      "id": "lightera",
+      "name": "Lightera / Furukawa（原OFS等）",
+      "group": "日本 / 北美 · 古河电工体系",
+      "roles": [
+        "光纤与保偏"
+      ],
+      "products": "光纤/光缆；1310nm抗弯保偏原纤",
+      "grade": "产品能力",
+      "stage": "2025年发布CPO保偏原纤",
+      "relationship": "提供供组件厂加工的基础光纤，与FAU/跳线组装商处于不同层次。",
+      "boundary": "2025年统一品牌整合，OFS不再另列为独立集团；具体NVIDIA或云客户的供货关系未公开确认。",
+      "sources": [
+        "S14",
+        "S15"
+      ]
+    },
+    {
+      "id": "coherent",
+      "name": "Coherent",
+      "group": "美国 · COHR",
+      "roles": [
+        "FAU与纤芯耦合",
+        "微光学与无源件",
+        "光纤与保偏"
+      ],
+      "products": "FAU/可拆卸连接、耦合透镜、滤光片、隔离器芯与保偏光纤",
+      "grade": "平台点名",
+      "stage": "既有光学件；2026新FAU产品含展会展示",
+      "relationship": "NVIDIA硅光生态成员；ECOC 2026公开OptiAlign、FlexConnect、FiberPack等无源组件。",
+      "boundary": "既是组件供应商也是垂直整合的模块/系统厂；新增FAU产品展示不等于已披露量产客户，无源收入需与激光器等分拆。",
+      "sources": [
+        "S01",
+        "S16",
+        "S17",
+        "S18"
+      ]
+    },
+    {
+      "id": "foci",
+      "name": "FOCI 上诠",
+      "group": "中国台湾 · 3363",
+      "roles": [
+        "FAU与纤芯耦合",
+        "微光学与无源件"
+      ],
+      "products": "FA/保偏FA、SiPh耦合、CPO定制集成；WDM/隔离器等",
+      "grade": "产品能力",
+      "stage": "官网可确认产品；特定CPO批量项目待核",
+      "relationship": "具备定制通道、V槽及芯片到模块光子集成能力；官网产品页未公开终端采购名单。",
+      "boundary": "不把原资料5亿美元订单及TSMC独家关系作为已核事实；产品能力不等于已获某终端全部订单。",
+      "sources": [
+        "S19",
+        "S20",
+        "S28"
+      ]
+    },
+    {
+      "id": "browave",
+      "name": "Browave 波若威",
+      "group": "中国台湾 · 3163",
+      "roles": [
+        "连接器与插芯",
+        "FAU与纤芯耦合",
+        "布线与Shuffle"
+      ],
+      "products": "MPO/MTP跳线与可集成FA/准直器的光组件",
+      "grade": "平台点名",
+      "stage": "既有连接组件；NVIDIA生态已点名",
+      "relationship": "NVIDIA官方及波若威官网互相印证其硅光生态身份；官网提供MPO/MTP产品规格。",
+      "boundary": "官方生态名单未指明其独家产品、各FAU/Shuffle型号和份额；原资料具体量产日期不据名单确认。",
+      "sources": [
+        "S01",
+        "S21",
+        "S22"
+      ]
+    },
+    {
+      "id": "kyocera",
+      "name": "KYOCERA 京瓷",
+      "group": "日本 · 上市集团",
+      "roles": [
+        "封装与制造"
+      ],
+      "products": "光通信陶瓷封装、submount、基板和盖板",
+      "grade": "产品能力",
+      "stage": "既有光通信封装；CPO有开发展示",
+      "relationship": "官网可确认800G及光通信封装能力，位于模块/光引擎材料与封装层。",
+      "boundary": "未核特定AI客户或CPO采购份额；2023技术展示不等于2026量产订单。",
+      "sources": [
+        "S23",
+        "S24"
+      ]
+    },
+    {
+      "id": "fabrinet",
+      "name": "Fabrinet",
+      "group": "泰国制造为主 · FN",
+      "roles": [
+        "封装与制造",
+        "微光学与无源件"
+      ],
+      "products": "透镜/棱镜/滤光片/隔离器/尾纤代工；精密光学封装",
+      "grade": "平台点名",
+      "stage": "现有OEM制造能力；NVIDIA生态点名",
+      "relationship": "为光器件与模块OEM提供精密制造；与拥有自有连接器标准的品牌方案商分层识别。",
+      "boundary": "生态名单不公开其客户逐件BOM；代工收入不能再与客户终端收入当作同层市场空间重复相加。",
+      "sources": [
+        "S25",
+        "S01"
+      ]
+    },
+    {
+      "id": "ntt",
+      "name": "NTT Innovative Devices",
+      "group": "日本 · NTT体系",
+      "roles": [
+        "微光学与无源件"
+      ],
+      "products": "PLC、无热/热控AWG",
+      "grade": "产品能力",
+      "stage": "既有PLC/AWG产品；AI短距设计待核",
+      "relationship": "官方PLC资料提及电信和数据中心应用，AWG页面主要说明ROADM与点对点链路。",
+      "boundary": "是海外AWG能力参照；不直接断言其AWG已进入某AI服务器800G/1.6T模块。与US Conec股东NTT-AT不是同一法人。",
+      "sources": [
+        "S26"
+      ]
+    },
+    {
+      "id": "hakusan",
+      "name": "Hakusan 白山",
+      "group": "日本 · 非本页估值样本",
+      "roles": [
+        "连接器与插芯"
+      ],
+      "products": "TMT插芯与MMC多源生态",
+      "grade": "开发演示",
+      "stage": "2026多源/开发协议公开",
+      "relationship": "与US Conec及SANWA的公告确认扩充MMC/TMT供应生态。",
+      "boundary": "协议层面证据，不据此确认具体AI客户、实际产量或市场份额。",
+      "sources": [
+        "S27"
+      ]
+    },
+    {
+      "id": "sanwa",
+      "name": "SANWA Technologies",
+      "group": "日本系 · 未单独估值",
+      "roles": [
+        "连接器与插芯"
+      ],
+      "products": "MMC连接器及TMT相关多源开发",
+      "grade": "开发演示",
+      "stage": "2026多源/开发协议公开",
+      "relationship": "US Conec公告明确合作主体，为连接器生态多源化参与者。",
+      "boundary": "开发/许可与已量产收入分别跟踪；不自行补充终端客户。",
+      "sources": [
+        "S27"
+      ]
+    },
+    {
+      "id": "teramount",
+      "name": "Teramount",
+      "group": "以色列 · 未上市",
+      "roles": [
+        "FAU与纤芯耦合"
+      ],
+      "products": "TeraVERSE可拆卸纤芯到芯片连接",
+      "grade": "开发演示",
+      "stage": "与Molex联合方案公开",
+      "relationship": "Molex 2026公告点名将TeraVERSE与VersaBeam EBO结合。",
+      "boundary": "联合技术方案不等于已确认的AI批量收入；作为FAU替代/互补路线跟踪。",
+      "sources": [
+        "S10"
+      ]
+    }
+  ],
+  "products": [
+    {
+      "name": "机柜 / 集群预端接光缆、跳线与配线",
+      "layer": "机柜与集群布线",
+      "suppliers": [
+        "corning",
+        "fujikura",
+        "amphenol",
+        "molex",
+        "huber",
+        "browave"
+      ],
+      "answer": "目前最清楚的现有供应层：主干缆、MPO/MTP跳线、配线模块和高密度连接。品牌/方案商可再向组件厂采购。",
+      "local": "太辰光、蘅东光、长芯博创、致尚、杰普特（同类产品参照）",
+      "boundary": "A股产品对应不证明与每个海外品牌都有代工关系；CSP名单常未披露。",
+      "sources": [
+        "S03",
+        "S07",
+        "S08",
+        "S09",
+        "S12",
+        "S22",
+        "S30"
+      ],
+      "grades": {
+        "browave": "产品能力"
+      }
+    },
+    {
+      "name": "MT / TMT插芯、MPO / MMC / SN-MT连接器",
+      "layer": "接口与插芯",
+      "suppliers": [
+        "usconec",
+        "senko",
+        "sumitomo",
+        "fujikura",
+        "hakusan",
+        "sanwa"
+      ],
+      "answer": "US Conec与SENKO是关键方案/接口节点；2026多源安排扩展了插芯与连接器的制造生态。",
+      "local": "太辰光、仕佳光子、蘅东光等（核自制、外购和许可范围）",
+      "boundary": "不是简单两家垄断；股东关系、许可、制造与成品品牌需分别看。",
+      "sources": [
+        "S05",
+        "S06",
+        "S27",
+        "S02"
+      ],
+      "grades": {
+        "senko": "产品能力",
+        "sumitomo": "开发演示"
+      }
+    },
+    {
+      "name": "FAU / 保偏FA / 可拆卸纤芯到芯片耦合",
+      "layer": "模块与芯片耦合",
+      "suppliers": [
+        "senko",
+        "coherent",
+        "foci",
+        "te",
+        "teramount",
+        "corning"
+      ],
+      "answer": "固定FAU供应与新CPO耦合方案并行：SENKO的项目关系明确，FOCI有FA产品，Coherent和TE/RAM等新增形态单列演示；Corning GlassBridge仍为开发技术。",
+      "local": "天孚通信（另见NVIDIA点名与官方IR）、光库、仕佳、蘅东光等",
+      "boundary": "本行含固定FAU、可拆卸连接及耦合方案，彼此不是同一型号；TE和Teramount新方案单列开发状态。 GlassBridge未商业化，不能当作已经替代现有FAU的供应。",
+      "sources": [
+        "S02",
+        "S04",
+        "S16",
+        "S19",
+        "S20",
+        "S11",
+        "S10",
+        "S03",
+        "S29"
+      ],
+      "grades": {
+        "coherent": "开发演示",
+        "corning": "开发演示"
+      }
+    },
+    {
+      "name": "Shuffle / 光背板 / 盲插光连接",
+      "layer": "机柜与集群布线",
+      "suppliers": [
+        "corning",
+        "molex",
+        "te"
+      ],
+      "answer": "Corning有NVIDIA相关Shuffle方案；Molex现有OptoConnect/FlexPlane可供，新VFI与TE CPO背板再单列开发。",
+      "local": "太辰光、蘅东光、杰普特等（原资料产品线）",
+      "boundary": "现有Shuffle与开发中的CPO背板不混为统一市场；TE/Molex新组合不直接视作已获批量订单。",
+      "sources": [
+        "S03",
+        "S10",
+        "S11",
+        "S30"
+      ]
+    },
+    {
+      "name": "保偏原纤、模式匹配光纤与保偏组件",
+      "layer": "材料与光学件",
+      "suppliers": [
+        "lightera",
+        "coherent",
+        "foci"
+      ],
+      "answer": "Lightera、Coherent可见原纤/特种光纤产品；FOCI供应FA与保偏组件。原纤制造和尾纤/FA加工是两层。",
+      "local": "长盈通等保偏原纤与国内FA组件厂（具体客户另核）",
+      "boundary": "原纤与加工后的尾纤/FA是不同供应层；客户配套与量产份额未披露。ELS有源激光器排除。",
+      "sources": [
+        "S14",
+        "S15",
+        "S16",
+        "S19"
+      ],
+      "grades": {
+        "coherent": "产品能力"
+      }
+    },
+    {
+      "name": "透镜 / 微透镜、滤光片与Z-block类微光学",
+      "layer": "材料与光学件",
+      "suppliers": [
+        "coherent",
+        "fabrinet"
+      ],
+      "answer": "Coherent既销售通信光学件，又能向下集成模块；Fabrinet提供精密光学制造服务，属于OEM制造层。",
+      "local": "腾景科技、炬光科技、东田微、天孚等",
+      "boundary": "未取得公开逐客户BOM，不能从供应商具有能力推定它包揽某平台全部透镜/滤光片。",
+      "sources": [
+        "S16",
+        "S17",
+        "S25"
+      ],
+      "grades": {
+        "coherent": "产品能力",
+        "fabrinet": "产品能力"
+      }
+    },
+    {
+      "name": "隔离器芯 / 隔离器 / 环形器等",
+      "layer": "材料与光学件",
+      "suppliers": [
+        "coherent",
+        "foci",
+        "fabrinet"
+      ],
+      "answer": "Coherent有隔离器及核心件产品；FOCI目录列隔离器/环形器；Fabrinet可代工隔离器等。",
+      "local": "光库科技、东田微、天孚等",
+      "boundary": "产品目录证明可提供，不代表每类产品均进入AI短距模块；具体规格和客户待核。",
+      "sources": [
+        "S18",
+        "S28",
+        "S25"
+      ],
+      "grades": {
+        "coherent": "产品能力",
+        "foci": "产品能力",
+        "fabrinet": "产品能力"
+      }
+    },
+    {
+      "name": "AWG / PLC波分器件",
+      "layer": "材料与光学件",
+      "suppliers": [
+        "ntt"
+      ],
+      "answer": "海外补充参照为NTT Innovative Devices的PLC/AWG；需按实际波长/通道方案确认是否进入目标AI模块。",
+      "local": "仕佳光子、长芯博创等",
+      "boundary": "本次未找到足以列出AI短距AWG完整海外供货份额的公开证据；不以电信AWG直接替代AI BOM。",
+      "sources": [
+        "S26"
+      ],
+      "grades": {
+        "ntt": "产品能力"
+      }
+    },
+    {
+      "name": "陶瓷封装、submount与精密光学组装",
+      "layer": "封装与制造",
+      "suppliers": [
+        "kyocera",
+        "fabrinet"
+      ],
+      "answer": "Kyocera供应光通信封装材料与管壳；Fabrinet以制造服务承接器件/模块组装。",
+      "local": "中瓷电子、天孚通信等；各自供货层次不同",
+      "boundary": "材料、封装服务、光引擎和完整模块收入不混加；TSMC等晶圆/先进封装伙伴另属工艺层。",
+      "sources": [
+        "S23",
+        "S24",
+        "S25",
+        "S01"
+      ],
+      "grades": {
+        "kyocera": "产品能力",
+        "fabrinet": "产品能力"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "from": "SENKO",
+      "to": "NVIDIA Quantum-X / Spectrum-X",
+      "what": "可拆卸PIC光连接方案",
+      "nature": "供应商明确披露平台供货关系",
+      "boundary": "未披露具体数量、收入或独家份额。",
+      "sources": [
+        "S02",
+        "S01"
+      ]
+    },
+    {
+      "from": "Corning",
+      "to": "NVIDIA光子交换机配套",
+      "what": "高密度布线、Shuffle、预端接MMC",
+      "nature": "双方生态与供应商产品说明",
+      "boundary": "兼容/合作不等于所有机柜采购都直接向Corning发生。",
+      "sources": [
+        "S03",
+        "S01"
+      ]
+    },
+    {
+      "from": "SENKO",
+      "to": "Marvell 6.4T XPU CPO架构",
+      "what": "36通道可拆卸MPC",
+      "nature": "产品集成关系公开",
+      "boundary": "架构集成不等于批量订单金额已披露。",
+      "sources": [
+        "S04"
+      ]
+    },
+    {
+      "from": "US Conec",
+      "to": "Corning / Fujikura / SEL",
+      "what": "PRIZM TMT与MMC制造及多源生态",
+      "nature": "技术/制造合作，不是终端采购合同",
+      "boundary": "多源协议不等于各家已有相同产量或相同份额。",
+      "sources": [
+        "S06"
+      ]
+    },
+    {
+      "from": "Molex + Teramount",
+      "to": "可维护的CPO光连接组合",
+      "what": "VersaBeam EBO + TeraVERSE",
+      "nature": "联合方案与产品路线图",
+      "boundary": "技术合作不等于已获某云厂批量收入。",
+      "sources": [
+        "S10"
+      ]
+    },
+    {
+      "from": "Browave / Sumitomo / TFC / Fabrinet等",
+      "to": "NVIDIA硅光生态",
+      "what": "平台名单点名，需逐件拆BOM",
+      "nature": "平台生态证据",
+      "boundary": "生态名单不等于每家均供应FAU，亦不证明独家或份额。",
+      "sources": [
+        "S01",
+        "S21"
+      ]
+    }
+  ],
+  "ownership_notes": [
+    "Amphenol于2026-01-12完成收购CommScope CCS，本页按同一集团识别该业务，品牌仍可能保留。",
+    "AFL是Fujikura子公司；US Conec股东含Corning、Fujikura、NTT-AT，但其技术许可生态不等于股东终端销量。",
+    "Lightera自2025-04-01整合原古河/OFS等光纤缆业务；TE/RAM也按收购后的能力体系展示。"
+  ],
+  "research_log": "Alpha派三类检索（海外连接、FAU供应、光学供应），时间2026-04-20至2026-10-20，均业务成功；返回资料以卖方纪要/研报为主，未得到完整逐件供货名单，因此补充公司官网、NVIDIA平台公告、公司IR及由公司发布的新闻稿。公开产品页无日期时标注本次核验日；旧产品资料不冒充新订单。"
+}

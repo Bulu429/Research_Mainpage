@@ -1,0 +1,135 @@
+{
+  "code": 200000,
+  "message": "success",
+  "data": [
+    {
+      "id": "TRANSMT00003809030",
+      "type": "roadShow",
+      "contextInfo": "发布时间为: 2026-06-30 11:06:10,行业: 宏观,机构: 国金证券,标题: 国金证券 | 宏观波动，保持信心---掘金AI算力电话会议第43期",
+      "chunks": [
+        "而且天孚它所做的FAU产品本身就是在不断迭代而不断完善的。从FAU到DFAU，它的一个产品其实也在配合CPO上下游产业链做不断的更迭和优化，因此我们对于天孚仍然是持续看好。光库科技也是同理，特别是其实我们觉得整个NPO和CPO的下游客户是不太一样的。CPO的下游是包括英伟达和博通，但是NPO FAU的主要客户仍然是光模块厂商，像旭创、新易盛的光模块厂商。考虑到整体他们和天孚、康宁做同样的CPO FAU的这样一个同类的竞争。而且考虑到整个海外厂商的一个定价，我们觉得光模块厂商可能更大概率会优先选择自己FAU的供应商。目前来看在旭创的NPO FAU供应链里，光库的进展也是最快的那除此之外的话，我们觉得光库还有一个比较超预期的点，就是目前来看它整体的FAU出货量其实是国内的第一。这一部分整体其实代表了因为FAU背后是目前来看还是比较偏劳动力密集型的一个产业。"
+      ],
+      "sentenceIds": [],
+      "contextText": "",
+      "answer": "",
+      "title": "国金证券 | 宏观波动，保持信心---掘金AI算力电话会议第43期",
+      "time": "2026-06-30 11:06:10",
+      "industry": "宏观",
+      "institution": "国金证券",
+      "highlights": [
+        "TRANSMT00003809030_88"
+      ]
+    },
+    {
+      "id": "RRP0000000006277477",
+      "type": "report",
+      "contextInfo": "发布时间为: 2026-04-28,行业: 电子,机构: 国金证券,标题: 电子行业研究：大规模AI集群带动CPO加速，看好产业链公司",
+      "chunks": [
+        "来源：博通，国金证券研究所。 为了将光信号高效地导入和导出光引擎，需要高精度的物理光路接口，通常采用FAU光纤阵列单元、微透镜阵列与外部光源进行连接。 FAU 的设计需要与 COUPE 的光路相匹配。 FAU 的作用是以低插入损耗将来自硅透镜的光耦合到光纤中。 随着 I/O数量的增加，制造难度也会增加，具有较高技术壁垒和制造壁垒。 FAU 主要厂商包括天孚科技、Senko、康宁等。 2025 年 GTC 大会上，英伟达展示的 CPO 合作伙伴当中，包括天孚科技，我们认为天孚科技有望充分受益于英伟达 CPO。 天孚通信具备FAU 光线阵列设计与制造技术平台。在高速光器件领域，天孚通信已经成功完成 1. 6T 光引擎规模量产和 CPO 配套光器件的研发，为下一代超算中心与 AI 集群应用奠定基础。",
+        "CPO核心光器件主要包括激光器、光引擎、光纤阵列单元、Shuffle Box、MPO等。 受益于光通信需求高速增长，激光器厂商积极扩产，Lumentum 预计其 25~30 年高功率激光器产能 CAGR 超 200%，Coherent 预计其磷化铟产能 26 年底较 25 年底提升一倍，27 年底再提升一倍以上。 同时国内光芯片企业在 CW光源进展积极。 激光器企业建议关注：Lumentum、 Coherent、源杰科技等。FAU主要用于将光信号导入与导出光引擎，目前天孚科技已经完成 1. 6T 光引擎规模量产和 CPO 配套光器件研发，康宁宣布与博通合作，建议关注：天孚通信、康宁。 MPO 用于将光纤连接到外部端口，将交换机与其他交换机或远端网卡连接，太辰光是 MPO 连接器供应商，通过康宁间接供应终端客户，康宁的下游客户包括英伟达、 Lumen、博通、微软等。 MPO 厂商建议关注：太辰光。 Shuffle Box 专为在受控的机箱或外壳内管理复杂的光纤互连而设计，建议关注：天孚通信、Browave等。"
+      ],
+      "sentenceIds": [],
+      "contextText": "",
+      "answer": "",
+      "title": "电子行业研究：大规模AI集群带动CPO加速，看好产业链公司",
+      "time": "2026-04-28",
+      "industry": "电子",
+      "institution": "国金证券",
+      "highlights": [
+        "RRP0000000006277477_43"
+      ]
+    },
+    {
+      "id": "RRP0000000006453743",
+      "type": "report",
+      "contextInfo": "发布时间为: 2026-08-19,行业: 通信,机构: 开源证券,标题: 天孚通信(300394)公司信息更新报告：卡位英伟达CPO核心供应商，业绩扩容与成长空间共振",
+      "chunks": [
+        "1.6T光引擎全球领先放量，CPO配套稳定交付打开成长空间. 天孚通信作为全球首家交付 800G 和 1.6T 光引擎的供应商，2026 年上半年公司 1.6T光引擎已实现量产，面向CPO 配套的FAU、ELS 外置光源等产品处于稳定 交付状态，泰国工厂无源产品处于稳步扩产中。 从需求层面看，随着 AI 算力集 群持续扩张，光互联正由可插拔架构向CPO等新方案演进，FAU、ELS 作为CPO 绕不开的基础器件，需求呈现前置释放特征，放量前景较为明确。 基于此，公司 围绕\"光器件+CPO 配套\"双主线持续扩产与迭代，随着有源器件物料短缺逐步缓 解、泰国基地产能爬坡，业绩长期扩容动能有望进一步夯实。",
+        "达CPO交换机实现量产，天孚通信进入核心供应链. 2026 年 8 月 14 日凌晨，英伟达宣布其 Spectrum-X Ethernet Photonics 以太网硅光 交换机全面进入量产阶段，该架构的交换机系统由天孚通信负责激光器模块子组 件组装环节。 从需求层面来看，AI算力集群规模的持续扩张正推动光互联由\"可 选配件\"升级为核心基础设施，英伟达 CPO 方案的加速落地有望带动 CPO 渗透 率进入快速提升通道。 CPO 技术通过将光引擎与交换芯片直接集成，在显著降 低系统功耗的同时大幅提升传输密度，已成为下一代高速互联的明确产业趋势。 天孚通信作为CPO 光引擎环节的核心供应商，在 1.6T 光引擎领域已占据全球领 先份额，且面向 CPO 场景的 FAU 光纤耦合阵列等前沿研发持续推进，未来在 AI集群高速互联场景具备良好的放量前景。"
+      ],
+      "sentenceIds": [],
+      "contextText": "",
+      "answer": "",
+      "title": "天孚通信(300394)公司信息更新报告：卡位英伟达CPO核心供应商，业绩扩容与成长空间共振",
+      "time": "2026-08-19",
+      "industry": "通信",
+      "institution": "开源证券",
+      "highlights": [
+        "RRP0000000006453743_7",
+        "RRP0000000006453743_10"
+      ]
+    },
+    {
+      "id": "HANNCU00005368049",
+      "type": "us_announcement",
+      "contextInfo": "发布时间为: 2026-08-12 07:24:42,行业: ,机构: ,标题: CoreWeave-A | 10-Q：季度报告",
+      "chunks": [
+        "Moreover, our suppliers themselves rely on a complex network of third-party suppliers for semiconductor manufacturing, hardware components, and other critical inputs, which introduces additional risks to our supply chain. For example, NVIDIA relies on suppliers such as Taiwan Semiconductor Manufacturing Company for semiconductor fabrication and other manufacturers for compute and networking components. Any disruption in the operations of these upstream suppliers, whether due to equipment failures, geopolitical factors such as the growing potential for military conflict between China and Taiwan, or subcomponent or raw material supply chain constraints, could affect our suppliers' ability to supply the significant components of the equipment we use to operate our platform and provide our solutions and services to our customers, which would, in turn, affect the availability of our solutions and services, lead times, and our financial results. In addition, to the extent any of our suppliers' businesses are impacted by business, legal, compliance, litigation, and financial concerns, including regulatory scrutiny and export controls, our business, operating results, financial condition, and prospects may be adversely affected. For example, increasing use of tariffs, economic sanctions and export controls has impacted and may in the future impact the availability and cost of GPUs and other components of our platform. Tariff actions, quotas, and retaliatory measures may raise the price of imported equipment and materials we rely on. If additional restrictions are imposed on semiconductors, networking equipment, or design and manufacturing software, or if foreign governments adopt countermeasures, our procurement costs could rise and our ability to deploy capacity on planned timelines could be reduced. Expansion or reinterpretation of United States export controls that cover advanced computing hardware, software, or related services could limit availability of components or require reconfiguration of our infrastructure plans. Responses from governments outside of the U.S. to U.S. export controls could further affect supply, logistics, and servicing. These dynamics could slow our ability to add or replace hardware and could affect the economics of certain deployments."
+      ],
+      "sentenceIds": [],
+      "contextText": "",
+      "answer": "",
+      "title": "CoreWeave-A | 10-Q：季度报告",
+      "time": "2026-08-12 07:24:42",
+      "industry": "",
+      "institution": "",
+      "highlights": [
+        "HANNCU00005368049_255"
+      ]
+    },
+    {
+      "id": "RRP0000000006475037_t_7",
+      "type": "reporttable",
+      "contextInfo": "发布时间为: 2026-09-07 00:00:00,行业: {'code': 'HINDUSTRY00000001029', 'name': '通信'},机构: 招商证券,标题: 通信行业无源光器件产业深度报告：CPO／NPO产业化推进，FAU价值量膨胀",
+      "chunks": [
+        "表 3：中国大陆以外地区主要 FAU 公司\n<html><body><table><tr><td>公司名称</td><td>公司介绍</td><td>FAU业务要点</td></tr><tr><td>康宁 （美国）</td><td>据中心布线解决方案厂商。旗下拥有光 特种材料五大业务板块，在上游玻璃材 料有着深厚的技术积累。</td><td>康宁是全球领先的高性能玻璃、陶瓷及康宁是英伟达CPO硅光生态官方合作伙伴之一，已形成 光学材料科技公司，也是全球最大的数 系列FAU产品，其FAU支持定制V槽、芯间距、通道 数量、光纤类型及端接方式，并依靠先进dicing及 通信、显示技术、环境技术、生命科学、core-pitch 测量设备实现高精度制造，提供边缘耦合和垂 直耦合两种架构。UItra Compact FAU 可使单位宽度光纤 密度提高35%，90FAU 高度可降低至4mm 以下。</td></tr><tr><td>SENKO （日本）</td><td>主营高精度光纤连接器和光互连产品， 面向数据中心、电信和无线通信市场， 是全球数据中心布线行业的头部企业， 拥有超过30年光纤互连经验。</td><td>SENKO早期即拥有V槽、FA等技术积累，并长期布局 高密度光纤阵列连接，是英伟达CPO 硅光生态官方合作 出基于一P2026年A3月，的可K拆O与AU,用于3D 作推 可在最终 ASIC/AI 加速器集成前实现 known-good opticalengine，从而提升整体封装良率，将FAU从传统 固定式器件向可拆卸、可维护的CPO接口演进。同时， SENKO 还与 Global Foundry、Marvell 合作，共同演示 CPO方案。</td></tr><tr><td>波若威 （中国台湾）</td><td>主要从事光纤通信零组件研发、生产和 销售，采取CM/OEM/ODM等模式，为 客户提供光学组件、模块设计及制造服 务</td><td>波若威是英伟达CPO 硅光生态官方合作伙伴之一，拥有 十余年 FiberArray开发经验，能够提供不同尺寸、研磨 角度、光纤类型以及透镜、隔离器整合等定制化FA产品， 同时具备 FiberArray 自动化耦合封装能力。其 FAU 可集 成隔离器、插座、透镜阵列等器件，并支持42°研磨、PMF 及小模场光纤等，其CPO FAU可支持40~80 根 SMF、 127μm pitch 以及单排/多排结构。</td></tr><tr><td>上诠 FOCI (中国台湾）</td><td>入FBT及PLC产品研发的企业，产品 组，并进一步向CPO 等高速光互联解 决方案延伸。</td><td>公司在FA/PMFA及硅光耦合领域已有较深积累，已经 上诠光纤通信（FOCI）主要从事光纤通开发FA、MPO 以及多通道 PM产品,FA可定制通道数、 信产品研发与制造，是中国台湾较早投 纤芯间距及研磨角度；CPO方面，公司ReLFACon@产 品为可耐回焊透镜式光纤阵列连接器，支持8~128通道， W盖光、纤连接/、线分器、2025公司进体步片得中国系经配的A焊材料。 持，开发面向云端AI/HPC的光纤耦合阵列及封测整合系 统，目标包括高光纤密度、低耦合损耗以及高精度自动 化封测平台。</td></tr><tr><td>连讯 AOPT (中国台湾）</td><td>连讯通信（AOPT）为连展投控旗下光 与制造；传统产品覆盖连接器、适配器、展示CPO 高精度高密度FAU及插拔式连接技术、 插芯及跳线，并逐步向高速光互联及 CPO延伸</td><td>公司已形成较完整的CPO光纤耦合产品组合，包括1D FAU、2D FAU、FA-MT Jumper，以及边缘耦合、垂直 通信公司，主要从事光纤通信产品研发 耦合方案。2026年Computex大会上，公司进一步公开 MicroLEDCPO光互联技术成果、AI数据中心高速互联 产品组合（MPO、1.6T Transceiver、AOC、AEC、ACC 与 DAC）。</td></tr><tr><td>大立光电 （中国台湾）</td><td></td><td>大立光(Largan Precision）是全球主要 公司专有技术能够使用精度不高的传统V槽和光纤制造 精密光学镜头制造商之一，长期深耕手 精度低于0.3微米的FA产品，计划在九月建立一条自动 机、平板、笔电、汽车等精密光学领域；化FA生产线；Computex2026上首次展示与CPO解决 近年来将既有精密光学、精密加工及自方案，其光学组件包括FA（光纤阵列）和MLA（微透镜</td></tr></table></body></html>"
+      ],
+      "sentenceIds": [],
+      "contextText": "",
+      "answer": "",
+      "title": "通信行业无源光器件产业深度报告：CPO／NPO产业化推进，FAU价值量膨胀",
+      "time": "2026-09-07 00:00:00",
+      "industry": "{'code': 'HINDUSTRY00000001029', 'name': '通信'}",
+      "institution": "招商证券",
+      "highlights": [
+        "RRP0000000006475037_t_7"
+      ]
+    },
+    {
+      "id": "RRP0000000006277477_t_5",
+      "type": "reporttable",
+      "contextInfo": "发布时间为: 2026-04-28,行业: 电子,机构: 国金证券,标题: 电子行业研究：大规模AI集群带动CPO加速，看好产业链公司",
+      "chunks": [
+        "2.1 CPO 产业链主要包括核心光器件、制造、CPO解决方案，以英伟达 CPO方案为例分析\nCPO供应链可以分为CPO核心零部件（激光器、光引擎等核心光学零组件）、CPO 制造（包括晶圆代工、测试等）、CPO解决方案（包括 CPO交换芯片/XPU厂商、交换机/机柜厂商）。图表13：CP0产业链梳理\n<html><body><table><tr><td rowspan=\"6\">CPO核心光器件</td><td>激光器</td><td>Lumentum、Coherent、源杰、东山精密、住友等</td></tr><tr><td>光引擎</td><td>天孚通信等</td></tr><tr><td>光纤阵列单元FAU</td><td>天孚通信、Senko、康宁等</td></tr><tr><td>Shuffle Box</td><td>太辰光、天孚通信、Browave等</td></tr><tr><td>MPO</td><td>US Conec、Senko、太辰光等</td></tr><tr><td>微透镜</td><td>蓝特光学、炬光科技等</td></tr><tr><td rowspan=\"3\">CPO 制造</td><td>晶圆代工</td><td>台积电、Tower Semi、GlobalFoundries</td></tr><tr><td>封测</td><td>台积电、Amkor、日月光等</td></tr><tr><td>测试设备</td><td>泰瑞达、Viavi、Keysight、罗博特科、Formfactor、联讯仪器等</td></tr><tr><td rowspan=\"2\">CPO 解决方案</td><td>CPO 交换芯片/XPU</td><td>博通、英伟达、Marvell等</td></tr><tr><td>交换机/机柜整机</td><td>鸿海、天弘科技、智邦等</td></tr></table></body></html>"
+      ],
+      "sentenceIds": [],
+      "contextText": "",
+      "answer": "",
+      "title": "电子行业研究：大规模AI集群带动CPO加速，看好产业链公司",
+      "time": "2026-04-28",
+      "industry": "电子",
+      "institution": "国金证券",
+      "highlights": [
+        "RRP0000000006277477_t_5"
+      ]
+    },
+    {
+      "id": "RRP0000000006450905_t_1",
+      "type": "reporttable",
+      "contextInfo": "发布时间为: 2026-08-17 00:00:00,行业: {'code': 'HINDUSTRY00000001005', 'name': '电子'},机构: 华源证券,标题: 光模块设备行业产业链梳理(二)：工序增、精度升，CPO有望打开光电设备新空间",
+      "chunks": [
+        "ELS（External Light Source）：外置光源。为光引擎中的调制器部分提供光信号的高功率连续波（CW）激光光源。该光源位于光引擎之外，因此其所处的环境条件可能与光引擎不同。\nShuffle Box：光纤重排盒。一种用于管理复杂光纤互连关系的无源模块,其通常安装在可定制的外壳内，通过先进制造工艺将多路光纤连接集中在同一模块中，并按照既定映射关系实现精确的光路重排与路由。图表12：英伟达主要 CPO 供应商及所在地（截至 2025 年 10 月）\n<html><body><table><tr><td>项目</td><td>公司</td><td>国家/地区</td></tr><tr><td>光子晶圆制造</td><td>台积电（TSMC）</td><td>中国台湾</td></tr><tr><td>CPO封装测试</td><td>矽品精密（SPIL）</td><td>中国台湾</td></tr><tr><td rowspan=\"3\">光纤阵列单元（FAU）</td><td>TFC</td><td>中国</td></tr><tr><td>住友（Sumitomo）</td><td>日本</td></tr><tr><td>SENKO</td><td>日本</td></tr><tr><td rowspan=\"4\">外置激光源（ELS）</td><td>Fabrinet</td><td>美国</td></tr><tr><td>Lumentum（朗美通）</td><td>美国</td></tr><tr><td>Coherent（高意）</td><td>美国</td></tr><tr><td>Browave（波若威）</td><td>中国台湾</td></tr><tr><td>系统集成</td><td>富士康（Foxconn）</td><td>中国台湾</td></tr></table></body></html>"
+      ],
+      "sentenceIds": [],
+      "contextText": "",
+      "answer": "",
+      "title": "光模块设备行业产业链梳理(二)：工序增、精度升，CPO有望打开光电设备新空间",
+      "time": "2026-08-17 00:00:00",
+      "industry": "{'code': 'HINDUSTRY00000001005', 'name': '电子'}",
+      "institution": "华源证券",
+      "highlights": [
+        "RRP0000000006450905_t_1"
+      ]
+    }
+  ]
+}

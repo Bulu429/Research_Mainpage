@@ -1,0 +1,15 @@
+{
+  "id": "INTC_英特尔",
+  "code": "INTC",
+  "ticker": "INTC",
+  "name": "英特尔",
+  "market": "Overseas",
+  "sector": "芯片与代工",
+  "industry_board": "/02_industries/advanced_packaging_cowos/board.html",
+  "has_custom_board": true,
+  "has_profile": true,
+  "folder_path": "03_companies/Overseas/INTC_英特尔",
+  "financials": null,
+  "claims": [],
+  "public_mode": true
+}

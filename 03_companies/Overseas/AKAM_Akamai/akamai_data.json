@@ -1,0 +1,273 @@
+{
+  "updated": "2026-10-16",
+  "financial_asof": "2026-06-30",
+  "estimate_version": "2026-09-24",
+  "businesses": [
+    {
+      "name": "Security · 网络安全",
+      "id": "security",
+      "color": "#247052",
+      "q1": 589.79,
+      "q2": 604.436,
+      "prior": 551.914,
+      "yoy": "+10%",
+      "purpose": "保护网站、API、网络与企业内部访问，防止攻击和数据泄露。",
+      "products": "App & API Protector / API Security、Prolexic DDoS防护、Guardicore微分段与零信任访问。",
+      "customer": "典型使用场景：金融、电商、企业应用和混合云安全。",
+      "earning": "研究归纳：安全订阅与持续防护服务；交叉销售和续费决定增长。单一产品收费条件以具体合同为准。",
+      "role": "当前收入主体；独立业务利润及现金流未披露，本页不把集团现金流全归给安全。",
+      "sources": [
+        "security",
+        "q2"
+      ]
+    },
+    {
+      "name": "Delivery & other cloud applications · 分发及其他云应用",
+      "id": "delivery",
+      "color": "#607485",
+      "q1": 389.208,
+      "q2": 395.927,
+      "prior": 420.117,
+      "yoy": "−6%",
+      "purpose": "把网页、视频、软件下载和API响应送到用户附近，减少延迟并提高访问稳定性。",
+      "products": "CDN、Ion、媒体/下载分发、EdgeWorkers与边缘应用。",
+      "customer": "典型使用场景：流媒体、游戏、下载、零售网站和应用性能。",
+      "earning": "研究归纳：流量/容量与服务合同；流量增长、单位价格、客户自建或迁移共同影响收入。",
+      "role": "成熟业务仍有规模，但最新同比下降；需要验证客户与价格变化，不能只看互联网流量。",
+      "sources": [
+        "delivery",
+        "q2"
+      ]
+    },
+    {
+      "name": "Cloud Infrastructure Services · 云基础设施（CIS）",
+      "id": "cloud",
+      "color": "#b86935",
+      "q1": 94.612,
+      "q2": 99.319,
+      "prior": 71.463,
+      "yoy": "+39%",
+      "purpose": "提供计算、存储和云原生基础设施；AI客户可以采购专用CPU容量与运维支持。",
+      "products": "CPU虚拟机、GPU/Inference Cloud、Kubernetes、存储及专用计算区域。",
+      "customer": "典型使用场景：云应用、AI应用/Agent、推理和机器人开发。Anthropic新增承诺明确服务CPU负载。",
+      "earning": "研究归纳：通用云用量+长期专用容量；建设、验收和可用性决定承诺如何兑现。",
+      "role": "收入基数仍小、增速高，未来扩张依赖投入与交付；不能用GPU产品线替代合同工作负载说明。",
+      "sources": [
+        "cloud",
+        "q2",
+        "deal"
+      ]
+    }
+  ],
+  "contracts": [
+    {
+      "id": "gpu",
+      "side": "customer",
+      "date": "2月披露 / 2026-03-05技术补充",
+      "name": "美国科技客户 · GPU集群",
+      "value": "2亿美元",
+      "term": "四年",
+      "what": "数千张NVIDIA Blackwell GPU集群及其他云服务；高密度供电机房。",
+      "status": "官方公布服务协议；客户未具名。",
+      "boundary": "付款、验收、最低用量、终止赔偿和设备更新义务未公开；不以总金额均分当收入指引。",
+      "source": "gpu"
+    },
+    {
+      "id": "anthropic",
+      "side": "customer",
+      "date": "签订2026-09-18 / 披露09-24",
+      "name": "Anthropic · Project Plan 2 + 3",
+      "value": "116亿美元",
+      "term": "分别自服务起始日起七年",
+      "what": "专用云计算容量与托管支持；公司公告明确CPU工作负载。",
+      "status": "已签承诺，受交付和服务可用性要求约束。",
+      "boundary": "违约、特定重大停机、破产等可触发终止；不能当成无条件收入或回款保证。完整MSA拟随Q3 10-Q披露。",
+      "source": "filing"
+    },
+    {
+      "id": "upside",
+      "side": "option",
+      "date": "2026-09-24",
+      "name": "Anthropic · 可选扩展",
+      "value": "最多新增90亿美元",
+      "term": "后续商业约定与里程碑",
+      "what": "扩展现有项目或另签项目，需双方同意条件。",
+      "status": "潜在扩展，尚非已签确定收入。",
+      "boundary": "官方描述总潜力约200亿美元；116+90算术为206亿美元，属于近似表述，不能当成已签总额。",
+      "source": "deal"
+    },
+    {
+      "id": "model",
+      "side": "customer",
+      "date": "披露2026-05-07",
+      "name": "Anthropic · 5月七年18亿美元（彭博具名）",
+      "value": "18亿美元",
+      "term": "七年",
+      "what": "CIS采购承诺。",
+      "status": "历史客户承诺披露。",
+      "boundary": "5月官方公告未具名；彭博5月8日报道客户为Anthropic。属于此前CIS组合，不再叠加到144亿美元；不能直接套用9月项目条款。",
+      "source": "q1"
+    },
+    {
+      "id": "robot",
+      "side": "customer",
+      "date": "披露2026-08-06",
+      "name": "美国科技新客户 · 机器人开发",
+      "value": "超过6亿美元",
+      "term": "四年",
+      "what": "CIS支持机器人开发。",
+      "status": "历史客户承诺披露，客户未具名。",
+      "boundary": "包含在此前超过28亿美元CIS承诺内；不猜测客户名称，也不按四年均分当作指引。",
+      "source": "q2"
+    },
+    {
+      "id": "portfolio",
+      "side": "summary",
+      "date": "2026-09-24说明",
+      "name": "大型CIS合同组合 · 汇总口径",
+      "value": "约144亿美元TCV",
+      "term": "多份合同，各自期限",
+      "what": "公司说明：此前约28亿美元 + 新增116亿美元。",
+      "status": "组合总合同价值，非全公司RPO。",
+      "boundary": "18亿、逾6亿等先前合同已包含于此前组合；可选90亿美元未计入144亿美元。",
+      "source": "deck"
+    },
+    {
+      "id": "lenovo",
+      "side": "supplier",
+      "date": "签订2026-09-23",
+      "name": "Lenovo · 产品与服务协议",
+      "value": "金额未披露",
+      "term": "主协议三年；SOW七年",
+      "what": "向Akamai供应硬件、软件和相关服务。",
+      "status": "上游采购合同，不是Akamai销售订单。",
+      "boundary": "可因违约终止；Akamai便利终止需通知并承担指定成本。成本总额及详细交付表待补。",
+      "source": "filing"
+    },
+    {
+      "id": "jabil",
+      "side": "supplier",
+      "date": "签订2026-09-24",
+      "name": "Jabil · 内存采购/制造安排",
+      "value": "约17亿美元内存采购授权",
+      "term": "既有主协议下Build Request",
+      "what": "收到组件时Akamai支付对应发票；待使用前由Jabil代保管，使用时按成本回购。",
+      "status": "采购与资金前置安排。",
+      "boundary": "涉及未使用库存的处置和持有成本；17亿美元不是收入，也不在55亿美元估计之外机械另加。",
+      "source": "filing"
+    }
+  ],
+  "phasing_company_estimate": [
+    [
+      "2026Q4",
+      "17亿美元",
+      "无",
+      "锁定关键组件；收入尚未启动。"
+    ],
+    [
+      "2027全年",
+      "31亿美元",
+      "1.5–3亿美元",
+      "预计Q2末启动服务，下半年爬坡。"
+    ],
+    [
+      "2028全年",
+      "7亿美元",
+      "逐步爬坡，具体全年金额未给",
+      "预计年底达到完整合同收入运行率。"
+    ],
+    [
+      "此后",
+      "该表新增CapEx为无",
+      "约17亿美元/年",
+      "公司预计余下期限按时间确认；收入不是回款。"
+    ]
+  ],
+  "sources": [
+    [
+      "gpu",
+      "2026-03-05",
+      "2亿美元GPU集群合同技术说明",
+      "https://www.akamai.com/newsroom/press-release/2026/akamai-discloses-technical-details-on-ai-cluster-deal",
+      "数千张Blackwell GPU、四年2亿美元、客户未具名"
+    ],
+    [
+      "identity",
+      "2026-05-08",
+      "彭博：Anthropic为18亿美元买方",
+      "https://www.bloomberg.com/news/articles/2026-05-08/anthropic-inks-1-8-billion-computing-deal-with-akamai",
+      "媒体具名报道；区别于5月官方公告未具名"
+    ],
+    [
+      "q2",
+      "2026-08-06",
+      "Q2 2026财报",
+      "https://www.ir.akamai.com/static-files/23cab413-4bd3-4055-8415-e3e81559c003",
+      "印刷pp.1–2/6/8–9：业务收入、利润、现金支出、权责CapEx和大客户承诺"
+    ],
+    [
+      "q1",
+      "2026-05-07",
+      "Q1 2026财报",
+      "https://www.ir.akamai.com/static-files/8201ec17-6108-433f-bfdb-2ac3555bf343",
+      "印刷p.1：此前未具名模型客户18亿美元/七年；Q1三块收入"
+    ],
+    [
+      "deal",
+      "2026-09-24",
+      "Anthropic合作公告",
+      "https://www.ir.akamai.com/news-releases/news-release-details/akamai-announces-116-billion-multi-year-agreement-anthropic",
+      "正文：CPU负载、初始承诺与扩展、预计CapEx、2026收入指引影响"
+    ],
+    [
+      "deck",
+      "2026-09-24",
+      "Anthropic合同投资者说明",
+      "https://www.ir.akamai.com/static-files/59654fd2-bd7c-4090-9ded-737b72ab2bb7",
+      "印刷pp.4–7：投入/收入节奏、约144亿美元组合TCV、电力需求、认股权会计影响；均为当日公司估计"
+    ],
+    [
+      "filing",
+      "2026-09-24",
+      "SEC 8-K：重大合同",
+      "https://www.sec.gov/Archives/edgar/data/1086222/000119312526401048/d288154d8k.htm",
+      "Item 1.01：9/18签订Project Plans、履约/终止摘要，Lenovo、Jabil采购安排"
+    ],
+    [
+      "warrant",
+      "2026-09-18",
+      "SEC认股权协议 Exhibit 4.1",
+      "https://www.sec.gov/Archives/edgar/data/1086222/000119312526401048/d288154dex41.htm",
+      "§1.01(yy)、§2.01–2.06：归属、付款条件、行权与终止；部分商业条款删节"
+    ],
+    [
+      "security",
+      "2026-10-13核验",
+      "官方安全产品介绍",
+      "https://www.akamai.com/security",
+      "产品家族：WAAP、API、DDoS、零信任与微分段；产品网页未标统一发布日期"
+    ],
+    [
+      "cloud",
+      "2026-10-13核验",
+      "官方云产品介绍",
+      "https://www.akamai.com/cloud",
+      "CPU、GPU、Kubernetes、存储等产品；有GPU产品不等于Anthropic合同是GPU训练"
+    ],
+    [
+      "delivery",
+      "2026-10-13核验",
+      "官方CDN产品介绍",
+      "https://www.akamai.com/content-delivery-network",
+      "应用/API加速与媒体分发；产品分类不等于财务解决方案分类"
+    ],
+    [
+      "next",
+      "2026-10-08",
+      "Q3 2026财报会议公告",
+      "https://www.akamai.com/newsroom/press-release/akamai-technologies-to-hold-third-quarter-2026-investor-conference-call",
+      "会议时间2026-11-05 16:30 ET；对应香港11/06 05:30，按当日美东标准时换算"
+    ]
+  ],
+  "derived_fcf_musd": 100.51300000000003
+}

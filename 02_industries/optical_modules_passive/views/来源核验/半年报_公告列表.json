@@ -1,0 +1,11 @@
+{
+  "code": 200000,
+  "message": "success",
+  "data": {
+    "pageNum": 1,
+    "pageSize": 50,
+    "totalPageNum": 0,
+    "totalSize": 0,
+    "data": []
+  }
+}

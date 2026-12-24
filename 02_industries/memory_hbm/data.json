@@ -1,0 +1,9 @@
+{
+  "id": "memory_hbm",
+  "kind": "industry",
+  "title": "存储周期与HBM",
+  "tag": "存储芯片",
+  "desc": "DRAM/NAND供需价格周期、HBM代际升级与全球/国产存储扩产份额跟踪",
+  "claims": [],
+  "public_mode": true
+}

@@ -1,0 +1,156 @@
+{
+  "source": "../光模块/光模块_看板.html",
+  "status": "原表图片转录，比例及映射未独立核验",
+  "rows": [
+    {
+      "name": "FA / FAU 光纤阵列",
+      "group": "耦合接口",
+      "shares": [
+        "2%",
+        "8%",
+        "10%"
+      ],
+      "mapping": [
+        "天孚通信：原表供货/主力"
+      ],
+      "note": "固定阵列与CPO耦合方案分别核通道数、单价及交付阶段。",
+      "original_note": "FA / FAU 光纤阵列",
+      "original_scope": "三者共用"
+    },
+    {
+      "name": "隔离器（含 YVO₄ 钒酸钇晶体）",
+      "group": "模块 / 光引擎内部",
+      "shares": [
+        "2%",
+        "2%",
+        "5%"
+      ],
+      "mapping": [
+        "腾景科技：原表布局/潜在",
+        "光库科技：原表布局/潜在",
+        "福晶科技：原表供货/主力"
+      ],
+      "note": "外置光源与模块内器件需分开；原表材料与客户关系仍待逐项核。",
+      "original_note": "隔离器（含 YVO₄ 钒酸钇晶体）腾景供 Coherent",
+      "original_scope": "三者共用"
+    },
+    {
+      "name": "MPO 连接器 / 跳线",
+      "group": "光纤与布线",
+      "shares": [
+        "1%",
+        "1%",
+        "3%"
+      ],
+      "mapping": [
+        "仕佳光子：原表布局/潜在",
+        "致尚科技：原表供货/主力"
+      ],
+      "note": "MPO、MMC等随连接密度演进，不能只按整机占比推算单价。",
+      "original_note": "MPO 连接器 / 跳线",
+      "original_scope": "三者共用"
+    },
+    {
+      "name": "准直透镜阵列（2D collimator）",
+      "group": "模块 / 光学交换内部",
+      "shares": [
+        "—",
+        "—",
+        "15%"
+      ],
+      "mapping": [
+        "腾景科技：原表供货/主力",
+        "炬光科技：原表布局/潜在",
+        "福晶科技：原表供货/主力"
+      ],
+      "note": "原表针对MEMS型OCS，不代表其他场景不用准直光学；客户链条待核。",
+      "original_note": "准直透镜阵列（2D collimator）腾景已通过 Calient 供货谷歌/Meta",
+      "original_scope": "OCS独有"
+    },
+    {
+      "name": "MEMS 微镜阵列晶圆",
+      "group": "OCS相邻环节",
+      "shares": [
+        "—",
+        "—",
+        "40%"
+      ],
+      "mapping": [
+        "Lumentum 自研，国内有机会代工"
+      ],
+      "note": "属于受控光路交换核心，不与常规无源组件收入混加；原表厂商判断待核。",
+      "original_note": "MEMS 微镜阵列晶圆",
+      "original_scope": "OCS独有"
+    },
+    {
+      "name": "环形器（Circulator）",
+      "group": "模块 / 光学交换内部",
+      "shares": [
+        "—",
+        "—",
+        "8%"
+      ],
+      "mapping": [
+        "腾景科技：原表供货/主力",
+        "福晶科技：原表布局/潜在"
+      ],
+      "note": "并非OCS独有；是否采用由具体光路决定。",
+      "original_note": "环形器（Circulator）",
+      "original_scope": "OCS独有"
+    },
+    {
+      "name": "气密封装（Hermetic）",
+      "group": "封装配套",
+      "shares": [
+        "—",
+        "—",
+        "5%"
+      ],
+      "mapping": [],
+      "note": "并非OCS独有；区分材料、管壳与完整封装服务。",
+      "original_note": "气密封装（Hermetic）",
+      "original_scope": "OCS独有"
+    },
+    {
+      "name": "Shuffle box（光纤管理盒）",
+      "group": "光纤与布线",
+      "shares": [
+        "—",
+        "4%",
+        "—"
+      ],
+      "mapping": [],
+      "note": "并非CPO独有；现有布线与CPO新形态分别看。",
+      "original_note": "Shuffle box（光纤管理盒）",
+      "original_scope": "CPO独有"
+    },
+    {
+      "name": "模块外壳 / QSFP 笼（Cage）",
+      "group": "结构配套",
+      "shares": [
+        "—",
+        "—",
+        "—"
+      ],
+      "mapping": [],
+      "note": "外壳与笼属于结构件，不归入精密光学器件。",
+      "original_note": "模块外壳 / QSFP 笼（Cage）",
+      "original_scope": "可插拔独有"
+    },
+    {
+      "name": "单模光纤 / 光缆（SMF）",
+      "group": "光纤与布线",
+      "shares": [
+        "—",
+        "—",
+        "—"
+      ],
+      "mapping": [
+        "名单外：长飞 / 亨通光电"
+      ],
+      "note": "原纤、光缆与连接组件分层，不与FAU或跳线重复计值。",
+      "original_note": "单模光纤 / 光缆（SMF）",
+      "original_scope": "三者共用"
+    }
+  ]
+}

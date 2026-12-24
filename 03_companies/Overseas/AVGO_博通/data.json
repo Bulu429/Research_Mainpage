@@ -1,0 +1,15 @@
+{
+  "id": "AVGO_博通",
+  "code": "AVGO",
+  "ticker": "AVGO",
+  "name": "博通",
+  "market": "Overseas",
+  "sector": "ASIC与交换芯片",
+  "industry_board": "/02_industries/switch_ai_network/board.html",
+  "has_custom_board": true,
+  "has_profile": true,
+  "folder_path": "03_companies/Overseas/AVGO_博通",
+  "financials": null,
+  "claims": [],
+  "public_mode": true
+}

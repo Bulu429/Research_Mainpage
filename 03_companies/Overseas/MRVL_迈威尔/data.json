@@ -1,0 +1,15 @@
+{
+  "id": "MRVL_迈威尔",
+  "code": "MRVL",
+  "ticker": "MRVL",
+  "name": "迈威尔",
+  "market": "Overseas",
+  "sector": "ASIC与光互联",
+  "industry_board": "/02_industries/switch_ai_network/board.html",
+  "has_custom_board": true,
+  "has_profile": true,
+  "folder_path": "03_companies/Overseas/MRVL_迈威尔",
+  "financials": null,
+  "claims": [],
+  "public_mode": true
+}

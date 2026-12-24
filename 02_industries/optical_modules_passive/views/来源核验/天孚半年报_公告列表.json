@@ -1,0 +1,156 @@
+{
+  "code": 200000,
+  "message": "success",
+  "data": {
+    "pageNum": 1,
+    "pageSize": 10,
+    "totalPageNum": 1,
+    "totalSize": 6,
+    "data": [
+      {
+        "announcementId": "HANNC004224660668",
+        "title": "天孚通信(300394.SZ):2026年半年度权益分派实施公告",
+        "publishTime": "2026-09-09 00:00:00",
+        "actualPublishTime": "2026-09-09 18:43:02",
+        "endDate": "2025-12-31 00:00:00",
+        "announcementType": "利润分配",
+        "announcementTypeCode": "010303",
+        "market": "A",
+        "stockTag": [
+          {
+            "code": "300394.SZ",
+            "name": "天孚通信"
+          }
+        ],
+        "industryTag": [
+          {
+            "code": "HINDUSTRY00000001029",
+            "name": "通信"
+          }
+        ],
+        "hasPdf": true,
+        "score": 11
+      },
+      {
+        "announcementId": "HANNC002861636282",
+        "title": "天孚通信(300394.SZ):2026年半年度非经营性资金占用及其他关联资金往来情况汇总表",
+        "publishTime": "2026-08-19 00:00:00",
+        "actualPublishTime": "2026-08-18 18:43:15",
+        "endDate": "2026-06-30 00:00:00",
+        "announcementType": "定期报告其他",
+        "announcementTypeCode": "020207",
+        "market": "A",
+        "stockTag": [
+          {
+            "code": "300394.SZ",
+            "name": "天孚通信"
+          }
+        ],
+        "industryTag": [
+          {
+            "code": "HINDUSTRY00000001029",
+            "name": "通信"
+          }
+        ],
+        "hasPdf": true,
+        "score": 6
+      },
+      {
+        "announcementId": "HANNC000586556638",
+        "title": "天孚通信(300394.SZ):关于2026年半年度利润分配方案的公告",
+        "publishTime": "2026-08-19 00:00:00",
+        "actualPublishTime": "2026-08-18 18:31:07",
+        "endDate": "2026-06-30 00:00:00",
+        "announcementType": "利润分配",
+        "announcementTypeCode": "010303",
+        "market": "A",
+        "stockTag": [
+          {
+            "code": "300394.SZ",
+            "name": "天孚通信"
+          }
+        ],
+        "industryTag": [
+          {
+            "code": "HINDUSTRY00000001029",
+            "name": "通信"
+          }
+        ],
+        "hasPdf": true,
+        "score": 7
+      },
+      {
+        "announcementId": "HANNC003911411364",
+        "title": "天孚通信(300394.SZ):2026年半年度募集资金存放、管理与使用情况的专项报告",
+        "publishTime": "2026-08-19 00:00:00",
+        "actualPublishTime": "2026-08-18 18:31:07",
+        "endDate": "2026-06-30 00:00:00",
+        "announcementType": "募集资金",
+        "announcementTypeCode": "010318",
+        "market": "A",
+        "stockTag": [
+          {
+            "code": "300394.SZ",
+            "name": "天孚通信"
+          }
+        ],
+        "industryTag": [
+          {
+            "code": "HINDUSTRY00000001029",
+            "name": "通信"
+          }
+        ],
+        "hasPdf": true,
+        "score": 4
+      },
+      {
+        "announcementId": "HANNC002707819775",
+        "title": "天孚通信(300394.SZ):2026年半年度报告",
+        "publishTime": "2026-08-19 00:00:00",
+        "actualPublishTime": "2026-08-18 18:27:52",
+        "endDate": "2026-06-30 00:00:00",
+        "announcementType": "中报",
+        "announcementTypeCode": "020202",
+        "market": "A",
+        "stockTag": [
+          {
+            "code": "300394.SZ",
+            "name": "天孚通信"
+          }
+        ],
+        "industryTag": [
+          {
+            "code": "HINDUSTRY00000001029",
+            "name": "通信"
+          }
+        ],
+        "hasPdf": true,
+        "score": 11
+      },
+      {
+        "announcementId": "HANNC002264511447",
+        "title": "天孚通信(300394.SZ):2026年半年度业绩预告",
+        "publishTime": "2026-07-18 00:00:00",
+        "actualPublishTime": "2026-07-18 21:15:48",
+        "endDate": "2026-06-30 00:00:00",
+        "announcementType": "业绩预告",
+        "announcementTypeCode": "020206",
+        "market": "A",
+        "stockTag": [
+          {
+            "code": "300394.SZ",
+            "name": "天孚通信"
+          }
+        ],
+        "industryTag": [
+          {
+            "code": "HINDUSTRY00000001029",
+            "name": "通信"
+          }
+        ],
+        "hasPdf": true,
+        "score": 4
+      }
+    ]
+  }
+}

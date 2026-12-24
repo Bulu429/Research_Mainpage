@@ -1,0 +1,15 @@
+{
+  "id": "MU_美光科技",
+  "code": "MU",
+  "ticker": "MU",
+  "name": "美光科技",
+  "market": "Overseas",
+  "sector": "存储与HBM",
+  "industry_board": "/02_industries/memory_hbm/board.html",
+  "has_custom_board": true,
+  "has_profile": true,
+  "folder_path": "03_companies/Overseas/MU_美光科技",
+  "financials": null,
+  "claims": [],
+  "public_mode": true
+}

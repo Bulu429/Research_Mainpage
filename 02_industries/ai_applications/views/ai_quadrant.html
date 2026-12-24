@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI 任务四象限分类框架：竞争型 vs 交差型 × 博弈属性 × 闭环解锁</title>
+<style>
+  :root {
+    --bg: #F6F7F9;
+    --panel: #FFFFFF;
+    --ink: #111827;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --q1-bg: #FFF5F5; --q1-accent: #C81E1E; --q1-soft: #FEE2E2;
+    --q2-bg: #FFFBEB; --q2-accent: #B45309; --q2-soft: #FEF3C7;
+    --q3-bg: #F8FAFC; --q3-accent: #475569; --q3-soft: #E2E8F0;
+    --q4-bg: #F0F9FF; --q4-accent: #0369A1; --q4-soft: #E0F2FE;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding: 20px 24px 32px;
+  }
+  .container { max-width: 1420px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .title-block h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #0F172A;
+  }
+  .title-block .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--ink);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .btn:hover { border-color: #9CA3AF; background: #F9FAFB; }
+  .btn.active {
+    background: #111827;
+    color: #FFFFFF;
+    border-color: #111827;
+  }
+  .btn-export {
+    background: #0F172A;
+    color: #FFFFFF;
+    border-color: #0F172A;
+  }
+  .btn-export:hover { background: #1E293B; border-color: #1E293B; }
+
+  /* Main Grid */
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 350px;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 1120px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Chart Card */
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  .chart-card { padding: 16px 18px 14px; }
+
+  .legend-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 12px;
+    color: #374151;
+  }
+  .legend-group { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .dot-solid {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: #C81E1E; box-shadow: 0 0 0 3px rgba(200,30,30,0.16);
+    display: inline-block;
+  }
+  .dot-hollow {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: #FFFFFF; border: 2.5px solid #B45309;
+    display: inline-block;
+  }
+  .dot-size {
+    display: inline-flex; align-items: center; gap: 3px;
+  }
+  .dot-size span {
+    border-radius: 50%; background: #94A3B8; display: inline-block;
+  }
+
+  .svg-wrap { width: 100%; overflow: hidden; }
+  svg#quadrantSvg { width: 100%; height: auto; display: block; user-select: none; }
+
+  /* Interactive Nodes */
+  .task-node { cursor: pointer; transition: opacity .18s ease; }
+  .task-node.dimmed { opacity: 0.14; pointer-events: none; }
+  .task-node .node-ring { transition: all .18s ease; }
+  .task-node:hover .node-ring,
+  .task-node.selected .node-ring {
+    stroke-width: 3;
+    opacity: 0.9;
+  }
+  .task-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    fill: #1F2937;
+    pointer-events: none;
+  }
+  .task-subtag {
+    font-size: 9.5px;
+    font-weight: 500;
+    fill: #64748B;
+    pointer-events: none;
+  }
+
+  /* Side Panel */
+  .side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .detail-card { padding: 18px; }
+  .detail-empty {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .badge-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .detail-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 10px;
+  }
+  .detail-section {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #E5E7EB;
+  }
+  .detail-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748B;
+    margin-bottom: 4px;
+  }
+  .detail-text {
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.65;
+  }
+
+  /* Framework Summary Card */
+  .summary-card { padding: 16px 18px; }
+  .summary-card h3 {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #0F172A;
+  }
+  .q-mini {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .q-mini-item {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border-left: 3px solid;
+    background: #F8FAFC;
+    cursor: pointer;
+    transition: transform .12s ease;
+  }
+  .q-mini-item:hover { transform: translateX(2px); }
+  .q-mini-item strong { display: block; font-size: 12.5px; margin-bottom: 2px; }
+  .q-mini-item span { color: #475569; font-size: 11.5px; }
+
+  .footnote {
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: #6B7280;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <div class="title-block">
+      <h1>AI 任务四象限分类框架</h1>
+      <div class="subtitle">主坐标：竞争型 vs 交差型（模型定价权）× 负和/零和 vs 正和增量（预算性质）｜ 叠加维度：实心/空心表示反馈闭环与 ARR 解锁节奏</div>
+    </div>
+    <div class="header-actions">
+      <button class="btn active" data-filter="all">全部 (23)</button>
+      <button class="btn" data-filter="unlocked">● 已可解锁</button>
+      <button class="btn" data-filter="locked">○ 待解锁</button>
+      <button class="btn" data-filter="competitive">仅看竞争型</button>
+      <button class="btn" data-filter="compliance">仅看交差型</button>
+      <button class="btn btn-export" id="exportPngBtn">导出高清 PNG</button>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main-grid">
+    <!-- Left: Quadrant Chart -->
+    <div class="card chart-card">
+      <div class="legend-bar">
+        <div class="legend-group">
+          <span class="legend-item"><i class="dot-solid"></i><strong>实心点</strong>：全在线闭环 / 强制触发（当下可解锁 ARR）</span>
+          <span class="legend-item"><i class="dot-hollow"></i><strong>空心点</strong>：线下慢反馈 / 难量化（远期待解锁空间）</span>
+        </div>
+        <div class="legend-group">
+          <span class="legend-item">
+            <span class="dot-size"><span style="width:6px;height:6px"></span><span style="width:9px;height:9px"></span><span style="width:12px;height:12px"></span></span>
+            气泡大小 ≈ 潜在预算体量
+          </span>
+          <span class="legend-item">★ =《投资聚义厅》原文案例</span>
+        </div>
+      </div>
+
+      <div class="svg-wrap">
+        <svg id="quadrantSvg" viewBox="0 0 980 680" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div class="footnote">
+        <span>框架来源：《投资聚义厅》周度复盘（2026-11-22 / 2026-12-05）ANT 商业价值评估框架延伸整理</span>
+        <span>提示：点击或悬停任意气泡查看投研逻辑、激励机制与受益环节</span>
+      </div>
+    </div>
+
+    <!-- Right: Detail & Quadrant Guide -->
+    <div class="side-panel">
+      <div class="card detail-card" id="detailCard">
+        <div class="detail-empty">
+          <div style="font-weight:700; color:#0F172A; font-size:15px; margin-bottom:8px;">双击逻辑：如何读这张图？</div>
+          <p style="margin-bottom:8px;"><strong>1. 看上下（定价权）</strong>：上半区是前沿模型厂（Anthropic / OpenAI）的真正估值锚，好坏结果差数十倍，客户愿买最贵模型；下半区一旦开源/轻量模型过及格线即价格敏感，长期确定赢家是卖算力水电的 <strong>CSP</strong>。</p>
+          <p style="margin-bottom:8px;"><strong>2. 看左右（预算来源）</strong>：左半区是“不花就死/零和抢钱”的刚性军备竞赛；右半区是“花了多赚”的增量价值创造。</p>
+          <p><strong>3. 看实心 vs 空心（兑现节奏）</strong>：实心点具备全在线闭环或合规强制力，是 <strong>2026–2027 当下 ARR 爆发引擎</strong>；空心点受限于线下验证周期与归因难度，属于远期期权。</p>
+          <p style="margin-top:10px; color:#0369A1; font-weight:600;">👉 移动鼠标或点击左侧任意任务点查看拆解</p>
+        </div>
+      </div>
+
+      <div class="card summary-card">
+        <h3>四象限投资含义速览（点击可筛选）</h3>
+        <div class="q-mini">
+          <div class="q-mini-item" data-qfilter="Q1" style="border-color: var(--q1-accent); background: var(--q1-bg);">
+            <strong style="color: var(--q1-accent);">Q1 军备竞赛区（竞争 × 负和/零和）</strong>
+            <span>最强刚需与提价权。网安属「负和强制」，不用证 ROI 即可加速前沿模型 ARR。</span>
+          </div>
+          <div class="q-mini-item" data-qfilter="Q2" style="border-color: var(--q2-accent); background: var(--q2-bg);">
+            <strong style="color: var(--q2-accent);">Q2 星辰大海区（竞争 × 正和增量）</strong>
+            <span>最大预算天花板。在线闭环（短剧/小游戏/直播）率先变现，硬科技研发/大单销售为远期金矿。</span>
+          </div>
+          <div class="q-mini-item" data-qfilter="Q3" style="border-color: var(--q3-accent); background: var(--q3-bg);">
+            <strong style="color: var(--q3-accent);">Q3 合规底线区（交差 × 负和防损）</strong>
+            <span>成本中心刚需。有明确红线标准，过及格线后高度价格敏感，易被轻量模型替代。</span>
+          </div>
+          <div class="q-mini-item" data-qfilter="Q4" style="border-color: var(--q4-accent); background: var(--q4-bg);">
+            <strong style="color: var(--q4-accent);">Q4 效率外包区（交差 × 正和提效）</strong>
+            <span>当前企业 ARR 主力，已过 PMF，但锁定效应弱，长期利润向 CSP 算力底座集中。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUADRANTS = {
+  Q1: { name: "军备竞赛区", sub: "竞争型 × 负和防损/零和博弈", color: "#C81E1E", bg: "#FFF5F5", soft: "#FEE2E2" },
+  Q2: { name: "星辰大海区", sub: "竞争型 × 正和增量/价值创造", color: "#B45309", bg: "#FFFBEB", soft: "#FEF3C7" },
+  Q3: { name: "合规底线区", sub: "交差型 × 负和防损/合规审查", color: "#475569", bg: "#F8FAFC", soft: "#E2E8F0" },
+  Q4: { name: "效率外包区", sub: "交差型 × 正和提效/日常外包", color: "#0369A1", bg: "#F0F9FF", soft: "#E0F2FE" }
+};
+
+const TASKS = [
+  // Q1: 军备竞赛区 (x < 0, y > 0)
+  {
+    id: "cybersec", name: "网络安全攻防", x: -78, y: 84, r: 15, q: "Q1", unlocked: true, original: true,
+    labelPos: "right",
+    incentive: "「负和强制性竞争任务」：攻击者追逐收益，防御者守卫核心资产。不升级就会出安全/合规事故，无需向客户证明 ROI 即可触发刚性采购。",
+    feedback: "全链路在线对抗，攻防演进极快；唯一卡点在于政企核心数据不出内网（需云厂商/私有化部署补齐）。",
+    winner: "前沿模型厂（ARR 加速器）+ 头部网安平台（PANW / CRWD / ZS）+ 云私有化底座（AWS 等）"
+  },
+  {
+    id: "hft", name: "高频交易 / 量化策略", x: -46, y: 86, r: 14, q: "Q1", unlocked: true, original: true,
+    labelPos: "right",
+    incentive: "典型零和博弈，模型能力每高出一截就能拉开数十倍收益差距，机构一定抢购最贵的前沿模型。",
+    feedback: "原文完美画像：全链路在线、反馈迭代极快，结果靠大量重复流程滚出，单次失误不拖垮公司，敢放心交给 AI。",
+    winner: "最顶尖前沿模型（高溢价 Token 消费）+ 头部量化私募"
+  },
+  {
+    id: "perf_ads", name: "效果广告竞价投流", x: -20, y: 62, r: 14, q: "Q1", unlocked: true, original: true,
+    labelPos: "left",
+    incentive: "存量注意力与流量的实时竞价博弈，ROI 差一点就会被竞品挤出拍卖池，驱动可变预算持续放大。",
+    feedback: "「生成素材→投放→监测→迭代」全在线秒级闭环，可直接接通创收，预算从固定费用转为无限可变预算。",
+    winner: "头部流量平台（Meta / 字节 / Google）+ 前沿多模态/推理模型"
+  },
+  {
+    id: "antifraud", name: "反欺诈 / 黑灰产对抗", x: -72, y: 48, r: 11, q: "Q1", unlocked: true, original: false,
+    labelPos: "right",
+    incentive: "与 AI 武装的黑灰产进行实时攻防，漏放即直接资损，属于高对抗防损任务。",
+    feedback: "交易全在线、对抗信号实时回流，模型迭代效果可直接用资损率量化。",
+    winner: "支付/金融风控平台 + 高推理能力模型"
+  },
+  {
+    id: "litigation", name: "重大商事诉讼 / 博弈", x: -64, y: 20, r: 11, q: "Q1", unlocked: false, original: false,
+    labelPos: "right",
+    incentive: "典型零和对抗，胜诉与败诉的经济后果天壤之别，客户对顶级专业能力极度不敏感价格。",
+    feedback: "线下周期长、涉及庭审与人类法官博弈，单次失误代价极高，短期难以全自动闭环。",
+    winner: "顶级律所 + 垂直法律 AI（辅助增强为主）"
+  },
+  {
+    id: "equity_research", name: "二级投研 / 深度选股", x: -24, y: 24, r: 11, q: "Q1", unlocked: false, original: false,
+    labelPos: "left",
+    incentive: "相对收益与超额 Alpha 竞争，好研究与平庸研究收益差距巨大。",
+    feedback: "反馈周期长（季度/年度）、市场噪音大、归因难，尚无法像高频交易一样快速自动闭环。",
+    winner: "深度推理模型 + 专有数据库与买方投研工作流"
+  },
+
+  // Q2: 星辰大海区 (x > 0, y > 0)
+  {
+    id: "short_drama", name: "短剧 / AI小游戏全链", x: 24, y: 68, r: 14, q: "Q2", unlocked: true, original: true,
+    labelPos: "right",
+    incentive: "爆款无上限，直接绑定用户付费与广告变现；红果短剧已跑通 AI 生产到投流全链。",
+    feedback: "内容生成、投放测试、留存转化全部在线完成，极短周期内即可验证 ROI 并放量。",
+    winner: "内容分发平台 + 前沿多模态/文生视频模型 + AI 原生小团队"
+  },
+  {
+    id: "digital_live", name: "数字人直播 / 电商转化", x: 64, y: 54, r: 12, q: "Q2", unlocked: true, original: true,
+    labelPos: "right",
+    incentive: "直接与 GMV 转化率挂钩，话术与互动质量的微小提升即可显著放大销售额。",
+    feedback: "全在线实时互动，点击率、停留时长与成交额秒级反馈，易于 AB 测试迭代。",
+    winner: "电商/直播生态 + 实时多模态交互模型 + 中小创业者"
+  },
+  {
+    id: "media_biz", name: "自媒体商业稿（按阅读吃饭）", x: 34, y: 32, r: 9, q: "Q2", unlocked: true, original: true,
+    labelPos: "right",
+    incentive: "原文经典对照：同样写公众号，自媒体乙方阅读量直接挂着饭碗，会拼命打磨每一段让人想点开。",
+    feedback: "发布即有打开率、完读率与商业变现反馈，个人/小老板愿意为顶尖模型付费。",
+    winner: "前沿文本/创意模型（解锁千万级超级个体与小老板市场）"
+  },
+  {
+    id: "drug_rd", name: "AI 科研 / 新药研发", x: 76, y: 86, r: 15, q: "Q2", unlocked: false, original: false,
+    labelPos: "left",
+    incentive: "纯正和增量价值创造，做出一个重磅新药或科学突破的回报高达数十亿美金。",
+    feedback: "受限于线下湿实验、临床试验周期与高昂试错成本，短期 ARR 解锁缓慢，属远期星辰大海。",
+    winner: "顶级科学基础模型（AI4S）+ 头部药企/Biotech"
+  },
+  {
+    id: "core_rd", name: "核心芯片 / 算法架构研发", x: 42, y: 84, r: 14, q: "Q2", unlocked: false, original: false,
+    labelPos: "right",
+    incentive: "研发比 IT 运维拿得高，核心产品性能领先一代即可通吃行业利润，属于高优先级 CAPEX/R&D 预算。",
+    feedback: "流片/工程验证周期长、系统复杂度极高，当前仍以辅助代码/验证为主，全闭环待解锁。",
+    winner: "前沿推理模型 + EDA / 顶级科技巨头"
+  },
+  {
+    id: "b2b_sales", name: "复杂 B2B 大单销售", x: 72, y: 22, r: 13, q: "Q2", unlocked: false, original: true,
+    labelPos: "left",
+    incentive: "原文提及「销售比行政赚得多」，直接决定企业营收上限，预算极其丰厚。",
+    feedback: "一年做一两单的生意，单次失误可能丢掉核心大客户，重度依赖线下信任与关系，暂难交给 AI 自主闭环。",
+    winner: "CRM 巨头 + 垂类销售辅助 Agent（远期空间大）"
+  },
+  {
+    id: "strategy", name: "企业战略 / 并购决策", x: 44, y: 12, r: 11, q: "Q2", unlocked: false, original: false,
+    labelPos: "right",
+    incentive: "决定公司生死与长期复利，属于最高层级的竞争型判断。",
+    feedback: "极低频、结果滞后数年、信息高度非结构化且无法低成本试错，短期难以量化解锁。",
+    winner: "顶级咨询/投行工作流 + SOTA 推理模型"
+  },
+
+  // Q3: 合规底线区 (x < 0, y < 0)
+  {
+    id: "compliance_review", name: "合规审查 / 合同初审", x: -70, y: -28, r: 12, q: "Q3", unlocked: true, original: true,
+    labelPos: "right",
+    incentive: "原文案例：有清晰验收与红线标准，过及格线后边际价值极低，客户立刻追求性价比。",
+    feedback: "文档全在线、规则标准明确，已跨过 PMF，但前沿模型难以在此形成高溢价锁定。",
+    winner: "卖算力水电的 CSP + 开源/轻量化模型"
+  },
+  {
+    id: "it_ops", name: "IT 运维与日常巡检", x: -28, y: -44, r: 12, q: "Q3", unlocked: true, original: true,
+    labelPos: "left",
+    incentive: "原文提及「IT 运维属于后台交差型预算」，目标是系统不挂、省人力，没有创收弹性。",
+    feedback: "日志与告警全在线、SOP 清晰，自动化渗透快，但客户会不断压低单次调用成本。",
+    winner: "CSP 算力底座 + 低成本推理模型"
+  },
+  {
+    id: "audit", name: "财务审计 / 票据核验", x: -66, y: -62, r: 11, q: "Q3", unlocked: true, original: false,
+    labelPos: "right",
+    incentive: "底线合规要求，做对 100 分就是终点，不存在“超额回报”，天然属于成本中心。",
+    feedback: "结构化数据与票据在线化程度高，已可大面积落地，但卷低价趋势明显。",
+    winner: "CSP + 轻量微调模型 / ERP 生态"
+  },
+  {
+    id: "risk_screen", name: "基础风控初筛 / 报备", x: -24, y: -76, r: 10, q: "Q3", unlocked: true, original: false,
+    labelPos: "left",
+    incentive: "按监管模板完成标准核查与报备，达标即可交差。",
+    feedback: "规则高度标准化，开源模型已足够跨过及格门槛。",
+    winner: "CSP + 开源模型私有部署"
+  },
+  {
+    id: "offline_admin", name: "线下行政风控 / 跨部门审批", x: -74, y: -86, r: 9, q: "Q3", unlocked: false, original: false,
+    labelPos: "right",
+    incentive: "典型后台交差岗位，员工按流程免责，既无创收动力也无高价付费意愿。",
+    feedback: "涉及大量线下签字、非标流程与部门博弈，AI 渗透慢且商业油水极少。",
+    winner: "无显著赢家（长尾低效区）"
+  },
+
+  // Q4: 效率外包区 (x > 0, y < 0)
+  {
+    id: "routine_code", name: "常规代码编写 / Debug", x: 26, y: -24, r: 15, q: "Q4", unlocked: true, original: true,
+    labelPos: "right",
+    incentive: "原文案例：写一段能跑的代码有清晰验收线；开源或轻量模型过线后，用户迅速变得价格敏感。",
+    feedback: "全在线闭环（写代码→跑测试→报错修复），是当前 AI 渗透最快、ARR 最大的主力场景之一。",
+    winner: "短期利好模型厂拉起 ARR，长期利润向 CSP 与高性价比模型集中"
+  },
+  {
+    id: "data_table", name: "取数 / 填表 / 常规报表", x: 70, y: -40, r: 12, q: "Q4", unlocked: true, original: true,
+    labelPos: "left",
+    incentive: "原文案例：大多数岗位的日常交差工作，交完差员工既无动力也无权限继续多用 Token。",
+    feedback: "数据库/BI 全在线，极易落地，但企业基础套餐用量往往吃不满。",
+    winner: "CSP 算力水电 + 办公/BI 套件自带轻量模型"
+  },
+  {
+    id: "pr_draft", name: "品牌号日常 PR 稿", x: 34, y: -56, r: 9, q: "Q4", unlocked: true, original: true,
+    labelPos: "right",
+    incentive: "原文经典对照：企业品牌号小编写 PR 稿只需写完交任务，多半没阅读量，因此是交差型任务。",
+    feedback: "纯文本在线生成，几乎所有模型都已过及格线，毫无高端模型付费意愿。",
+    winner: "免费/低价通用模型 + CSP"
+  },
+  {
+    id: "ppt_report", name: "写汇报 / 做PPT / 会议纪要", x: 66, y: -72, r: 14, q: "Q4", unlocked: true, original: true,
+    labelPos: "left",
+    incentive: "原文案例：典型白领日常交差，过合格线后用户分不出前沿模型与开源模型的明显差别。",
+    feedback: "全在线办公场景，已过 PMF 且渗透率高，但商业锁定效应弱。",
+    winner: "CSP + 办公软件分发入口（微软 / 飞书 / WPS 等）"
+  },
+  {
+    id: "offline_coord", name: "线下内部协调 / 人情沟通", x: 24, y: -86, r: 9, q: "Q4", unlocked: false, original: false,
+    labelPos: "right",
+    incentive: "辅助性质的日常沟通，偏交差且难以量化产出。",
+    feedback: "非标线下交互，AI 难以介入，商业化价值低。",
+    winner: "无显著赢家"
+  }
+];
+
+// SVG geometry
+const W = 980, H = 680;
+const PAD = { left: 66, right: 44, top: 56, bottom: 58 };
+const PLOT_W = W - PAD.left - PAD.right;
+const PLOT_H = H - PAD.top - PAD.bottom;
+const CX = PAD.left + PLOT_W / 2;
+const CY = PAD.top + PLOT_H / 2;
+
+const mapX = x => CX + (x / 100) * (PLOT_W / 2);
+const mapY = y => CY - (y / 100) * (PLOT_H / 2);
+
+const svg = document.getElementById("quadrantSvg");
+const NS = "http://www.w3.org/2000/svg";
+
+function el(tag, attrs = {}, parent = null) {
+  const node = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (parent) parent.appendChild(node);
+  return node;
+}
+
+let activeFilter = "all";
+let selectedId = null;
+
+function renderChart() {
+  svg.innerHTML = "";
+
+  // Defs for arrows & glow
+  const defs = el("defs", {}, svg);
+  const marker = el("marker", {
+    id: "arrow", viewBox: "0 0 10 10", refX: "8", refY: "5",
+    markerWidth: "6", markerHeight: "6", orient: "auto-start-reverse"
+  }, defs);
+  el("path", { d: "M 0 1 L 10 5 L 0 9 z", fill: "#334155" }, marker);
+
+  const dashedArrow = el("marker", {
+    id: "contrastArrow", viewBox: "0 0 10 10", refX: "8", refY: "5",
+    markerWidth: "5.5", markerHeight: "5.5", orient: "auto"
+  }, defs);
+  el("path", { d: "M 0 1 L 10 5 L 0 9 z", fill: "#D97706" }, dashedArrow);
+
+  // Outer white background for clean PNG export
+  el("rect", { x: 0, y: 0, width: W, height: H, fill: "#FFFFFF" }, svg);
+
+  // 4 Quadrant backgrounds
+  const halfW = PLOT_W / 2, halfH = PLOT_H / 2;
+  el("rect", { x: PAD.left, y: PAD.top, width: halfW, height: halfH, fill: QUADRANTS.Q1.bg }, svg);
+  el("rect", { x: CX, y: PAD.top, width: halfW, height: halfH, fill: QUADRANTS.Q2.bg }, svg);
+  el("rect", { x: PAD.left, y: CY, width: halfW, height: halfH, fill: QUADRANTS.Q3.bg }, svg);
+  el("rect", { x: CX, y: CY, width: halfW, height: halfH, fill: QUADRANTS.Q4.bg }, svg);
+
+  // Subtle grid lines
+  [-50, 50].forEach(v => {
+    el("line", { x1: mapX(v), y1: PAD.top, x2: mapX(v), y2: PAD.top + PLOT_H, stroke: "#E2E8F0", "stroke-dasharray": "3 4", "stroke-width": 1 }, svg);
+    el("line", { x1: PAD.left, y1: mapY(v), x2: PAD.left + PLOT_W, y2: mapY(v), stroke: "#E2E8F0", "stroke-dasharray": "3 4", "stroke-width": 1 }, svg);
+  });
+
+  // Quadrant Watermark Headers
+  const qHeaders = [
+    { x: PAD.left + 14, y: PAD.top + 22, anchor: "start", title: "Q1 军备竞赛区", desc: "最强刚需 · 负和强制 / 零和抢钱", color: QUADRANTS.Q1.color },
+    { x: PAD.left + PLOT_W - 14, y: PAD.top + 22, anchor: "end", title: "Q2 星辰大海区", desc: "最大天花板 · 增量价值创造", color: QUADRANTS.Q2.color },
+    { x: PAD.left + 14, y: PAD.top + PLOT_H - 26, anchor: "start", title: "Q3 合规底线区", desc: "成本中心 · 过及格线即卷性价比", color: QUADRANTS.Q3.color },
+    { x: PAD.left + PLOT_W - 14, y: PAD.top + PLOT_H - 26, anchor: "end", title: "Q4 效率外包区", desc: "当前 ARR 主力 · 利润归 CSP", color: QUADRANTS.Q4.color }
+  ];
+  qHeaders.forEach(h => {
+    const t1 = el("text", { x: h.x, y: h.y, "text-anchor": h.anchor, fill: h.color, "font-size": 13.5, "font-weight": 700, opacity: 0.9 }, svg);
+    t1.textContent = h.title;
+    const t2 = el("text", { x: h.x, y: h.y + 16, "text-anchor": h.anchor, fill: "#64748B", "font-size": 11 }, svg);
+    t2.textContent = h.desc;
+  });
+
+  // Plot Border
+  el("rect", { x: PAD.left, y: PAD.top, width: PLOT_W, height: PLOT_H, fill: "none", stroke: "#CBD5E1", "stroke-width": 1.2 }, svg);
+
+  // Main Axes with arrows
+  el("line", { x1: PAD.left - 8, y1: CY, x2: PAD.left + PLOT_W + 8, y2: CY, stroke: "#334155", "stroke-width": 1.6, "marker-start": "url(#arrow)", "marker-end": "url(#arrow)" }, svg);
+  el("line", { x1: CX, y1: PAD.top + PLOT_H + 8, x2: CX, y2: PAD.top - 8, stroke: "#334155", "stroke-width": 1.6, "marker-start": "url(#arrow)", "marker-end": "url(#arrow)" }, svg);
+
+  // Axis Titles
+  const topAxis = el("text", { x: CX, y: 22, "text-anchor": "middle", fill: "#0F172A", "font-size": 14, "font-weight": 700 }, svg);
+  topAxis.textContent = "▲ 竞争型任务（无上限 · 经济结果差数十倍 · 抢最贵前沿模型）";
+
+  const botAxis = el("text", { x: CX, y: H - 18, "text-anchor": "middle", fill: "#475569", "font-size": 13.5, "font-weight": 700 }, svg);
+  botAxis.textContent = "▼ 交差型任务（有清晰验收线 · 过线即价格敏感 · 长期赢家是 CSP）";
+
+  const leftAxis = el("text", { x: 20, y: CY, "text-anchor": "middle", fill: "#991B1B", "font-size": 12.5, "font-weight": 700, transform: `rotate(-90 20 ${CY})` }, svg);
+  leftAxis.textContent = "◀ 负和防损 / 零和博弈（不花就死 · 存量对抗）";
+
+  const rightAxis = el("text", { x: W - 16, y: CY, "text-anchor": "middle", fill: "#075985", "font-size": 12.5, "font-weight": 700, transform: `rotate(90 ${W - 16} ${CY})` }, svg);
+  rightAxis.textContent = "正和增量 / 价值创造（花了多赚 · ROI 驱动）▶";
+
+  // Contrast link between PR稿 (Q4) and 自媒体商业稿 (Q2)
+  const pr = TASKS.find(t => t.id === "pr_draft");
+  const biz = TASKS.find(t => t.id === "media_biz");
+  if (pr && biz) {
+    const showContrast = activeFilter === "all" || activeFilter === "unlocked";
+    const gContrast = el("g", { opacity: showContrast ? 0.85 : 0.12 }, svg);
+    el("line", {
+      x1: mapX(pr.x), y1: mapY(pr.y) - pr.r - 4,
+      x2: mapX(biz.x), y2: mapY(biz.y) + biz.r + 6,
+      stroke: "#D97706", "stroke-width": 1.4, "stroke-dasharray": "4 4",
+      "marker-end": "url(#contrastArrow)"
+    }, gContrast);
+    const midY = (mapY(pr.y) + mapY(biz.y)) / 2 + 18;
+    el("rect", { x: mapX(pr.x) - 52, y: midY - 11, width: 104, height: 18, rx: 4, fill: "#FFFBEB", stroke: "#F59E0B", "stroke-width": 0.8 }, gContrast);
+    const ct = el("text", { x: mapX(pr.x), y: midY + 2, "text-anchor": "middle", fill: "#B45309", "font-size": 10, "font-weight": 600 }, gContrast);
+    ct.textContent = "同工种 · 激励跃迁";
+  }
+
+  // Render Task Nodes
+  TASKS.forEach(t => {
+    const qInfo = QUADRANTS[t.q];
+    const cx = mapX(t.x);
+    const cy = mapY(t.y);
+    const matches = checkFilter(t, activeFilter);
+
+    const g = el("g", {
+      class: `task-node${matches ? "" : " dimmed"}${selectedId === t.id ? " selected" : ""}`,
+      "data-id": t.id
+    }, svg);
+
+    // Outer halo for unlocked (solid) nodes
+    if (t.unlocked) {
+      el("circle", {
+        class: "node-ring",
+        cx, cy, r: t.r + 4,
+        fill: qInfo.color, opacity: 0.14,
+        stroke: qInfo.color, "stroke-width": selectedId === t.id ? 2 : 0
+      }, g);
+      el("circle", {
+        cx, cy, r: t.r,
+        fill: qInfo.color, stroke: "#FFFFFF", "stroke-width": 1.8
+      }, g);
+    } else {
+      el("circle", {
+        class: "node-ring",
+        cx, cy, r: t.r + 3.5,
+        fill: "none", stroke: qInfo.color, "stroke-width": selectedId === t.id ? 2 : 0, opacity: 0.45
+      }, g);
+      el("circle", {
+        cx, cy, r: t.r,
+        fill: "#FFFFFF", stroke: qInfo.color, "stroke-width": 2.6, "stroke-dasharray": "4 2"
+      }, g);
+    }
+
+    // Star indicator inside or next to label
+    const labelText = (t.original ? "★ " : "") + t.name;
+    let lx = cx, ly = cy, anchor = "start";
+    if (t.labelPos === "right") { lx = cx + t.r + 7; ly = cy + 4; anchor = "start"; }
+    else if (t.labelPos === "left") { lx = cx - t.r - 7; ly = cy + 4; anchor = "end"; }
+    else if (t.labelPos === "top") { lx = cx; ly = cy - t.r - 8; anchor = "middle"; }
+    else { lx = cx; ly = cy + t.r + 15; anchor = "middle"; }
+
+    // White halo behind text for crisp readability
+    const textBg = el("text", {
+      x: lx, y: ly, "text-anchor": anchor,
+      class: "task-label",
+      stroke: "#FFFFFF", "stroke-width": 3.5, "stroke-linejoin": "round", opacity: 0.9
+    }, g);
+    textBg.textContent = labelText;
+
+    const textFg = el("text", { x: lx, y: ly, "text-anchor": anchor, class: "task-label" }, g);
+    textFg.textContent = labelText;
+
+    g.addEventListener("mouseenter", () => showDetail(t));
+    g.addEventListener("click", () => {
+      selectedId = t.id;
+      showDetail(t);
+      renderChart();
+    });
+  });
+}
+
+function checkFilter(t, filter) {
+  if (filter === "all") return true;
+  if (filter === "unlocked") return t.unlocked;
+  if (filter === "locked") return !t.unlocked;
+  if (filter === "competitive") return t.q === "Q1" || t.q === "Q2";
+  if (filter === "compliance") return t.q === "Q3" || t.q === "Q4";
+  if (["Q1","Q2","Q3","Q4"].includes(filter)) return t.q === filter;
+  return true;
+}
+
+function showDetail(t) {
+  const q = QUADRANTS[t.q];
+  const card = document.getElementById("detailCard");
+  card.innerHTML = `
+    <div class="badge-row">
+      <span class="badge" style="background:${q.soft}; color:${q.color};">${t.q} ${q.name}</span>
+      <span class="badge" style="background:${t.unlocked ? "#DCFCE7" : "#F3F4F6"}; color:${t.unlocked ? "#166534" : "#4B5563"};">
+        ${t.unlocked ? "● 在线闭环 · 已可解锁" : "○ 慢反馈/线下 · 待解锁"}
+      </span>
+      ${t.original ? `<span class="badge" style="background:#FEF3C7; color:#92400E;">★ 原文案例</span>` : ""}
+    </div>
+    <div class="detail-title">${t.name}</div>
+    <div style="font-size:12px; color:#64748B;">${q.sub}</div>
+
+    <div class="detail-section">
+      <div class="detail-label">激励机制与定价权</div>
+      <div class="detail-text">${t.incentive}</div>
+    </div>
+    <div class="detail-section">
+      <div class="detail-label">反馈闭环与落地节奏</div>
+      <div class="detail-text">${t.feedback}</div>
+    </div>
+    <div class="detail-section">
+      <div class="detail-label">长期受益环节 / 商业推论</div>
+      <div class="detail-text" style="font-weight:600; color:#0F172A;">${t.winner}</div>
+    </div>
+  `;
+}
+
+// Filter buttons
+document.querySelectorAll("[data-filter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    renderChart();
+  });
+});
+
+// Quadrant quick filter
+document.querySelectorAll("[data-qfilter]").forEach(item => {
+  item.addEventListener("click", () => {
+    const q = item.dataset.qfilter;
+    activeFilter = (activeFilter === q) ? "all" : q;
+    document.querySelectorAll("[data-filter]").forEach(b => {
+      b.classList.toggle("active", b.dataset.filter === activeFilter);
+    });
+    renderChart();
+  });
+});
+
+// Export High-Res PNG
+document.getElementById("exportPngBtn").addEventListener("click", () => {
+  const serializer = new XMLSerializer();
+  const svgStr = serializer.serializeToString(svg);
+  const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const img = new Image();
+  img.onload = () => {
+    const scale = 2;
+    const canvas = document.createElement("canvas");
+    canvas.width = W * scale;
+    canvas.height = H * scale;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, W, H);
+    ctx.drawImage(img, 0, 0, W, H);
+    URL.revokeObjectURL(url);
+    const a = document.createElement("a");
+    a.download = "AI任务四象限分类框架.png";
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+  };
+  img.src = url;
+});
+
+// Initial render
+renderChart();
+showDetail(TASKS[0]);
+</script>
+</body>
+</html>

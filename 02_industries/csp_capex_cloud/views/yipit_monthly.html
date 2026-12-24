@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yipit CSP 月度跟踪</title>
+<style>
+:root{
+  --bg:#f8f9fa;--card:#fff;--border:#e9ecef;--text:#212529;--text2:#6c757d;
+  --accent:#ea580c;--accent2:#fed7aa;--accent-bg:#fff7ed;
+  --up:#16a34a;--dn:#dc2626;--warn:#d97706;
+  --up-bg:#f0fdf4;--dn-bg:#fef2f2;--warn-bg:#fffbeb;
+  --aws:#d97706;--azure:#2563eb;--gcp:#16a34a;
+  --sh:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.55}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.hdr{background:var(--card);border-bottom:1px solid var(--border);padding:18px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:var(--sh)}
+.hdr-l{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hdr-title{font-size:22px;font-weight:800;letter-spacing:-.3px}
+.hdr-sub{font-size:12px;color:var(--text2)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700}
+.b-orange{background:var(--accent-bg);color:var(--accent);border:1px solid var(--accent2)}
+.b-blue{background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd}
+.hdr-meta{font-size:11px;color:var(--text2);text-align:right;line-height:1.7}
+.hdr-back{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border:1px solid var(--accent2);border-radius:8px;background:var(--accent-bg);color:var(--accent);font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;transition:all .15s}
+.hdr-back:hover{background:var(--accent);color:#fff;text-decoration:none}
+
+.wrap{max-width:1320px;margin:0 auto;padding:20px 32px 40px}
+
+.sec{margin-bottom:24px;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:var(--sh);overflow:hidden}
+.sec-hd{padding:12px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;cursor:pointer;background:#fafbfc}
+.sec-hd:hover{background:#f1f3f5}
+.sec-ttl{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.sec-ttl .icon{font-size:16px}
+.sec-arrow{font-size:12px;color:var(--text2);transition:transform .2s}
+.sec-hd.collapsed .sec-arrow{transform:rotate(-90deg)}
+.sec-body{padding:18px}
+.sec-body.collapsed{display:none}
+
+.ctable{width:100%;border-collapse:collapse;font-size:12.5px}
+.ctable th{background:#f1f3f5;padding:8px 10px;text-align:left;font-weight:700;border-bottom:2px solid var(--border);font-size:12px;color:var(--text2);white-space:nowrap}
+.ctable td{padding:7px 10px;border-bottom:1px solid #f1f3f5;vertical-align:top}
+.ctable tr:hover{background:#fafbfc}
+.ctable .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:700;background:var(--accent-bg);color:var(--accent);border:1px solid var(--accent2);white-space:nowrap}
+.tag-up{background:var(--up-bg);color:var(--up);border-color:#86efac}
+.tag-warn{background:var(--warn-bg);color:var(--warn);border-color:#fcd34d}
+.tag-gray{background:#f1f5f9;color:var(--text2);border-color:#cbd5e1}
+.tag-blue{background:#eff6ff;color:#1d4ed8;border-color:#93c5fd}
+.tag-aws{background:#fffbeb;color:var(--aws);border-color:#fcd34d}
+.tag-azure{background:#eff6ff;color:var(--azure);border-color:#93c5fd}
+.tag-gcp{background:#f0fdf4;color:var(--gcp);border-color:#86efac}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.kpi{padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:#fafbfc}
+.kpi-name{font-size:12px;font-weight:800;margin-bottom:6px}
+.kpi-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+.kpi-lbl{font-size:11px;color:var(--text2)}
+.kpi-val{font-size:18px;font-weight:800}
+.kpi-sub{font-size:11px;color:var(--text2);margin-top:4px}
+
+.chart-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.chart-box{border:1px solid var(--border);border-radius:8px;padding:10px;background:#fafbfc}
+.chart-title{font-size:12px;font-weight:700;color:var(--text2);margin-bottom:4px}
+.legend{display:flex;gap:14px;font-size:11px;margin-top:4px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+
+.note-card{border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:#fafbfc}
+.note-card:last-child{margin-bottom:0}
+.note-title{font-size:12.5px;font-weight:800;margin-bottom:5px;display:flex;align-items:center;gap:8px}
+.note-body{font-size:12.5px;line-height:1.7;color:var(--text)}
+
+.foot{text-align:center;font-size:11px;color:var(--text2);padding:14px;margin-top:20px}
+
+@media (max-width:900px){
+  .kpi-grid,.chart-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-l">
+    <a class="hdr-back" href="../../../工作站.html">← 总看板</a>
+    <div>
+      <div class="hdr-title">📊 Yipit CSP 月度跟踪</div>
+      <div class="hdr-sub">AWS / Azure / GCP 云收入与AI生态月度数据 · 数据库板块</div>
+    </div>
+    <span class="badge b-orange">数据库</span>
+    <span class="badge b-blue">月度更新</span>
+  </div>
+  <div class="hdr-meta">
+    数据期：2026-05（首次建档）<br>
+    来源：<a href="javascript:void(0)" title="原始底表、Markdown底稿与PDF仅在本地私有工作站保留" style="opacity:.65;cursor:not-allowed">数据库索引</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ====== 模块1：核心KPI ====== -->
+<section class="sec">
+  <div class="sec-hd" onclick="toggleSec(this)">
+    <div class="sec-ttl"><span class="icon">📌</span>核心KPI（最新月：2026-05）</div>
+    <span class="sec-arrow">▼</span>
+  </div>
+  <div class="sec-body">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-name" style="color:var(--aws)">AWS</div>
+        <div class="kpi-row"><span class="kpi-lbl">月收入</span><span class="kpi-val">$14.29B</span></div>
+        <div class="kpi-row"><span class="kpi-lbl">Y/Y 增速</span><span class="kpi-val" style="color:var(--up)">36.8%</span></div>
+        <div class="kpi-sub">T28D Y/Y 39.5% · AI产品收入贡献 5.4%（4月4.3%）</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-name" style="color:var(--azure)">Azure</div>
+        <div class="kpi-row"><span class="kpi-lbl">月收入</span><span class="kpi-val">$10.17B</span></div>
+        <div class="kpi-row"><span class="kpi-lbl">Y/Y 增速</span><span class="kpi-val" style="color:var(--up)">39.3%</span></div>
+        <div class="kpi-sub">T28D Y/Y 40.1% · AI产品收入贡献 6.0%（4月4.5%）</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-name" style="color:var(--gcp)">Google Cloud</div>
+        <div class="kpi-row"><span class="kpi-lbl">月收入</span><span class="kpi-val">$7.74B</span></div>
+        <div class="kpi-row"><span class="kpi-lbl">Y/Y 增速</span><span class="kpi-val" style="color:var(--up)">68.4%</span></div>
+        <div class="kpi-sub">T28D Y/Y 68.4% · AI产品收入贡献 12.7%（4月12.1%）</div>
+      </div>
+    </div>
+    <div style="font-size:11.5px;color:var(--text2)">三家云厂商月度Y/Y增速与AI产品收入贡献占比均环比提升，AI驱动的云收入加速趋势在5月数据中延续。</div>
+  </div>
+</section>
+
+<!-- ====== 模块2：月度趋势图 ====== -->
+<section class="sec">
+  <div class="sec-hd" onclick="toggleSec(this)">
+    <div class="sec-ttl"><span class="icon">📈</span>月度趋势（按月追加，当前3个月）</div>
+    <span class="sec-arrow">▼</span>
+  </div>
+  <div class="sec-body">
+    <div class="chart-grid">
+      <div class="chart-box">
+        <div class="chart-title">云收入 Y/Y 增速（%）</div>
+        <svg id="chart-yoy" viewBox="0 0 480 220" style="width:100%;height:auto"></svg>
+        <div class="legend">
+          <span><i style="background:var(--aws)"></i>AWS</span>
+          <span><i style="background:var(--azure)"></i>Azure</span>
+          <span><i style="background:var(--gcp)"></i>Google Cloud</span>
+        </div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">AI产品收入贡献占比（%）</div>
+        <svg id="chart-ai" viewBox="0 0 480 220" style="width:100%;height:auto"></svg>
+        <div class="legend">
+          <span><i style="background:var(--aws)"></i>AWS</span>
+          <span><i style="background:var(--azure)"></i>Azure</span>
+          <span><i style="background:var(--gcp)"></i>Google Cloud</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:8px;font-size:11px;color:var(--text2)">数据来源：Yipit Data CSP月度跟踪报告。每月更新时在下方 <code>monthlyData</code> 追加一条记录即可自动延伸图表。</div>
+  </div>
+</section>
+
+<!-- ====== 模块3：季度跟踪 - 实际 vs 一致预期 ====== -->
+<section class="sec">
+  <div class="sec-hd" onclick="toggleSec(this)">
+    <div class="sec-ttl"><span class="icon">🎯</span>季度跟踪：实际 vs 一致预期</div>
+    <span class="sec-arrow">▼</span>
+  </div>
+  <div class="sec-body">
+    <table class="ctable">
+      <thead><tr><th>云厂商</th><th>指标</th><th class="num">4Q25A</th><th class="num">1Q26A</th><th class="num">2Q26E(QTD)</th><th class="num">VA一致预期 2Q26</th><th>指引 2Q26</th></tr></thead>
+      <tbody>
+        <tr style="border-left:3px solid var(--aws)">
+          <td rowspan="2"><strong style="color:var(--aws)">AWS</strong></td>
+          <td>云收入 ($B)</td><td class="num">35.58</td><td class="num">37.59</td><td class="num">29.90</td><td class="num">40.42</td><td>—</td>
+        </tr>
+        <tr style="border-left:3px solid var(--aws)">
+          <td>Y/Y 增速</td><td class="num">23.6%</td><td class="num">28.4%</td><td class="num">36.2%</td><td class="num"><span class="tag tag-up">30.9%</span></td><td>—</td>
+        </tr>
+        <tr style="border-left:3px solid var(--azure)">
+          <td rowspan="2"><strong style="color:var(--azure)">Azure</strong></td>
+          <td>云收入 ($B)</td><td class="num">24.93</td><td class="num">26.99</td><td class="num">19.85</td><td class="num">30.29</td><td>—</td>
+        </tr>
+        <tr style="border-left:3px solid var(--azure)">
+          <td>Y/Y 增速</td><td class="num">39.0%</td><td class="num">40.0%</td><td class="num">39.1%</td><td class="num"><span class="tag tag-up">39.9%</span></td><td>~39-40%</td>
+        </tr>
+        <tr style="border-left:3px solid var(--gcp)">
+          <td rowspan="2"><strong style="color:var(--gcp)">Google Cloud</strong></td>
+          <td>云收入 ($B)</td><td class="num">17.66</td><td class="num">20.03</td><td class="num">15.09</td><td class="num">22.38</td><td>—</td>
+        </tr>
+        <tr style="border-left:3px solid var(--gcp)">
+          <td>Y/Y 增速</td><td class="num">47.8%</td><td class="num">63.4%</td><td class="num">66.0%</td><td class="num"><span class="tag tag-up">64.2%</span></td><td>—</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:8px;font-size:11px;color:var(--text2)">2Q26E(QTD) 为截至5月的两个月观测数据外推估计，尚未到季末，与一致预期存在口径差异；Azure 2Q26 增速预期(39.1%)与管理层指引(~39-40%)及VA一致预期(39.9%)基本一致。</div>
+  </div>
+</section>
+
+<!-- ====== 模块4：AI生态趋势观察 ====== -->
+<section class="sec">
+  <div class="sec-hd" onclick="toggleSec(this)">
+    <div class="sec-ttl"><span class="icon">🧭</span>AI生态趋势观察（2026-05）</div>
+    <span class="sec-arrow">▼</span>
+  </div>
+  <div class="sec-body">
+    <div class="note-card">
+      <div class="note-title">Exhibit 2B · 三大CSP AI模型每日观测spend</div>
+      <div class="note-body">AWS Bedrock / Azure Foundry+OpenAI / GCP Vertex 的每日观测spend自2025年下半年起加速攀升，AWS per-day spend 从年初约 $2M 升至5月约 $4M，约5个月翻倍；三者Y/Y增速虽较2024年初的超高基数大幅回落，但绝对金额持续创新高。</div>
+    </div>
+    <div class="note-card">
+      <div class="note-title">Exhibit 2H · AWS Bedrock tokens 构成</div>
+      <div class="note-body">5月总token量约2万亿，median tokens（LHS）从2025年12月约1bn升至5月约7bn，约7倍增长。结构上 <strong>Claude（Opus + Other/Sonnet/Haiku）合计占比最大</strong>，是Bedrock token消耗的主导模型族。</div>
+    </div>
+    <div class="note-card">
+      <div class="note-title">$100k+ ARR 观测面板客户数</div>
+      <div class="note-body"><strong>Claude 5月达约99家，已反超 OpenAI（约54家）</strong>，年初以来增速明显更快；Gemini稳步上升至约30家，其余厂商仍为低个位数到十余家。这是企业级客户份额的重要变化信号。</div>
+    </div>
+    <div class="note-card">
+      <div class="note-title">Cloud API Token 分层份额</div>
+      <div class="note-body">Frontier模型（Opus/Sonnet/GPT/Gemini）的token份额从2024年约50-60%降至2026年约25-30%，份额持续向低成本/mini系列模型迁移；中国模型提供商（DeepSeek/MiniMax/Moonshot/Qwen/Z.ai）份额维持在约0.1%量级且波动较大。</div>
+    </div>
+    <div style="margin-top:8px;font-size:11px;color:var(--text2)">以上为图表数据的定性观察，未做精确取值；如有原始数据文件可补充进 <code>monthlyData</code> 做精确化跟踪。</div>
+  </div>
+</section>
+
+<!-- ====== 模块5：数据更新日志 ====== -->
+<section class="sec">
+  <div class="sec-hd" onclick="toggleSec(this)">
+    <div class="sec-ttl"><span class="icon">🗂️</span>数据更新日志</div>
+    <span class="sec-arrow">▼</span>
+  </div>
+  <div class="sec-body">
+    <table class="ctable">
+      <thead><tr><th style="width:110px">更新日期</th><th style="width:100px">数据期</th><th>来源</th><th>备注</th></tr></thead>
+      <tbody id="changelog-body">
+        <tr><td>2026-06-15</td><td>2026-03~05</td><td>Yipit Data CSP月度跟踪报告（5月）</td><td>首次建档：云收入/增速/AI收入贡献月度数据表 + 季度对比 + AI生态趋势5图定性观察</td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:8px;font-size:11px;color:var(--text2)">每次收到新一期数据时，在 <code>monthlyData</code> / <code>quarterlyData</code> 追加记录，并在此处追加一行更新日志。</div>
+  </div>
+</section>
+
+</div>
+
+<div class="foot">
+  Yipit CSP 月度跟踪 · 数据库板块 · <a href="javascript:void(0)" title="原始底表、Markdown底稿与PDF仅在本地私有工作站保留" style="opacity:.65;cursor:not-allowed">数据库索引</a> · <a href="../../../工作站.html">← 总看板</a>
+</div>
+
+<script>
+function toggleSec(el){
+  el.classList.toggle('collapsed');
+  el.parentElement.querySelector('.sec-body').classList.toggle('collapsed');
+}
+
+// ====== 月度数据：每月在此追加一条记录即可自动延伸图表 ======
+const monthlyData = [
+  { month: '2026-03', aws: { yoy: 30.9, ai: 3.4 }, azure: { yoy: 41.1, ai: 3.9 }, gcp: { yoy: 66.0, ai: 10.2 } },
+  { month: '2026-04', aws: { yoy: 33.3, ai: 4.3 }, azure: { yoy: 38.8, ai: 4.5 }, gcp: { yoy: 63.5, ai: 12.1 } },
+  { month: '2026-05', aws: { yoy: 36.8, ai: 5.4 }, azure: { yoy: 39.3, ai: 6.0 }, gcp: { yoy: 68.4, ai: 12.7 } },
+];
+
+const COLORS = { aws: '#d97706', azure: '#2563eb', gcp: '#16a34a' };
+
+function renderLineChart(svgId, series, labels, suffix) {
+  const svg = document.getElementById(svgId);
+  const W = 480, H = 220, padL = 36, padR = 12, padT = 16, padB = 24;
+  const innerW = W - padL - padR, innerH = H - padT - padB;
+  const n = labels.length;
+  const allVals = series.flatMap(s => s.data);
+  let min = Math.min(...allVals), max = Math.max(...allVals);
+  const pad = (max - min) * 0.15 || 1;
+  min -= pad; max += pad;
+  const x = i => padL + (n === 1 ? innerW / 2 : (i / (n - 1)) * innerW);
+  const y = v => padT + innerH - ((v - min) / (max - min)) * innerH;
+
+  let svgHtml = '';
+  const ticks = 4;
+  for (let t = 0; t <= ticks; t++) {
+    const v = min + (max - min) * t / ticks;
+    const yy = y(v);
+    svgHtml += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="#e9ecef" stroke-width="1"/>`;
+    svgHtml += `<text x="${padL - 6}" y="${yy + 3}" font-size="9" fill="#6c757d" text-anchor="end">${v.toFixed(0)}${suffix}</text>`;
+  }
+  labels.forEach((l, i) => {
+    svgHtml += `<text x="${x(i)}" y="${H - 6}" font-size="9" fill="#6c757d" text-anchor="middle">${l}</text>`;
+  });
+  series.forEach(s => {
+    const pts = s.data.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+    svgHtml += `<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2.5"/>`;
+    s.data.forEach((v, i) => {
+      svgHtml += `<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="${s.color}"/>`;
+      svgHtml += `<text x="${x(i)}" y="${y(v) - 8}" font-size="9" fill="${s.color}" text-anchor="middle" font-weight="700">${v.toFixed(1)}${suffix}</text>`;
+    });
+  });
+  svg.innerHTML = svgHtml;
+}
+
+const labels = monthlyData.map(d => d.month.slice(2).replace('-', '/'));
+renderLineChart('chart-yoy', [
+  { color: COLORS.aws, data: monthlyData.map(d => d.aws.yoy) },
+  { color: COLORS.azure, data: monthlyData.map(d => d.azure.yoy) },
+  { color: COLORS.gcp, data: monthlyData.map(d => d.gcp.yoy) },
+], labels, '%');
+
+renderLineChart('chart-ai', [
+  { color: COLORS.aws, data: monthlyData.map(d => d.aws.ai) },
+  { color: COLORS.azure, data: monthlyData.map(d => d.azure.ai) },
+  { color: COLORS.gcp, data: monthlyData.map(d => d.gcp.ai) },
+], labels, '%');
+</script>
+
+</body>
+</html>

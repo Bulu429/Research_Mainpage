@@ -1,0 +1,15 @@
+{
+  "id": "TSM_台积电",
+  "code": "TSM",
+  "ticker": "TSM",
+  "name": "台积电",
+  "market": "Overseas",
+  "sector": "晶圆代工与CoWoS",
+  "industry_board": "/02_industries/advanced_packaging_cowos/board.html",
+  "has_custom_board": true,
+  "has_profile": false,
+  "folder_path": "03_companies/Overseas/TSM_台积电",
+  "financials": null,
+  "claims": [],
+  "public_mode": true
+}

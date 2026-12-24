@@ -1,0 +1,15 @@
+{
+  "id": "GOOGL_谷歌",
+  "code": "GOOGL",
+  "ticker": "GOOGL",
+  "name": "谷歌",
+  "market": "Overseas",
+  "sector": "云与AI巨头",
+  "industry_board": "/02_industries/csp_capex_cloud/board.html",
+  "has_custom_board": true,
+  "has_profile": true,
+  "folder_path": "03_companies/Overseas/GOOGL_谷歌",
+  "financials": null,
+  "claims": [],
+  "public_mode": true
+}

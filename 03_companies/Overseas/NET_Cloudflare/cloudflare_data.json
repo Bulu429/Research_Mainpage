@@ -1,0 +1,276 @@
+{
+  "updated": "2026-10-14",
+  "financial_asof": "2026-06-30",
+  "guidance_version": "2026-08-06",
+  "business": [
+    [
+      "应用安全与性能",
+      "WAF、DDoS防护、Bot控制、CDN和API保护",
+      "保护和加速对外网站、应用与API，减少攻击和访问延迟。",
+      "研究归纳：免费层导入、自助套餐及企业服务；升级与跨售带来收入。网络流量增加不必然等于新增付费。",
+      "architecture"
+    ],
+    [
+      "Cloudflare One · 企业网络与SASE",
+      "Zero Trust访问、Secure Web Gateway、网络连接及策略控制",
+      "连接员工、设备、分支和企业应用，在统一网络上实施安全策略。",
+      "研究归纳：企业采用、续费和扩购；需跟踪付费部署及合同兑现，不能以免费注册数替代企业客户。",
+      "architecture"
+    ],
+    [
+      "开发者平台",
+      "Workers及其应用运行环境",
+      "让开发者部署并运行应用逻辑；与网络、安全服务协同。",
+      "Workers计费文档按请求与CPU时间等计量，并有免费/付费层。使用量转收入要扣除免费额度及折扣。",
+      "workers"
+    ],
+    [
+      "AI / Agent基础设施与经济层",
+      "Workers AI、Sandboxes、AI Gateway、内容计费工具",
+      "承接推理、Agent执行、模型访问及机器内容交易；各产品职责和收费不同。",
+      "Workers AI按模型计量；Sandbox执行与模型推理分开。Pay Per Use和Monetization Gateway仍按公告标beta，独立贡献待补。",
+      "ai"
+    ]
+  ],
+  "events": [
+    [
+      "2026-09-30",
+      "economy",
+      "Pay Per Use",
+      "beta",
+      "出版商选择买方报价；买方报告内容使用；Cloudflare聚合计费与付款。",
+      "内容支付给出版商的金额，不等于Cloudflare净收入；规模、收费率及留存待补。",
+      "use"
+    ],
+    [
+      "2026-09-30",
+      "economy",
+      "Monetization Gateway",
+      "beta",
+      "让资源提供者通过HTTP 402与x402向Agent按请求收费。",
+      "卖方资源收费与NET平台收费须分开；未披露交易规模和独立收入。",
+      "gateway"
+    ],
+    [
+      "2026-09-29",
+      "security",
+      "AI时代应用安全框架",
+      "框架发布 / 部分early access",
+      "连接风险发现、Agent访问治理、运行时保护及响应学习。",
+      "不是所有组件同日GA；安全效果为公司主张；付费转化与增量ACV待补。",
+      "security"
+    ],
+    [
+      "2026-09-02",
+      "runtime",
+      "Cursor Cloud Agents × Sandboxes",
+      "合作与产品支持公告",
+      "Agent工具操作可在客户Cloudflare账户内执行；Cursor仍负责模型推理、计划与编排。",
+      "不是Cloudflare接管全部推理；合作金额、最低采购额和独立收入未披露。",
+      "cursor"
+    ],
+    [
+      "2026-08-06",
+      "financial",
+      "Q2财报与指引",
+      "实际披露 / 前瞻指引",
+      "收入与cRPO增长；公司上调全年收入指引区间，详见财务表。",
+      "增长是集团口径，不能全部归因AI；公司指引不是一致预期。",
+      "q2"
+    ],
+    [
+      "2026-05-07",
+      "financial",
+      "AI-first运营模型调整",
+      "历史计划披露",
+      "当时预计减员约1,100人、重组费用140–150百万USD，多数预计Q2发生。",
+      "Q2实际重组及其他费用为150.693百万USD；计划目标不是已经实现的效率提升。",
+      "q1"
+    ]
+  ],
+  "metrics": [
+    [
+      "营收（百万USD）",
+      "512.3",
+      "639.8",
+      "696.1",
+      "Q2同比+36%；环比约+8.8%（按披露四舍五入值推算）"
+    ],
+    [
+      "cRPO同比增速",
+      "待补",
+      "34%",
+      "35%",
+      "未来12个月履约相关指标；不是当期收入或已收现金"
+    ],
+    [
+      "GAAP毛利率",
+      "74.9%",
+      "71.2%",
+      "71.8%",
+      "同比−3.1个百分点；较Q1+0.6个百分点"
+    ],
+    [
+      "GAAP经营利润（百万USD）",
+      "−67.3",
+      "−62.0",
+      "−205.7",
+      "Q2含150.693百万USD重组及其他费用"
+    ],
+    [
+      "non-GAAP经营利润（百万USD）",
+      "72.3",
+      "73.1",
+      "96.1",
+      "Q2利润率13.8%；不代表GAAP盈利"
+    ],
+    [
+      "经营现金流（百万USD）",
+      "99.8",
+      "158.3",
+      "117.6",
+      "季度现金收取与支出存在时点差异"
+    ],
+    [
+      "公司定义FCF（百万USD）",
+      "33.3",
+      "84.1",
+      "56.4",
+      "Q2 FCF率8%，Q1为13%；不能只看同比改善"
+    ]
+  ],
+  "sources": [
+    [
+      "api2pdf",
+      "2026-09-25",
+      "API2PDF自己的x402上线说明",
+      "https://www.api2pdf.com/Api2Pdf-Now-Accepts-x402-Payments-AI-Agents-Can-Generate-PDFs-Without-an-Account",
+      "官方客户说明：通过Cloudflare Monetization Gateway按请求付款，无需账户/API key；v2接口支持"
+    ],
+    [
+      "machine",
+      "2026-09-30文档版本",
+      "AI Gateway机器支付文档",
+      "https://developers.cloudflare.com/ai-gateway/features/machine-payments/",
+      "beta；美国账户条件、支持模型、402授权上限及按实际请求成本结算"
+    ],
+    [
+      "q2",
+      "2026-08-06",
+      "Q2 2026财报",
+      "https://www.cloudflare.net/news/news-details/2026/Cloudflare-Announces-Second-Quarter-2026-Financial-Results/default.aspx",
+      "Financial Highlights / Outlook / GAAP reconciliation：收入、cRPO、毛利、利润、FCF、重组费用与公司指引"
+    ],
+    [
+      "q1",
+      "2026-05-07",
+      "Q1 2026财报",
+      "https://www.cloudflare.net/files/doc_financials/2026/q1/Q1-26-Exhibit-99-1.pdf",
+      "印刷pp.1–2：Q1实际、Q2原指引、全年原指引、AI-first重组计划"
+    ],
+    [
+      "architecture",
+      "2026-10-14核验",
+      "Cloudflare参考架构",
+      "https://developers.cloudflare.com/reference-architecture/architectures/sase/",
+      "SASE / Cloudflare One / 应用安全与性能；产品功能分类，不是收入分部"
+    ],
+    [
+      "workers",
+      "2026-10-14核验",
+      "Workers官方计费文档",
+      "https://developers.cloudflare.com/workers/platform/pricing/",
+      "Requests / CPU time / free及paid层；说明计费逻辑，不外推集团收入"
+    ],
+    [
+      "ai",
+      "2026-10-14核验",
+      "Workers AI官方计费文档",
+      "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "不同模型tokens、neurons等计量与价格；具体价格以动态官方页为准"
+    ],
+    [
+      "cursor",
+      "2026-09-02",
+      "Cursor Cloud Agents与Sandboxes",
+      "https://www.cloudflare.net/news/news-details/2026/Cloudflare-Expands-Support-for-AI-Coding-Agents-with-Cursor-Cloud-Agents-on-Cloudflare-Sandboxes/default.aspx",
+      "正文：客户Cloudflare账户内隔离执行；Cursor仍负责agent loop；未披露合作金额"
+    ],
+    [
+      "security",
+      "2026-09-29",
+      "AI时代自适应应用安全",
+      "https://blog.cloudflare.com/ai-era-framework/",
+      "四阶段框架；部分功能为early access，产品效果为公司主张；本页不复述未经独立核实的攻击事件"
+    ],
+    [
+      "use",
+      "2026-09-30",
+      "Pay Per Use",
+      "https://blog.cloudflare.com/pay-per-use/",
+      "beta；按内容使用付费、买方自报、Cloudflare结算；未据此确认抽成/净收入"
+    ],
+    [
+      "gateway",
+      "2026-09-30",
+      "Monetization Gateway",
+      "https://blog.cloudflare.com/monetization-gateway-beta/",
+      "beta；HTTP 402/x402与按资源请求收费；发布不等于规模商业化"
+    ],
+    [
+      "recap",
+      "2026-10-05",
+      "Birthday Week官方回顾",
+      "https://blog.cloudflare.com/birthday-week-2026-wrap-up/",
+      "产品周汇总及各单篇原文入口；不将汇总重复计为新订单或新收入"
+    ]
+  ],
+  "payment_cases": [
+    {
+      "name": "Stocktwits",
+      "kind": "卖数据",
+      "task": "投研Agent想看NET的市场情绪",
+      "request": "查询股票情绪、讨论量等信号",
+      "provider": "Stocktwits 数据API",
+      "result": "返回本次购买的市场信号",
+      "receiver": "Stocktwits",
+      "money": "Agent按数据请求付费 → Stocktwits取得数据服务收入",
+      "role": "Cloudflare把收费规则放在数据接口前，协助验证与结算。",
+      "limit": "Cloudflare具体收费/抽成、实际交易量与净收入未披露。",
+      "refs": [
+        "gateway"
+      ]
+    },
+    {
+      "name": "API2PDF",
+      "kind": "卖工具",
+      "task": "Agent写完报告，需要生成PDF",
+      "request": "提交待转换的HTML或文档",
+      "provider": "API2PDF 转换服务",
+      "result": "返回生成文件的下载链接",
+      "receiver": "API2PDF",
+      "money": "Agent授权最高金额 → 按实际消耗结算给API2PDF",
+      "role": "Cloudflare Monetization Gateway接入付款流程；API2PDF完成转换。",
+      "limit": "客户官方确认已上线；转换费不等于Cloudflare收入，平台收费待补。",
+      "refs": [
+        "api2pdf",
+        "gateway"
+      ]
+    },
+    {
+      "name": "Cloudflare AI Gateway",
+      "kind": "卖推理入口",
+      "task": "Agent需要调用一次模型完成推理",
+      "request": "向支持的模型发送推理请求",
+      "provider": "Cloudflare AI Gateway",
+      "result": "返回模型推理结果",
+      "receiver": "Cloudflare平台",
+      "money": "客户钱包授权最高金额 → 平台按本次实际推理费用结算",
+      "role": "Cloudflare直接提供模型访问与结算入口；需要符合账户和地区条件。",
+      "limit": "当前限符合条件的美国客户及部分模型；平台收款不等于毛利，独立贡献未披露。",
+      "refs": [
+        "machine"
+      ]
+    }
+  ]
+}

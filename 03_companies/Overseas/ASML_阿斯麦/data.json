@@ -1,0 +1,15 @@
+{
+  "id": "ASML_阿斯麦",
+  "code": "ASML",
+  "ticker": "ASML",
+  "name": "阿斯麦",
+  "market": "Overseas",
+  "sector": "半导体设备",
+  "industry_board": "/02_industries/semi_equipment/board.html",
+  "has_custom_board": true,
+  "has_profile": false,
+  "folder_path": "03_companies/Overseas/ASML_阿斯麦",
+  "financials": null,
+  "claims": [],
+  "public_mode": true
+}

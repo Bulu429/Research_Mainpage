@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI 应用 · 行业基本面研究看板</title>
+<style>
+:root {
+  --bg: #f4f6f1;
+  --paper: #ffffff;
+  --ink: #1d292c;
+  --muted: #667477;
+  --line: #dce2d8;
+  --deep: #23483f;
+  --green: #247052;
+  --blue: #2d6386;
+  --gold: #9a6a1d;
+  --red: #9b3d34;
+  --purple: #6a4f8f;
+  --soft-green: #e7f1ea;
+  --soft-blue: #e7f0f5;
+  --soft-gold: #f3ead7;
+  --soft-red: #fbefed;
+  --q1-bg: #fff5f5; --q1-accent: #b91c1c; --q1-soft: #fee2e2;
+  --q2-bg: #fffbeb; --q2-accent: #b45309; --q2-soft: #fef3c7;
+  --q3-bg: #f8fafc; --q3-accent: #475569; --q3-soft: #e2e8f0;
+  --q4-bg: #f0f9ff; --q4-accent: #0369a1; --q4-soft: #e0f2fe;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+a { color: var(--green); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 20px 22px 48px; }
+
+/* Hero */
+.hero {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--green);
+  letter-spacing: 0.06em;
+}
+.hero h1 {
+  margin: 4px 0 8px;
+  font-size: clamp(22px, 2.6vw, 30px);
+  color: var(--deep);
+  line-height: 1.2;
+}
+.hero-sub {
+  margin: 0;
+  color: var(--muted);
+  max-width: 860px;
+  font-size: 13.5px;
+}
+.meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #f8faf8;
+  font-size: 12px;
+  color: var(--muted);
+}
+.pill strong { color: var(--ink); }
+.pill.warn { background: var(--soft-gold); border-color: #dbc08b; color: var(--gold); font-weight: 700; }
+
+.chain-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-size: 12px;
+  align-items: center;
+}
+.chain-links span { color: var(--muted); font-weight: 700; }
+.chain-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--soft-green);
+  color: var(--deep);
+  font-weight: 700;
+  border: 1px solid #c6dacb;
+}
+.chain-btn:hover { background: #dcebe0; text-decoration: none; }
+
+/* KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.kpi-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  border-top: 3px solid var(--green);
+}
+.kpi-card.q1 { border-top-color: var(--q1-accent); }
+.kpi-card.q2 { border-top-color: var(--q2-accent); }
+.kpi-card.q4 { border-top-color: var(--q4-accent); }
+.kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+.kpi-val { font-size: 22px; font-weight: 800; color: var(--ink); margin: 4px 0; }
+.kpi-note { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+/* Section Tabs */
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.tab-btn {
+  padding: 8px 15px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tab-btn:hover { border-color: #b5c3b7; color: var(--ink); }
+.tab-btn.active { background: var(--deep); color: #fff; border-color: var(--deep); }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Generic Card */
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.card h2 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--deep);
+}
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--ink);
+}
+.subnote { font-size: 12.5px; color: var(--muted); }
+
+/* Quadrant Layout */
+.q-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 16px;
+  align-items: start;
+}
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.fbtn {
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fbtn:hover { background: #f4f7f5; }
+.fbtn.active { background: var(--deep); color: #fff; border-color: var(--deep); }
+.fbtn.export { background: var(--green); color: #fff; border-color: var(--green); }
+
+.legend-bar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 0 10px;
+  border-bottom: 1px solid #eef2ee;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.legend-bar strong { color: var(--ink); }
+.dot-solid {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--q1-accent); box-shadow: 0 0 0 3px rgba(185,28,28,0.16);
+  display: inline-block; vertical-align: middle; margin-right: 4px;
+}
+.dot-hollow {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #fff; border: 2px dashed var(--q2-accent);
+  display: inline-block; vertical-align: middle; margin-right: 4px;
+}
+
+.svg-wrap { width: 100%; overflow-x: auto; }
+svg#quadrantSvg { width: 100%; min-width: 680px; height: auto; display: block; user-select: none; }
+.task-node { cursor: pointer; transition: opacity 0.16s ease; }
+.task-node.dimmed { opacity: 0.13; pointer-events: none; }
+.task-node:hover .node-ring,
+.task-node.selected .node-ring { stroke-width: 2.8; opacity: 0.9; }
+.task-label { font-size: 12px; font-weight: 600; fill: #1d292c; pointer-events: none; }
+
+.detail-box {
+  background: #fbfcfa;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px;
+}
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-right: 4px;
+  margin-bottom: 6px;
+}
+.detail-title { font-size: 17px; font-weight: 800; color: var(--ink); margin: 2px 0; }
+.detail-sec { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.detail-sec-lbl { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-bottom: 3px; }
+.detail-sec-txt { font-size: 13px; color: var(--ink); line-height: 1.6; }
+
+/* Tables */
+.table-wrap { width: 100%; overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 920px;
+}
+th, td {
+  padding: 10px 11px;
+  border-bottom: 1px solid #e7ece6;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #f2f5f0;
+  color: var(--deep);
+  font-weight: 800;
+  white-space: nowrap;
+}
+tr:hover td { background: #fafcfa; }
+.tag-q {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tag-q1 { background: var(--q1-soft); color: var(--q1-accent); }
+.tag-q2 { background: var(--q2-soft); color: var(--q2-accent); }
+.tag-q3 { background: var(--q3-soft); color: var(--q3-accent); }
+.tag-q4 { background: var(--q4-soft); color: var(--q4-accent); }
+
+/* Two-col prose cards */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.subcard {
+  background: #fafcf9;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.subcard ul { margin: 6px 0 0 18px; padding: 0; }
+.subcard li { margin-bottom: 6px; font-size: 13px; }
+
+.callout {
+  background: var(--soft-gold);
+  border: 1px solid #dbc08b;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #5c3f0d;
+  margin-top: 12px;
+}
+
+@media (max-width: 1080px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .q-grid { grid-template-columns: 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 14px 12px 32px; }
+  .kpi-grid { grid-template-columns: 1fr; }
+}
+</style>
+<style>
+/* industry-dashboard-shell:start */
+:root{--bg:#f4f6f1;--card:#fff;--paper:#fff;--border:#dce2d8;--line:#dce2d8;
+ --text:#1d292c;--text-primary:#1d292c;--text2:#667477;--text-secondary:#667477;
+ --accent:#247052;--deep:#23483f;--green:#247052}
+body{background:#f4f6f1!important;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif}
+.industry-shell{position:relative;z-index:101;display:flex;align-items:center;gap:10px 14px;
+ flex-wrap:wrap;padding:11px max(20px,calc((100vw - 1280px)/2));background:#23483f;
+ color:#fff;font:500 12px/1.5 "Microsoft YaHei","PingFang SC",sans-serif}
+.industry-shell *{box-sizing:border-box}
+.industry-shell a{color:#d7f2df!important;text-decoration:none!important;font-weight:700}
+.industry-shell a:hover{text-decoration:underline!important}
+.industry-shell__name{font-weight:800;font-size:13px;color:#fff}
+.industry-shell__kind{border:1px solid #91bd9e;border-radius:999px;padding:2px 8px;color:#e9f8ed}
+.industry-shell__asof{margin-left:auto;color:#e2efe5}
+body a[data-industry-legacy-back="1"]{display:none!important}
+@media(max-width:680px){.industry-shell{padding:10px 15px}.industry-shell__asof{margin-left:0;width:100%}}
+/* industry-dashboard-shell:end */
+</style></head>
+<body><!-- industry-dashboard-shell:start --><nav class="industry-shell" aria-label="行业看板统一导航"><a href="../../../工作站.html">行业看板</a><span aria-hidden="true">/</span><span class="industry-shell__name">AI 应用 · 行业基本面研究看板</span><span class="industry-shell__kind">行业总览</span><span class="industry-shell__asof">海外业绩会2Q26/3Q26；国内FY25；框架2026-12-05</span></nav><!-- industry-dashboard-shell:end --><!-- industry-review:start --><aside class="industry-review" style="padding:10px 20px;background:#fff8e5;color:#665424;font-size:12px;line-height:1.7;border-bottom:1px solid #e7ddbc"><strong>口径说明 · 页面修订2026-12-08</strong>｜V1新建行业总览：以「竞争型 vs 交差型 × 负和/正和 × 闭环解锁」四象限为顶层分类；首批收录12家海外/港股代表公司2Q26/3Q26及FY25业绩会实证数据（SAP 2Q26单位异常已隔离待核）；同日市值/估值倍数组及A股应用横表待补。</aside><!-- industry-review:end -->
+<main class="wrap">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">DEMAND SIDE · AI APPLICATION OVERVIEW (V1)</div>
+        <h1>AI 应用 · 行业基本面研究看板</h1>
+        <p class="hero-sub">
+          以<strong>「竞争型任务 vs 交差型任务」×「负和/零和 vs 正和增量」×「闭环解锁节奏」</strong>为顶层分类骨架，解决 AI 应用标的多、商业模式差异大的拆分难题，衔接上游海外大厂 CapEx 与 AI Labs 变现验证。
+        </p>
+      </div>
+      <div>
+        <span class="pill warn">🟡 景气评级：结构分化</span>
+      </div>
+    </div>
+
+    <div class="meta-pills">
+      <span class="pill"><strong>数据截至日：</strong>海外业绩会 2Q26/3Q26；国内 FY25</span>
+      <span class="pill"><strong>判断更新日：</strong>2026-12-08</span>
+      <span class="pill"><strong>页面改动日：</strong>2026-12-08</span>
+      <span class="pill"><strong>顶层框架来源：</strong>《投资聚义厅》2026-11-22 / 12-05</span>
+    </div>
+
+    <div class="chain-links">
+      <span>需求侧闭环联动：</span>
+      <a class="chain-btn" href="../../csp_capex_cloud/board.html">① 海外大厂 CapEx（钱从哪来）</a>
+      <a class="chain-btn" href="../../../03_companies/Overseas/Anthropic/board.html">② AI Labs：Anthropic（模型变现）</a>
+      <a class="chain-btn" href="../../llm_tokenomics/board.html?tab=1">③ 模型性价比象限（定价权）</a>
+      <a class="chain-btn" href="../../switch_ai_network/board.html?tab=1">④ 细分下钻：AI 网络与安全</a>
+    </div>
+  </section>
+
+  <!-- 首屏关键剪刀差 KPI -->
+  <section class="kpi-grid">
+    <div class="kpi-card q1">
+      <div class="kpi-label">Q1 军备竞赛区 · 实证标杆</div>
+      <div class="kpi-val">+34% ~ +63%</div>
+      <div class="kpi-note">APP 营收 +53%（EBITDA 率 83.9%）；PANW NGS ARR +63%；CRWD 净新增 ARR +51%。负和强制或全在线竞价。</div>
+    </div>
+    <div class="kpi-card q2">
+      <div class="kpi-label">Q2 星辰大海区 · 决策标杆</div>
+      <div class="kpi-val">+93% / NDR 157%</div>
+      <div class="kpi-note">PLTR 2Q26 营收 +93%（美国商业 +149%、Rule of 40=155）；DUOL 切开源模型将视频对话成本从 30¢ 压至 &lt;1¢。</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Q3/Q4 底座跃迁 · 模型中立</div>
+      <div class="kpi-val">+23% ~ +37%</div>
+      <div class="kpi-note">SNOW 产品营收 +37%（Cortex 贡献一半加速）；NOW 订阅 +23% cc（AI ACV 破 $10 亿），靠网关与控制塔跃迁。</div>
+    </div>
+    <div class="kpi-card q4">
+      <div class="kpi-label">Q4 交差型 SaaS · 转型承压</div>
+      <div class="kpi-val">+11% ~ +13%</div>
+      <div class="kpi-note">CRM +11%（Agentforce ARR $15 亿）；ADBE +13% 但 RPO 降至 +8%。过及格线后易价格敏感，利润倾向回流 CSP。</div>
+    </div>
+  </section>
+
+  <!-- Tabs -->
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="tab-quadrant">一、顶层四象限分类图</button>
+    <button class="tab-btn" data-tab="tab-companies">二、代表公司实证矩阵（12家）</button>
+    <button class="tab-btn" data-tab="tab-logic">三、产业链、解锁瓶颈与传导</button>
+    <button class="tab-btn" data-tab="tab-verify">四、催化剂、证伪与来源缺口</button>
+  </div>
+
+  <!-- TAB 1: Quadrant -->
+  <section id="tab-quadrant" class="tab-panel active">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>AI 应用顶层分类：定价权 × 预算性质 × 闭环解锁节奏</h2>
+          <div class="subnote">实心气泡 = 全在线闭环或强制触发（2026–2027 当下 ARR 引擎）；空心虚线气泡 = 线下慢反馈/难量化（远期期权）</div>
+        </div>
+        <div class="filter-row">
+          <button class="fbtn active" data-filter="all">全部 (23)</button>
+          <button class="fbtn" data-filter="unlocked">● 已可解锁</button>
+          <button class="fbtn" data-filter="locked">○ 待解锁</button>
+          <button class="fbtn" data-filter="competitive">仅看竞争型</button>
+          <button class="fbtn" data-filter="compliance">仅看交差型</button>
+          <button class="fbtn export" id="exportPngBtn">导出 PNG</button>
+        </div>
+      </div>
+
+      <div class="legend-bar">
+        <div>
+          <span style="margin-right:14px;"><i class="dot-solid"></i><strong>实心点</strong>：在线闭环 / 强制触发（已解锁）</span>
+          <span><i class="dot-hollow"></i><strong>空心点</strong>：线下慢反馈 / 难量化（待解锁）</span>
+        </div>
+        <div>气泡大小 ≈ 潜在预算体量 ｜ ★ =《投资聚义厅》原文案例</div>
+      </div>
+
+      <div class="q-grid">
+        <div class="svg-wrap">
+          <svg id="quadrantSvg" viewBox="0 0 980 680" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <aside>
+          <div id="detailBox" class="detail-box"></div>
+          <div class="callout">
+            <strong>核心投资推论：</strong>目前企业 AI ARR 大部分仍停留在下半区（交差型），但开源与轻量模型一旦跨过及格线，利润将流向卖算力水电的 <strong>CSP</strong>。前沿模型与高估值应用必须向上半区（竞争型）实心点突围。
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: Companies -->
+  <section id="tab-companies" class="tab-panel">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>首批 12 家代表公司实证对比（按四象限归类）</h2>
+          <div class="subnote">口径：全部摘自工作区现有公司业绩会提炼；各公司财季与 GAAP/Non-GAAP 口径独立保留，同日市值与估值倍数组待补。</div>
+        </div>
+        <div class="filter-row" id="compFilters">
+          <button class="fbtn active" data-cfilter="ALL">全部 (12)</button>
+          <button class="fbtn" data-cfilter="Q1">Q1 军备竞赛 (4)</button>
+          <button class="fbtn" data-cfilter="Q2">Q2 星辰大海 (3)</button>
+          <button class="fbtn" data-cfilter="Q3Q4">Q3/Q4 底座与交差转型 (5)</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="companyTable">
+          <thead>
+            <tr>
+              <th>公司 / 代码</th>
+              <th>象限归属</th>
+              <th>财季（自然季）</th>
+              <th>营收 / 增速</th>
+              <th>核心 AI 与领先指标</th>
+              <th>盈利与现金流口径</th>
+              <th>框架验证要点</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>口径隔离与缺口提示：</strong>① <code>SAP（思爱普）</code> 2Q26 业绩会提炼存在单季营收单位异常（9.9亿欧元 vs 全年利润指引 112–118 亿欧元），已隔离待核暂不入表；② 估值倍数（EV/NTM Sales、EV/FCF、Rule of 40 同日快照）及 A 股 AI 应用财务横表标注为<strong>待补</strong>。
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: Chain & Logic -->
+  <section id="tab-logic" class="tab-panel">
+    <div class="card">
+      <h2>产业链与利润分配：为什么“竞争型”与“交差型”结局迥异？</h2>
+      <div class="two-col" style="margin-top:12px;">
+        <div class="subcard">
+          <h3>1. 价值量与议价权流向</h3>
+          <ul>
+            <li><strong>交差型任务（下半区）</strong>：有清晰验收线（写能跑的代码、取数、填表、PPT、合规初审）。开源或后进模型跨过及格门槛后，用户立刻价格敏感；长期最确定的赢家是卖算力水电的 <strong>CSP</strong>，传统席位软件难形成锁定。</li>
+            <li><strong>竞争型任务（上半区）</strong>：直接绑定创收或攻防生存，好坏结果拉开数十倍，客户愿买最贵的前沿模型；具备专有数据与闭环的应用龙头（APP / PLTR / CRWD / PANW）同时享受提价与 NRR 扩张。</li>
+            <li><strong>C 端与中立底座的差异化路径</strong>：DUOL 切换开源模型将视频对话成本从 30¢ 压至 &lt;1¢，享受模型降本红利；SNOW 借 Cortex AI Gateway 保持模型中立，避开单一模型绑定吃多模型放量。</li>
+          </ul>
+        </div>
+        <div class="subcard">
+          <h3>2. 需求驱动与供给解锁瓶颈</h3>
+          <ul>
+            <li><strong>负和强制触发（Q1 网安）</strong>：无需证明 ROI，只要不升级就会出安全/合规事故，采购强制发生（Mythos / OpenClaw 等事件直接加速需求）。</li>
+            <li><strong>全在线可变预算（Q1/Q2 广告/短剧/量化）</strong>：「生成→投放/执行→监测→迭代」在线闭环，单次失误不致命，预算从固定 IT 费用变为无限可变创收预算。</li>
+            <li><strong>两大核心瓶颈（空心点待解锁原因）</strong>：① 线下低频高容错成本场景（新药湿实验、B2B 大单、并购战略）效果难量化；② 政企核心数据不出内网，纯公有 API 模型厂单吃网安强制预算受阻，需云厂商私有化部署补齐拼图。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>盈利传导机制与估值框架（V1 缺口说明）</h2>
+      <div class="two-col" style="margin-top:10px;">
+        <div class="subcard">
+          <h3>竞争型应用传导链</h3>
+          <p class="subnote" style="margin:0;">前沿模型能力跃迁 → 客户超额 ROI / 规避安全事故 → 预算从固定 IT 切换至可变创收或强制安全预算 → 净留存（NDR/NRR 120%–157%）扩张 + 高毛利经营杠杆 → FCF 高速释放。</p>
+        </div>
+        <div class="subcard">
+          <h3>交差型应用传导链 &amp; 估值缺口</h3>
+          <p class="subnote" style="margin:0;">模型过及格线 → 席位压缩 / 免费增值获客（如 ADBE 净新增 ARR 承压）→ Token 推理成本上升 + 价格竞争 → 收入低速增长。<strong>待补：</strong>同日市值、EV/NTM Sales、EV/FCF 与 Rule of 40 散点估值对比。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: Catalysts, Risks, Sources -->
+  <section id="tab-verify" class="tab-panel">
+    <div class="card">
+      <h2>催化剂与验证节点</h2>
+      <div class="table-wrap" style="margin-top:10px;">
+        <table>
+          <thead>
+            <tr>
+              <th>验证事项 / 指标</th>
+              <th>预计窗口</th>
+              <th>预期方向</th>
+              <th>超预期 / 低预期判据</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>前沿模型厂 × 云厂商切入政企网安预算</strong></td>
+              <td>2026Q4–2027Q1</td>
+              <td>私有云/内网部署打通金融、政府、能源强制预算</td>
+              <td>超预期：私有化网安大单推动 ARR 加速；低预期：数据合规受阻、落地慢于预期</td>
+              <td><span class="tag-q tag-q2">跟踪中</span></td>
+            </tr>
+            <tr>
+              <td><strong>传统 SaaS Agentic 变现（CRM / NOW）</strong></td>
+              <td>2026Q4–2027Q2</td>
+              <td>Agentforce / AI ACV 能否拉动总营收有机提速</td>
+              <td>超预期：总营收与 CRPO 同步提速；低预期：AI 增量仅对冲传统席位流失</td>
+              <td><span class="tag-q tag-q2">跟踪中</span></td>
+            </tr>
+            <tr>
+              <td><strong>Adobe 4Q26 RPO 与净新增 ARR</strong></td>
+              <td>2026Q4 财报</td>
+              <td>验证免费增值策略后净新增 ARR 能否如指引高于 Q3</td>
+              <td>超预期：RPO 重回双位数增长；低预期：净新增 ARR 持续同比萎缩</td>
+              <td><span class="tag-q tag-q3">待验证</span></td>
+            </tr>
+            <tr>
+              <td><strong>竞争型闭环延续性（APP / PLTR）</strong></td>
+              <td>2026Q3–2026Q4</td>
+              <td>APP 中型广告主外扩与 PLTR 商业高 NDR 延续</td>
+              <td>超预期：APP 维持 &gt;45% 增速且 EBITDA 率稳于 80%+；低预期：增速骤降或算力占比抬头</td>
+              <td><span class="tag-q tag-q1">跟踪中</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>风险与证伪条件</h2>
+      <div class="two-col" style="margin-top:10px;">
+        <div class="subcard">
+          <h3>削弱核心判断的风险</h3>
+          <ul>
+            <li><strong>前沿模型向下吞噬应用层（Wrapper 风险）</strong>：若 Anthropic / OpenAI 通过原生 Agent 绕过独立安全或软件平台直接交付结果，独立应用龙头将承压。观测：头部独立应用净新增 ARR 增速与客户流失率。</li>
+            <li><strong>竞争型场景边际递减</strong>：若效果广告或决策平台渗透率触顶、NRR 跌破 110%，需下调 Q1/Q2 估值溢价。</li>
+          </ul>
+        </div>
+        <div class="subcard">
+          <h3>框架证伪条件（何时上修 Q3/Q4）</h3>
+          <ul>
+            <li>若 <strong>CRM / ADBE / NOW</strong> 等传统席位软件在 2027 年实现整体有机收入增速重回 15%–20%+ 且毛利率不下滑，则证伪“交差型任务必然被开源压价”的偏谨慎判断，需上修交差型 SaaS 象限评级。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>来源追溯与后续待办</h2>
+      <div class="two-col" style="margin-top:10px;">
+        <div class="subcard">
+          <h3>本页证据来源</h3>
+          <ul>
+            <li><strong>顶层分类框架</strong>：《投资聚义厅》周度复盘 2026-11-22（ANT 投资思考）、2026-12-05（网安负和强制竞争任务）。</li>
+            <li><strong>海外公司财务</strong>：工作区 <code>knowledge/oversea/companies/</code> 下 10 家公司 2026Q2/Q3 业绩会提炼（stub 文档）。</li>
+            <li><strong>国内/港股样本</strong>：<code>knowledge/companies/计算机与软件/</code> 下快手（4Q25/FY25）、金山软件（FY25）业绩电话会纪要。</li>
+            <li><strong>底稿同步</strong>：同目录 <a href="javascript:void(0)" title="原始底表、Markdown底稿与PDF仅在本地私有工作站保留" style="opacity:.65;cursor:not-allowed">AI应用_看板.md</a>。</li>
+          </ul>
+        </div>
+        <div class="subcard">
+          <h3>V1 缺口与后续待办</h3>
+          <ul>
+            <li><strong>待补 1</strong>：接入统一基准日的市值、EV/NTM Sales、EV/FCF、Rule of 40 横向估值表。</li>
+            <li><strong>待补 2</strong>：核验 <code>SAP</code> 2Q26 营收单位异常后决定是否纳入表格。</li>
+            <li><strong>待补 3</strong>：补充 A 股 AI 应用（办公/营销/网安/垂直行业）与海外 AI 原生独角兽（Cursor / Harvey / Perplexity 等）跟踪模块。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const QUADRANTS = {
+  Q1: { name: "军备竞赛区", sub: "竞争型 × 负和防损/零和博弈", color: "#b91c1c", bg: "#fff5f5", soft: "#fee2e2" },
+  Q2: { name: "星辰大海区", sub: "竞争型 × 正和增量/价值创造", color: "#b45309", bg: "#fffbeb", soft: "#fef3c7" },
+  Q3: { name: "合规底线区", sub: "交差型 × 负和防损/合规审查", color: "#475569", bg: "#f8fafc", soft: "#e2e8f0" },
+  Q4: { name: "效率外包区", sub: "交差型 × 正和提效/日常外包", color: "#0369a1", bg: "#f0f9ff", soft: "#e0f2fe" }
+};
+
+const TASKS = [
+  { id:"cybersec", name:"网络安全攻防", x:-78, y:84, r:15, q:"Q1", unlocked:true, original:true, labelPos:"right",
+    incentive:"「负和强制性竞争任务」：不升级就出安全/合规事故，无需证明 ROI 即可触发刚性采购。",
+    feedback:"全链路在线对抗，攻防演进极快；主要约束为政企核心数据不出内网（需云厂商私有化补齐）。",
+    winner:"前沿模型厂（ARR 加速器）+ 头部网安（CRWD / PANW / ZS）+ 云私有化底座" },
+  { id:"hft", name:"高频交易 / 量化策略", x:-46, y:86, r:14, q:"Q1", unlocked:true, original:true, labelPos:"right",
+    incentive:"零和博弈，模型领先一截即可拉开数十倍收益差，机构抢购最贵前沿模型。",
+    feedback:"全链路在线、高频迭代、单次失误不致命，是竞争型闭环的完美画像。",
+    winner:"顶尖前沿模型 + 头部量化私募" },
+  { id:"perf_ads", name:"效果广告竞价投流", x:-20, y:62, r:14, q:"Q1", unlocked:true, original:true, labelPos:"left",
+    incentive:"流量实时竞价博弈，ROI 差一点即被挤出拍卖池，驱动可变创收预算放大。",
+    feedback:"「生成→投放→监测→迭代」全在线秒级闭环，代表公司 APP（2Q26 +53%，EBITDA 率 83.9%）。",
+    winner:"头部流量与广告引擎（APP / Meta / Google / 字节）+ 前沿多模态模型" },
+  { id:"antifraud", name:"反欺诈 / 黑灰产对抗", x:-72, y:48, r:11, q:"Q1", unlocked:true, original:false, labelPos:"right",
+    incentive:"与 AI 黑灰产实时对抗，漏放即直接资损，高对抗防损刚需。",
+    feedback:"交易全在线、信号实时回流，效果可直接用资损率量化。",
+    winner:"金融风控/可观测平台（DDOG 等）+ 高推理模型" },
+  { id:"litigation", name:"重大商事诉讼 / 博弈", x:-64, y:20, r:11, q:"Q1", unlocked:false, original:false, labelPos:"right",
+    incentive:"强对抗零和，胜败后果悬殊，对顶级专业能力价格不敏感。",
+    feedback:"线下周期长、涉及庭审与人类博弈，单次失误代价极高，短期难自动闭环。",
+    winner:"顶级律所 + 垂直法律 AI（辅助为主）" },
+  { id:"equity_research", name:"二级投研 / 深度选股", x:-24, y:24, r:11, q:"Q1", unlocked:false, original:false, labelPos:"left",
+    incentive:"相对收益 Alpha 竞争，好研究与平庸研究收益差距大。",
+    feedback:"反馈周期长、市场噪音大、归因难，尚难自动闭环。",
+    winner:"深度推理模型 + 专有数据与买方投研工作流" },
+
+  { id:"short_drama", name:"短剧 / AI小游戏全链", x:24, y:68, r:14, q:"Q2", unlocked:true, original:true, labelPos:"right",
+    incentive:"爆款无上限，绑定用户付费与广告变现；红果短剧已跑通生产到投流全链。",
+    feedback:"生成、投放测试、留存变现全在线闭环，极短周期验证 ROI 并放量。",
+    winner:"内容平台（字节 / 快手可灵等）+ 多模态模型 + AI 原生小团队" },
+  { id:"digital_live", name:"数字人直播 / 电商转化", x:64, y:54, r:12, q:"Q2", unlocked:true, original:true, labelPos:"right",
+    incentive:"直接挂钩 GMV 转化率，话术与互动提升直接放大销售额。",
+    feedback:"全在线实时互动，点击率、停留与成交秒级反馈。",
+    winner:"电商/直播生态 + 实时多模态模型 + 中小创业者" },
+  { id:"media_biz", name:"自媒体商业稿（按阅读吃饭）", x:34, y:32, r:9, q:"Q2", unlocked:true, original:true, labelPos:"right",
+    incentive:"原文对照：阅读量直接挂着饭碗，会拼命打磨每段内容让人点开。",
+    feedback:"发布即有打开率与变现反馈，个人/小老板愿为顶尖模型付费。",
+    winner:"前沿文本/创意模型（释放千万级小老板市场）" },
+  { id:"drug_rd", name:"AI 科研 / 新药研发", x:76, y:86, r:15, q:"Q2", unlocked:false, original:false, labelPos:"left",
+    incentive:"纯正和增量，重磅新药或科学突破回报高达数十亿美金。",
+    feedback:"受限于线下湿实验与临床周期，短期 ARR 解锁慢，属远期星辰大海。",
+    winner:"科学基础模型（AI4S）+ 头部药企/Biotech" },
+  { id:"core_rd", name:"核心芯片 / 算法研发", x:42, y:84, r:14, q:"Q2", unlocked:false, original:false, labelPos:"right",
+    incentive:"研发比 IT 运维拿得高，产品领先一代即通吃行业利润。",
+    feedback:"流片/工程验证周期长、系统复杂，当前以辅助设计验证为主。",
+    winner:"前沿推理模型 + EDA（SNPS 等）+ 科技巨头" },
+  { id:"b2b_sales", name:"复杂 B2B 大单销售", x:72, y:22, r:13, q:"Q2", unlocked:false, original:true, labelPos:"left",
+    incentive:"销售比行政赚得多，直接决定营收上限，预算丰厚。",
+    feedback:"一年做一两单，单次失误代价大、重度依赖线下信任，暂难交给 AI 自动闭环。",
+    winner:"决策智能平台（PLTR 模式）+ 垂类销售 Agent" },
+  { id:"strategy", name:"企业战略 / 并购决策", x:44, y:12, r:11, q:"Q2", unlocked:false, original:false, labelPos:"right",
+    incentive:"决定公司生死与长期复利，最高层级的竞争型判断。",
+    feedback:"极低频、结果滞后数年、无法低成本试错。",
+    winner:"顶级咨询/企业决策工作流 + SOTA 推理模型" },
+
+  { id:"compliance_review", name:"合规审查 / 合同初审", x:-70, y:-28, r:12, q:"Q3", unlocked:true, original:true, labelPos:"right",
+    incentive:"原文案例：有清晰红线验收标准，过及格线后立刻追求性价比。",
+    feedback:"文档全在线、规则明确，已过 PMF 但前沿模型难锁定。",
+    winner:"CSP 算力水电 + 开源/轻量模型" },
+  { id:"it_ops", name:"IT 运维与日常巡检", x:-28, y:-44, r:12, q:"Q3", unlocked:true, original:true, labelPos:"left",
+    incentive:"后台交差型预算，目标是系统不挂、省人力，无创收弹性。",
+    feedback:"日志告警全在线、SOP 清晰，渗透快但压价明显（NOW 正借控制塔向上跃迁）。",
+    winner:"CSP + 低成本推理模型 / 工作流控制塔（NOW）" },
+  { id:"audit", name:"财务审计 / 票据核验", x:-66, y:-62, r:11, q:"Q3", unlocked:true, original:false, labelPos:"right",
+    incentive:"底线合规，做对 100 分即终点，天然成本中心。",
+    feedback:"票据在线化高，已大面积落地，卷低价趋势明显。",
+    winner:"CSP + 轻量微调模型 / ERP" },
+  { id:"risk_screen", name:"基础风控初筛 / 报备", x:-24, y:-76, r:10, q:"Q3", unlocked:true, original:false, labelPos:"left",
+    incentive:"按监管模板完成标准核查，达标即可交差。",
+    feedback:"规则高度标准化，开源模型已过及格线。",
+    winner:"CSP + 开源模型私有部署" },
+  { id:"offline_admin", name:"线下行政风控 / 审批", x:-74, y:-86, r:9, q:"Q3", unlocked:false, original:false, labelPos:"right",
+    incentive:"典型后台交差免责岗位，既无创收动力也无付费意愿。",
+    feedback:"非标线下签字与部门博弈，AI 渗透慢且商业价值低。",
+    winner:"无显著赢家" },
+
+  { id:"routine_code", name:"常规代码编写 / Debug", x:26, y:-24, r:15, q:"Q4", unlocked:true, original:true, labelPos:"right",
+    incentive:"原文案例：写一段能跑的代码有清晰验收线；开源/轻量模型追平后迅速价格敏感。",
+    feedback:"全在线闭环，是当前 AI ARR 最大主力之一，但长期锁定弱于竞争型任务。",
+    winner:"短期拉动模型 ARR，长期利润向 CSP 与高性价比模型集中" },
+  { id:"data_table", name:"取数 / 填表 / 报表", x:70, y:-40, r:12, q:"Q4", unlocked:true, original:true, labelPos:"left",
+    incentive:"大多数岗位日常交差，交完差无动力无权限多探索，基础套餐用量吃不满。",
+    feedback:"数据库/BI 全在线，极易落地（SNOW 借模型中立网关吃多模型红利）。",
+    winner:"CSP + 数据云底座（SNOW）+ 办公套件" },
+  { id:"pr_draft", name:"品牌号日常 PR 稿", x:34, y:-56, r:9, q:"Q4", unlocked:true, original:true, labelPos:"right",
+    incentive:"原文对照：企业品牌号小编写完交任务即可，多半没阅读量，属交差型。",
+    feedback:"纯文本在线生成，几乎所有模型均已过及格线。",
+    winner:"低价通用模型 + CSP" },
+  { id:"ppt_report", name:"写汇报 / 做PPT / 纪要", x:66, y:-72, r:14, q:"Q4", unlocked:true, original:true, labelPos:"left",
+    incentive:"典型白领日常交差，过合格线后用户分不出前沿与开源模型的明显差别。",
+    feedback:"全在线办公场景，已过 PMF，但定价权归分发入口与算力底座。",
+    winner:"CSP + 办公软件分发入口（微软 / 金山办公等）" },
+  { id:"offline_coord", name:"线下内部协调 / 沟通", x:24, y:-86, r:9, q:"Q4", unlocked:false, original:false, labelPos:"right",
+    incentive:"辅助性日常沟通，偏交差且难以量化产出。",
+    feedback:"非标线下人际交互，AI 替代率低。",
+    winner:"无显著赢家" }
+];
+
+const COMPANIES = [
+  { name:"AppLovin (APP.US)", q:"Q1", qLabel:"Q1 军备竞赛", group:"Q1", period:"2Q26（2Q26）", rev:"$19.2亿（+53%）",
+    ai:"Q3指引+46~48%；每$1收入算力成本约$0.10；Ads Manager向中型广告主开放",
+    profit:"Adj. EBITDA $16.1亿（83.9%）", note:"效果广告竞价全在线闭环的极致盈利模板" },
+  { name:"CrowdStrike (CRWD.US)", q:"Q1", qLabel:"Q1 军备竞赛", group:"Q1", period:"FY27Q2（2Q26）", rev:"$14.7亿（+26%）",
+    ai:"期末ARR $58.4亿；净新增ARR $3.33亿（+51%）；AIDR按Token定价",
+    profit:"FCF $3.77亿（26%），GAAP连3季盈利", note:"负和强制性竞争任务，Mythos事件直接催化" },
+  { name:"Palo Alto (PANW.US)", q:"Q1", qLabel:"Q1 军备竞赛", group:"Q1", period:"FY26Q4（2Q26）", rev:"$34.1亿（+34%）",
+    ai:"RPO $212亿（+34%）；NGS ARR $91亿（+63%）；Prisma Airs ARR破$1亿",
+    profit:"平台化客户 NRR >120%", note:"AI三大拐点驱动网安平台化与强制升级" },
+  { name:"Datadog (DDOG.US)", q:"Q1", qLabel:"Q1 军备竞赛", group:"Q1", period:"2Q26（2Q26）", rev:"$11.2亿（+36%）",
+    ai:"AI客户超750家；MCP工具调用较4Q25超22倍；RPO $34.7亿（+43%）",
+    profit:"Non-GAAP毛利率79.6%，FCF率25%", note:"AI实时可观测与运行时防御对抗受益者" },
+  { name:"Palantir (PLTR.US)", q:"Q2", qLabel:"Q2 星辰大海", group:"Q2", period:"2Q26（2Q26）", rev:"$19.35亿（+93%）",
+    ai:"美国商业+149%；NDR 157%；RPO $49亿（+103%）；TCV $21.32亿（+115%）",
+    profit:"Adj. FCF $12.2亿（63%），Rule of 40=155", note:"把复杂企业核心决策打通成可落地AIP闭环" },
+  { name:"Duolingo (DUOL.US)", q:"Q2", qLabel:"Q2 星辰大海", group:"Q2", period:"2Q26（2Q26）", rev:"FY26指引 +15~18%",
+    ai:"DAU +23%；切开源模型将视频对话成本从30¢压至<1¢",
+    profit:"FY26毛利率指引~70%，Adj. EBITDA率25.5%", note:"C端分发壁垒+享受开源模型降本红利典型" },
+  { name:"快手 (01024.HK)", q:"Q2", qLabel:"Q2 星辰大海", group:"Q2", period:"4Q25/FY25", rev:"FY25 1,428亿元（+12.5%）",
+    ai:"4Q25线上营销236亿（+14.5%）；含电商/可灵AI其他服务+28%",
+    profit:"FY25经调整净利206亿元（14.5%）", note:"港股内容+视频生成（可灵）+投流闭环代表" },
+  { name:"Snowflake (SNOW.US)", q:"Q4", qLabel:"Q3/Q4 数据底座", group:"Q3Q4", period:"FY27Q2（2Q26）", rev:"产品 $14.9亿（+37%）",
+    ai:"Cortex AI贡献约一半加速增量；NRR 126%；RPO $90亿（+30%）",
+    profit:"Non-GAAP营业利润率15%（+400bp）", note:"凭AI Gateway模型中立吃多模型调用放量" },
+  { name:"ServiceNow (NOW.US)", q:"Q3", qLabel:"Q3/Q4 交差跃迁", group:"Q3Q4", period:"2Q26（2Q26）", rev:"订阅 $38.77亿（+23% cc）",
+    ai:"AI ACV破$10亿；RPO $290亿（+22% cc）；AI控制塔超500家上线",
+    profit:"Non-GAAP营业利润率29.5%，FCF率16%", note:"从IT运维向企业Agent控制塔与安全业务跃迁" },
+  { name:"Salesforce (CRM.US)", q:"Q4", qLabel:"Q4 交差转型", group:"Q3Q4", period:"FY27Q2（2Q26）", rev:"$113.5亿（+11%）",
+    ai:"Agentforce ARR $15亿；AI+数据近$40亿；CRPO $335亿（+14% cc）",
+    profit:"FCF $11亿（+81%）", note:"传统席位SaaS借Agentforce破局增长放缓" },
+  { name:"Adobe (ADBE.US)", q:"Q4", qLabel:"Q4 交差承压", group:"Q3Q4", period:"3Q26（3Q26）", rev:"$67.6亿（+13%）",
+    ai:"总ARR $275亿（+11.2%）；RPO +8%（首次个位数）；Firefly ARR环比+40%",
+    profit:"Non-GAAP EPS $6.13（+15%）", note:"创意工具面临平替压力，推免费增值换MAU" },
+  { name:"金山软件 (03888.HK)", q:"Q4", qLabel:"Q4 交差提效", group:"Q3Q4", period:"FY25", rev:"办公 59.3亿元（+16%）",
+    ai:"WPS AI月活超8,000万（+307%）；WPS 365 7.2亿元（+65%）",
+    profit:"集团现金资源270亿元", note:"国内办公交差提效龙头，借WPS 365拓B端" }
+];
+
+// Tabs
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.tab).classList.add("active");
+  });
+});
+
+// Quadrant SVG
+const W = 980, H = 680;
+const PAD = { left: 66, right: 44, top: 56, bottom: 58 };
+const PLOT_W = W - PAD.left - PAD.right;
+const PLOT_H = H - PAD.top - PAD.bottom;
+const CX = PAD.left + PLOT_W / 2;
+const CY = PAD.top + PLOT_H / 2;
+const mapX = x => CX + (x / 100) * (PLOT_W / 2);
+const mapY = y => CY - (y / 100) * (PLOT_H / 2);
+
+const svg = document.getElementById("quadrantSvg");
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, parent = null) {
+  const node = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (parent) parent.appendChild(node);
+  return node;
+}
+
+let activeFilter = "all";
+let selectedId = "cybersec";
+
+function checkFilter(t, filter) {
+  if (filter === "all") return true;
+  if (filter === "unlocked") return t.unlocked;
+  if (filter === "locked") return !t.unlocked;
+  if (filter === "competitive") return t.q === "Q1" || t.q === "Q2";
+  if (filter === "compliance") return t.q === "Q3" || t.q === "Q4";
+  return true;
+}
+
+function renderChart() {
+  svg.innerHTML = "";
+  const defs = el("defs", {}, svg);
+  const marker = el("marker", { id:"arrow", viewBox:"0 0 10 10", refX:"8", refY:"5", markerWidth:"6", markerHeight:"6", orient:"auto-start-reverse" }, defs);
+  el("path", { d:"M 0 1 L 10 5 L 0 9 z", fill:"#334155" }, marker);
+  const cArrow = el("marker", { id:"contrastArrow", viewBox:"0 0 10 10", refX:"8", refY:"5", markerWidth:"5.5", markerHeight:"5.5", orient:"auto" }, defs);
+  el("path", { d:"M 0 1 L 10 5 L 0 9 z", fill:"#d97706" }, cArrow);
+
+  el("rect", { x:0, y:0, width:W, height:H, fill:"#ffffff" }, svg);
+  const halfW = PLOT_W / 2, halfH = PLOT_H / 2;
+  el("rect", { x:PAD.left, y:PAD.top, width:halfW, height:halfH, fill:QUADRANTS.Q1.bg }, svg);
+  el("rect", { x:CX, y:PAD.top, width:halfW, height:halfH, fill:QUADRANTS.Q2.bg }, svg);
+  el("rect", { x:PAD.left, y:CY, width:halfW, height:halfH, fill:QUADRANTS.Q3.bg }, svg);
+  el("rect", { x:CX, y:CY, width:halfW, height:halfH, fill:QUADRANTS.Q4.bg }, svg);
+
+  [-50, 50].forEach(v => {
+    el("line", { x1:mapX(v), y1:PAD.top, x2:mapX(v), y2:PAD.top+PLOT_H, stroke:"#e2e8f0", "stroke-dasharray":"3 4", "stroke-width":1 }, svg);
+    el("line", { x1:PAD.left, y1:mapY(v), x2:PAD.left+PLOT_W, y2:mapY(v), stroke:"#e2e8f0", "stroke-dasharray":"3 4", "stroke-width":1 }, svg);
+  });
+
+  const qHeaders = [
+    { x:PAD.left+14, y:PAD.top+22, anchor:"start", title:"Q1 军备竞赛区", desc:"最强刚需 · 负和强制 / 零和抢钱", color:QUADRANTS.Q1.color },
+    { x:PAD.left+PLOT_W-14, y:PAD.top+22, anchor:"end", title:"Q2 星辰大海区", desc:"最大天花板 · 增量价值创造", color:QUADRANTS.Q2.color },
+    { x:PAD.left+14, y:PAD.top+PLOT_H-26, anchor:"start", title:"Q3 合规底线区", desc:"成本中心 · 过及格线即卷性价比", color:QUADRANTS.Q3.color },
+    { x:PAD.left+PLOT_W-14, y:PAD.top+PLOT_H-26, anchor:"end", title:"Q4 效率外包区", desc:"当前 ARR 主力 · 利润归 CSP", color:QUADRANTS.Q4.color }
+  ];
+  qHeaders.forEach(h => {
+    const t1 = el("text", { x:h.x, y:h.y, "text-anchor":h.anchor, fill:h.color, "font-size":13.5, "font-weight":700 }, svg);
+    t1.textContent = h.title;
+    const t2 = el("text", { x:h.x, y:h.y+16, "text-anchor":h.anchor, fill:"#64748b", "font-size":11.5 }, svg);
+    t2.textContent = h.desc;
+  });
+
+  el("rect", { x:PAD.left, y:PAD.top, width:PLOT_W, height:PLOT_H, fill:"none", stroke:"#cbd5e1", "stroke-width":1.2 }, svg);
+  el("line", { x1:PAD.left-8, y1:CY, x2:PAD.left+PLOT_W+8, y2:CY, stroke:"#334155", "stroke-width":1.6, "marker-start":"url(#arrow)", "marker-end":"url(#arrow)" }, svg);
+  el("line", { x1:CX, y1:PAD.top+PLOT_H+8, x2:CX, y2:PAD.top-8, stroke:"#334155", "stroke-width":1.6, "marker-start":"url(#arrow)", "marker-end":"url(#arrow)" }, svg);
+
+  el("text", { x:CX, y:22, "text-anchor":"middle", fill:"#1d292c", "font-size":14, "font-weight":700 }, svg).textContent =
+    "▲ 竞争型任务（无上限 · 经济结果差数十倍 · 抢最贵前沿模型）";
+  el("text", { x:CX, y:H-18, "text-anchor":"middle", fill:"#475569", "font-size":13.5, "font-weight":700 }, svg).textContent =
+    "▼ 交差型任务（有清晰验收线 · 过线即价格敏感 · 长期赢家是 CSP）";
+  el("text", { x:20, y:CY, "text-anchor":"middle", fill:"#991b1b", "font-size":12.5, "font-weight":700, transform:`rotate(-90 20 ${CY})` }, svg).textContent =
+    "◀ 负和防损 / 零和博弈（不花就死 · 存量对抗）";
+  el("text", { x:W-16, y:CY, "text-anchor":"middle", fill:"#075985", "font-size":12.5, "font-weight":700, transform:`rotate(90 ${W-16} ${CY})` }, svg).textContent =
+    "正和增量 / 价值创造（花了多赚 · ROI 驱动）▶";
+
+  const pr = TASKS.find(t => t.id === "pr_draft");
+  const biz = TASKS.find(t => t.id === "media_biz");
+  if (pr && biz) {
+    const showContrast = activeFilter === "all" || activeFilter === "unlocked";
+    const gC = el("g", { opacity: showContrast ? 0.88 : 0.12 }, svg);
+    el("line", { x1:mapX(pr.x), y1:mapY(pr.y)-pr.r-4, x2:mapX(biz.x), y2:mapY(biz.y)+biz.r+6, stroke:"#d97706", "stroke-width":1.4, "stroke-dasharray":"4 4", "marker-end":"url(#contrastArrow)" }, gC);
+    const midY = (mapY(pr.y) + mapY(biz.y)) / 2 + 18;
+    el("rect", { x:mapX(pr.x)-54, y:midY-11, width:108, height:19, rx:4, fill:"#fffbeb", stroke:"#f59e0b", "stroke-width":0.9 }, gC);
+    el("text", { x:mapX(pr.x), y:midY+2, "text-anchor":"middle", fill:"#b45309", "font-size":11, "font-weight":700 }, gC).textContent = "同工种 · 激励跃迁";
+  }
+
+  TASKS.forEach(t => {
+    const qInfo = QUADRANTS[t.q];
+    const cx = mapX(t.x), cy = mapY(t.y);
+    const matches = checkFilter(t, activeFilter);
+    const g = el("g", { class:`task-node${matches ? "" : " dimmed"}${selectedId === t.id ? " selected" : ""}` }, svg);
+
+    if (t.unlocked) {
+      el("circle", { class:"node-ring", cx, cy, r:t.r+4, fill:qInfo.color, opacity:0.15, stroke:qInfo.color, "stroke-width":selectedId === t.id ? 2 : 0 }, g);
+      el("circle", { cx, cy, r:t.r, fill:qInfo.color, stroke:"#ffffff", "stroke-width":1.8 }, g);
+    } else {
+      el("circle", { class:"node-ring", cx, cy, r:t.r+3.5, fill:"none", stroke:qInfo.color, "stroke-width":selectedId === t.id ? 2 : 0, opacity:0.45 }, g);
+      el("circle", { cx, cy, r:t.r, fill:"#ffffff", stroke:qInfo.color, "stroke-width":2.5, "stroke-dasharray":"4 2" }, g);
+    }
+
+    const labelText = (t.original ? "★ " : "") + t.name;
+    let lx = cx, ly = cy, anchor = "start";
+    if (t.labelPos === "right") { lx = cx + t.r + 7; ly = cy + 4; anchor = "start"; }
+    else if (t.labelPos === "left") { lx = cx - t.r - 7; ly = cy + 4; anchor = "end"; }
+    else { lx = cx; ly = cy + t.r + 15; anchor = "middle"; }
+
+    el("text", { x:lx, y:ly, "text-anchor":anchor, class:"task-label", stroke:"#ffffff", "stroke-width":3.5, "stroke-linejoin":"round", opacity:0.9 }, g).textContent = labelText;
+    el("text", { x:lx, y:ly, "text-anchor":anchor, class:"task-label" }, g).textContent = labelText;
+
+    g.addEventListener("mouseenter", () => showDetail(t));
+    g.addEventListener("click", () => { selectedId = t.id; showDetail(t); renderChart(); });
+  });
+}
+
+function showDetail(t) {
+  const q = QUADRANTS[t.q];
+  document.getElementById("detailBox").innerHTML = `
+    <div>
+      <span class="badge" style="background:${q.soft}; color:${q.color};">${t.q} ${q.name}</span>
+      <span class="badge" style="background:${t.unlocked ? "#e7f1ea" : "#eef2f4"}; color:${t.unlocked ? "#247052" : "#475569"};">
+        ${t.unlocked ? "● 在线闭环 · 已解锁" : "○ 慢反馈/线下 · 待解锁"}
+      </span>
+      ${t.original ? `<span class="badge" style="background:#fef3c7; color:#92400e;">★ 原文案例</span>` : ""}
+    </div>
+    <div class="detail-title">${t.name}</div>
+    <div style="font-size:12px; color:#667477;">${q.sub}</div>
+    <div class="detail-sec">
+      <div class="detail-sec-lbl">激励机制与定价权</div>
+      <div class="detail-sec-txt">${t.incentive}</div>
+    </div>
+    <div class="detail-sec">
+      <div class="detail-sec-lbl">反馈闭环与落地节奏</div>
+      <div class="detail-sec-txt">${t.feedback}</div>
+    </div>
+    <div class="detail-sec">
+      <div class="detail-sec-lbl">长期受益环节</div>
+      <div class="detail-sec-txt" style="font-weight:700;">${t.winner}</div>
+    </div>
+  `;
+}
+
+document.querySelectorAll("[data-filter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    renderChart();
+  });
+});
+
+document.getElementById("exportPngBtn").addEventListener("click", () => {
+  const svgStr = new XMLSerializer().serializeToString(svg);
+  const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const img = new Image();
+  img.onload = () => {
+    const scale = 2;
+    const canvas = document.createElement("canvas");
+    canvas.width = W * scale;
+    canvas.height = H * scale;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, W, H);
+    ctx.drawImage(img, 0, 0, W, H);
+    URL.revokeObjectURL(url);
+    const a = document.createElement("a");
+    a.download = "AI应用_四象限分类框架.png";
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+  };
+  img.src = url;
+});
+
+// Company Table
+function renderCompanies(filter = "ALL") {
+  const tbody = document.querySelector("#companyTable tbody");
+  const rows = COMPANIES.filter(c => filter === "ALL" || c.group === filter);
+  tbody.innerHTML = rows.map(c => {
+    const qClass = c.q === "Q1" ? "tag-q1" : c.q === "Q2" ? "tag-q2" : c.q === "Q3" ? "tag-q3" : "tag-q4";
+    return `<tr>
+      <td><strong>${c.name}</strong></td>
+      <td><span class="tag-q ${qClass}">${c.qLabel}</span></td>
+      <td style="white-space:nowrap;">${c.period}</td>
+      <td><strong>${c.rev}</strong></td>
+      <td>${c.ai}</td>
+      <td>${c.profit}</td>
+      <td>${c.note}</td>
+    </tr>`;
+  }).join("");
+}
+
+document.querySelectorAll("[data-cfilter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-cfilter]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderCompanies(btn.dataset.cfilter);
+  });
+});
+
+renderChart();
+showDetail(TASKS[0]);
+renderCompanies("ALL");
+</script>
+</body>
+</html>

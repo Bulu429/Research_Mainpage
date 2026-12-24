@@ -1,0 +1,430 @@
+{
+  "public_mode": true,
+  "generated_at": "2026-12-24 16:16",
+  "counts": {
+    "market": 9,
+    "industries": 15,
+    "companies_total": 19,
+    "companies_overseas": 19,
+    "companies_cn_hk": 0,
+    "companies_custom_boards": 19,
+    "reports": 5,
+    "inbox_files": 0
+  },
+  "market": [
+    {
+      "slug": "tmt_daily_tech",
+      "title": "TMT日频与技术面总控",
+      "desc": "TMT池日频异动、换手放量 + L1仓位总控/L2赛道动量/L3枢轴买点",
+      "tag": "日频·技术面",
+      "url": "/01_market/tmt_daily_tech/board.html"
+    },
+    {
+      "slug": "tmt_weekly",
+      "title": "TMT周频产业链看板",
+      "desc": "TMT细分产业链周度强弱、趋势轮动与海外关注名单",
+      "tag": "周频趋势",
+      "url": "/01_market/tmt_weekly/board.html"
+    },
+    {
+      "slug": "all_a_tech",
+      "title": "全A技术面策略看板",
+      "desc": "万得全A双轴总控、6大宽基风格、申万31行业动量拥挤度与右侧买点",
+      "tag": "全市场技术",
+      "url": "/01_market/all_a_tech/board.html"
+    },
+    {
+      "slug": "etf_rotation",
+      "title": "全天候ETF轮动看板",
+      "desc": "宽基/黄金/纳指ETF双周20D动量轮动 + 破MA20切国债避险净值与审计",
+      "tag": "ETF轮动",
+      "url": "/01_market/etf_rotation/board.html"
+    },
+    {
+      "slug": "macro_daily",
+      "title": "宏观流动性与因子日频监控",
+      "desc": "宏观利率、信用利差与跨资产状态监控",
+      "tag": "宏观监控",
+      "url": "/01_market/macro_daily/board.html"
+    },
+    {
+      "slug": "us_cn_mapping_arb",
+      "title": "美A科技映射套利看板",
+      "desc": "20个美A科技细分板块动态市值加权联动、回测与A股补涨组合",
+      "tag": "美A联动",
+      "url": "/01_market/us_cn_mapping_arb/board.html"
+    },
+    {
+      "slug": "us_ai_expectations",
+      "title": "美股AI买方预期监控",
+      "desc": "基于PB-RIM与信用利差反解SOX/NDX买方隐含盈利与AI溢价底线",
+      "tag": "买方预期",
+      "url": "/01_market/us_ai_expectations/board.html"
+    },
+    {
+      "slug": "fund_holdings",
+      "title": "公募基金TMT重仓看板",
+      "desc": "公募TMT持仓结构、超低配边际变化与产业链拥挤度重估",
+      "tag": "机构持仓",
+      "url": "/01_market/fund_holdings/board.html"
+    },
+    {
+      "slug": "tmt_correlation",
+      "title": "TMT股价相关性与对冲研究",
+      "desc": "科技池内部相关性聚类与跨行业对冲实证",
+      "tag": "量化相关性",
+      "url": "/01_market/tmt_correlation/board.html"
+    }
+  ],
+  "industries": [
+    {
+      "slug": "csp_capex_cloud",
+      "title": "CSP云与资本开支",
+      "desc": "北美云大厂与NeoCloud资本开支、云收入增速、OCF/FCF现金流与Yipit月度高频跟踪",
+      "tag": "海外算力需求",
+      "tabs_count": 2,
+      "url": "/02_industries/csp_capex_cloud/board.html"
+    },
+    {
+      "slug": "llm_tokenomics",
+      "title": "大模型与Token经济性",
+      "desc": "推理Token成本收益计算器、万亿CapEx→ARR回收验证、32模型性价比前沿与中国模型商业化",
+      "tag": "模型与商业化",
+      "tabs_count": 3,
+      "url": "/02_industries/llm_tokenomics/board.html"
+    },
+    {
+      "slug": "ai_applications",
+      "title": "AI应用与四象限框架",
+      "desc": "AI应用价值与竞争结构四象限方法论及海外/港股代表公司商业化实证",
+      "tag": "AI应用",
+      "tabs_count": 2,
+      "url": "/02_industries/ai_applications/board.html"
+    },
+    {
+      "slug": "ai_roadmap_indicators",
+      "title": "AI算力路线与产业监控",
+      "desc": "需求/现金流/资金/约束四维20项泡沫监测、全产业链算力路线图与56家海外龙头映射总表",
+      "tag": "全局总览框架",
+      "tabs_count": 3,
+      "url": "/02_industries/ai_roadmap_indicators/board.html"
+    },
+    {
+      "slug": "advanced_packaging_cowos",
+      "title": "先进封装与CoWoS供需",
+      "desc": "台积电与OSAT先进封装路线（CoWoS-S/L/R、CoPoS、SoIC）、产能瓶颈与大客户晶圆分配动态",
+      "tag": "芯片与封装",
+      "tabs_count": 2,
+      "url": "/02_industries/advanced_packaging_cowos/board.html"
+    },
+    {
+      "slug": "memory_hbm",
+      "title": "存储周期与HBM",
+      "desc": "DRAM/NAND供需价格周期、HBM代际升级与全球/国产存储扩产份额跟踪",
+      "tag": "存储芯片",
+      "tabs_count": 2,
+      "url": "/02_industries/memory_hbm/board.html"
+    },
+    {
+      "slug": "semi_equipment",
+      "title": "半导体设备（全球与国产）",
+      "desc": "全球WFE周期与海外设备巨头订单、国内晶圆厂扩产与国产设备验证空间",
+      "tag": "半导体设备",
+      "tabs_count": 2,
+      "url": "/02_industries/semi_equipment/board.html"
+    },
+    {
+      "slug": "cn_ai_compute",
+      "title": "国产AI算力与晶圆代工",
+      "desc": "国产AI芯片生态、先进工艺晶圆产能与国内互联网大厂采购映射",
+      "tag": "国产算力",
+      "tabs_count": 2,
+      "url": "/02_industries/cn_ai_compute/board.html"
+    },
+    {
+      "slug": "optical_modules_passive",
+      "title": "光模块与无源光器件",
+      "desc": "800G/1.6T光模块量价份额、CPO演进及MPO/FAU/隔离器等12家无源器件横比",
+      "tag": "光通信",
+      "tabs_count": 2,
+      "url": "/02_industries/optical_modules_passive/board.html"
+    },
+    {
+      "slug": "fiber_cable",
+      "title": "光纤光缆与涨价弹性",
+      "desc": "AI集群拉动下的特种/普通光纤供需价格及个股利润弹性测算",
+      "tag": "光通信",
+      "tabs_count": 2,
+      "url": "/02_industries/fiber_cable/board.html"
+    },
+    {
+      "slug": "switch_ai_network",
+      "title": "交换芯片与海外AI网络",
+      "desc": "高速以太网交换芯片格局演进及海外边缘网络/安全基础设施商业化",
+      "tag": "网络互联",
+      "tabs_count": 2,
+      "url": "/02_industries/switch_ai_network/board.html"
+    },
+    {
+      "slug": "pcb_chain",
+      "title": "PCB产业链全景",
+      "desc": "AI服务器与交换机驱动的高多层/HDI板、高速CCL(M7-M9)、低介电电子布、钻针与设备",
+      "tag": "PCB产业链",
+      "tabs_count": 6,
+      "url": "/02_industries/pcb_chain/board.html"
+    },
+    {
+      "slug": "liquid_cooling",
+      "title": "数据中心液冷散热",
+      "desc": "高密AI机柜散热演进、冷板/CDU/快接头价值量与国内外供应链验证",
+      "tag": "硬件配套",
+      "tabs_count": 1,
+      "url": "/02_industries/liquid_cooling/board.html"
+    },
+    {
+      "slug": "passive_mlcc",
+      "title": "被动元件（MLCC）",
+      "desc": "AI服务器MLCC用量升级、稼动率涨价验证与陶瓷粉体/浆料上游全景",
+      "tag": "硬件配套",
+      "tabs_count": 2,
+      "url": "/02_industries/passive_mlcc/board.html"
+    },
+    {
+      "slug": "earnings_taiwan_tracker",
+      "title": "业绩跟踪与台股月度先行",
+      "desc": "TMT季报预告与正式业绩超预期核验、股价反应矩阵及36家台股供应链月度营收先行读数",
+      "tag": "跨行业高频",
+      "tabs_count": 4,
+      "url": "/02_industries/earnings_taiwan_tracker/board.html"
+    }
+  ],
+  "companies": [
+    {
+      "id": "000660_SK海力士",
+      "code": "000660",
+      "ticker": "000660",
+      "name": "SK海力士",
+      "market": "Overseas",
+      "sector": "存储与HBM",
+      "has_custom_board": true,
+      "url": "/03_companies/Overseas/000660_SK海力士/board.html"
+    },
+    {
+      "id": "AKAM_Akamai",
+      "code": "AKAM",
+      "ticker": "AKAM",
+      "name": "Akamai",
+      "market": "Overseas",
+      "sector": "AI网络与安全",
+      "has_custom_board": true,
+      "url": "/03_companies/Overseas/AKAM_Akamai/board.html"
+    },
+    {
+      "id": "AMAT_应用材料",
+      "code": "AMAT",
+      "ticker": "AMAT",
+      "name": "应用材料",
+      "market": "Overseas",
+      "sector": "半导体设备",
+      "has_custom_board": true,
+      "url": "/03_companies/Overseas/AMAT_应用材料/board.html"
+    },
+    {
+      "id": "AMD_超威半导体",
+      "code": "AMD",
+      "ticker": "AMD",
+      "name": "超威半导体",
+      "market": "Overseas",
+      "sector": "AI算力芯片",
+      "has_custom_board": true,
+      "url": "/03_companies/Overseas/AMD_超威半导体/board.html"
+    },
+    {
+      "id": "Anthropic",
+      "code": "Anthropic",
+      "ticker": "Anthropic",
+      "name": "Anthropic",
+      "market": "Overseas",
+      "sector": "大模型AI Lab",
+      "has_custom_board": true,
+      "url": "/03_companies/Overseas/Anthropic/board.html"
+    },
+    {
+      "id": "ASML_阿斯麦",
+      "code": "ASML",
+      "ticker": "ASML",
+      "name": "阿斯麦",
+      "market": "Overseas",
+      "sector": "半导体设备",
+      "has_custom_board": true,
+      "url": "/03_companies/Overseas/ASML_阿斯麦/board.html"
+    },
+    {
+      "id": "AVGO_博通",
+      "code": "AVGO",
+      "ticker": "AVGO",
+      "name": "博通",
+      "market": "Overseas",
+      "sector": "ASIC与交换芯片",
+      "has_custom_board": true,
+      "url": "/03_companies/Overseas/AVGO_博通/board.html"
+    },
+    {
+      "id": "COHR_Coherent",
+      "code": "COHR",
+      "ticker": "COHR",
+      "name": "Coherent",
+      "market": "Overseas",
+      "sector": "海外光通信",
+      "has_custom_board": true,
+      "url": "/03_companies/Overseas/COHR_Coherent/board.html"
+    },
+    {
+      "id": "CRWV_CoreWeave",
+      "code": "CRWV",
+      "ticker": "CRWV",
+      "name": "CoreWeave",
+      "market": "Overseas",
+      "sector": "云与NeoCloud",
+      "has_custom_board": true,
+      "url": "/03_companies/Overseas/CRWV_CoreWeave/board.html"
+    },
+    {
+      "id": "GLW_康宁",
+      "code": "GLW",
+      "ticker": "GLW",
+      "name": "康宁",
+      "market": "Overseas",
+      "sector": "光纤与光学材料",
+      "has_custom_board": true,
+      "url": "/03_companies/Overseas/GLW_康宁/board.html"
+    },
+    {
+      "id": "GOOGL_谷歌",
+      "code": "GOOGL",
+      "ticker": "GOOGL",
+      "name": "谷歌",
+      "market": "Overseas",
+      "sector": "云与AI巨头",
+      "has_custom_board": true,
+      "url": "/03_companies/Overseas/GOOGL_谷歌/board.html"
+    },
+    {
+      "id": "INTC_英特尔",
+      "code": "INTC",
+      "ticker": "INTC",
+      "name": "英特尔",
+      "market": "Overseas",
+      "sector": "芯片与代工",
+      "has_custom_board": true,
+      "url": "/03_companies/Overseas/INTC_英特尔/board.html"
+    },
+    {
+      "id": "LITE_Lumentum",
+      "code": "LITE",
+      "ticker": "LITE",
+      "name": "Lumentum",
+      "market": "Overseas",
+      "sector": "海外光通信",
+      "has_custom_board": true,
+      "url": "/03_companies/Overseas/LITE_Lumentum/board.html"
+    },
+    {
+      "id": "LRCX_泛林",
+      "code": "LRCX",
+      "ticker": "LRCX",
+      "name": "泛林",
+      "market": "Overseas",
+      "sector": "半导体设备",
+      "has_custom_board": true,
+      "url": "/03_companies/Overseas/LRCX_泛林/board.html"
+    },
+    {
+      "id": "MRVL_迈威尔",
+      "code": "MRVL",
+      "ticker": "MRVL",
+      "name": "迈威尔",
+      "market": "Overseas",
+      "sector": "ASIC与光互联",
+      "has_custom_board": true,
+      "url": "/03_companies/Overseas/MRVL_迈威尔/board.html"
+    },
+    {
+      "id": "MU_美光科技",
+      "code": "MU",
+      "ticker": "MU",
+      "name": "美光科技",
+      "market": "Overseas",
+      "sector": "存储与HBM",
+      "has_custom_board": true,
+      "url": "/03_companies/Overseas/MU_美光科技/board.html"
+    },
+    {
+      "id": "NET_Cloudflare",
+      "code": "NET",
+      "ticker": "NET",
+      "name": "Cloudflare",
+      "market": "Overseas",
+      "sector": "AI网络与安全",
+      "has_custom_board": true,
+      "url": "/03_companies/Overseas/NET_Cloudflare/board.html"
+    },
+    {
+      "id": "NVDA_英伟达",
+      "code": "NVDA",
+      "ticker": "NVDA",
+      "name": "英伟达",
+      "market": "Overseas",
+      "sector": "AI算力芯片",
+      "has_custom_board": true,
+      "url": "/03_companies/Overseas/NVDA_英伟达/board.html"
+    },
+    {
+      "id": "TSM_台积电",
+      "code": "TSM",
+      "ticker": "TSM",
+      "name": "台积电",
+      "market": "Overseas",
+      "sector": "晶圆代工与CoWoS",
+      "has_custom_board": true,
+      "url": "/03_companies/Overseas/TSM_台积电/board.html"
+    }
+  ],
+  "reports": [
+    {
+      "group": "深度专题报告",
+      "title": "AI 算力链资金闭环｜深度研究",
+      "date": "2026-12-15",
+      "desc": "CSP与NeoCloud 2027E资本开支 vs 经营现金流缺口压力测算与先行指标",
+      "url": "/04_reports/deep_dives/20261215_AI算力链资金闭环/report.html"
+    },
+    {
+      "group": "深度专题报告",
+      "title": "TMT科技池 · 择时指标有效性复盘 (2023-2026)",
+      "date": "2026-12-02",
+      "desc": "科技池内部宽度、拥挤度与三层技术策略有效性实证",
+      "url": "/04_reports/deep_dives/20261202_TMT择时指标复盘/report.html"
+    },
+    {
+      "group": "深度专题报告",
+      "title": "AI 基础设施融资与信用风险",
+      "date": "2026-11-25",
+      "desc": "表内债务、已起租/未起租表外租赁承诺、私募信贷与CDS观察点全景拆解",
+      "url": "/04_reports/deep_dives/20261125_AI债务融资与信用风险/report.html"
+    },
+    {
+      "group": "深度专题报告",
+      "title": "存储周期与现金去向（2005-2028重建版）",
+      "date": "2026-11-09",
+      "desc": "长周期DRAM/NAND价格、资本开支纪律、研发占比与股东自由现金流返还",
+      "url": "/04_reports/deep_dives/20261109_存储周期与现金去向/report.html"
+    },
+    {
+      "group": "深度专题报告",
+      "title": "A股半导体国产叙事：五轮周期复盘与第六轮起点",
+      "date": "2026-09-15",
+      "desc": "2014-2026五轮国产半导体行情驱动力、估值锚演变与当前周期定位",
+      "url": "/04_reports/deep_dives/20260900_半导体国产叙事周期复盘/report.html"
+    }
+  ]
+}

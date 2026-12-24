@@ -1,0 +1,9 @@
+{
+  "id": "liquid_cooling",
+  "kind": "industry",
+  "title": "数据中心液冷散热",
+  "tag": "硬件配套",
+  "desc": "高密AI机柜散热演进、冷板/CDU/快接头价值量与国内外供应链验证",
+  "claims": [],
+  "public_mode": true
+}

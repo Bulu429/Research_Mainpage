@@ -1,0 +1,308 @@
+{
+  "workbook": "20260727_AI产业指标监测体系(1).xlsx",
+  "vintage": "2026-07-27",
+  "imported_at": "2026-07-28T10:54:49",
+  "series": {
+    "aa_score_cn": {
+      "points": 936,
+      "latest_date": "2026-07-24",
+      "latest_value": 57.0
+    },
+    "aa_score_us": {
+      "points": 936,
+      "latest_date": "2026-07-24",
+      "latest_value": 61.0
+    },
+    "ai_vc_funding_us": {
+      "points": 6,
+      "latest_date": "2026-06-30",
+      "latest_value": 137.2
+    },
+    "arpu_anthropic": {
+      "points": 25,
+      "latest_date": "2026-05-31",
+      "latest_value": 2.76
+    },
+    "arpu_openai": {
+      "points": 29,
+      "latest_date": "2026-05-31",
+      "latest_value": 1.74
+    },
+    "arr_anthropic": {
+      "points": 17,
+      "latest_date": "2026-05-31",
+      "latest_value": 47.0
+    },
+    "arr_openai": {
+      "points": 17,
+      "latest_date": "2026-05-31",
+      "latest_value": 25.0
+    },
+    "b200_rental_price": {
+      "points": 235,
+      "latest_date": "2026-07-24",
+      "latest_value": 5.62
+    },
+    "big5_capex_ocf": {
+      "points": 82,
+      "latest_date": "2026-07-24",
+      "latest_value": 100.4350973
+    },
+    "big5_cds": {
+      "points": 670,
+      "latest_date": "2026-07-24",
+      "latest_value": 98.036
+    },
+    "big5_debt_equity": {
+      "points": 72,
+      "latest_date": "2026-07-24",
+      "latest_value": 24.50602553
+    },
+    "big5_debt_issuance": {
+      "points": 43,
+      "latest_date": "2026-07-01",
+      "latest_value": 25.0
+    },
+    "big5_fcf_growth": {
+      "points": 82,
+      "latest_date": "2026-07-24",
+      "latest_value": -101.3378332
+    },
+    "cloud_rev_growth": {
+      "points": 82,
+      "latest_date": "2026-07-24",
+      "latest_value": 16.6185328
+    },
+    "dc_construction": {
+      "points": 149,
+      "latest_date": "2026-05-31",
+      "latest_value": 59.307
+    },
+    "layoff_share_3mma": {
+      "points": 66,
+      "latest_date": "2026-06-30",
+      "latest_value": 45.56227403
+    },
+    "or_tokens_cn": {
+      "points": 570,
+      "latest_date": "2026-07-24",
+      "latest_value": 5.495274694
+    },
+    "or_tokens_us": {
+      "points": 570,
+      "latest_date": "2026-07-24",
+      "latest_value": 2.424586075
+    },
+    "paid_ratio_us": {
+      "points": 935,
+      "latest_date": "2026-07-24",
+      "latest_value": 55.0
+    },
+    "private_credit_share": {
+      "points": 602,
+      "latest_date": "2026-07-15",
+      "latest_value": 11.87638036
+    },
+    "tech_credit_spread": {
+      "points": 935,
+      "latest_date": "2026-07-24",
+      "latest_value": 140.375
+    },
+    "tech_fin_employment": {
+      "points": 438,
+      "latest_date": "2026-06-30",
+      "latest_value": 1524.77
+    },
+    "token_price_idx_wtd": {
+      "points": 235,
+      "latest_date": "2026-07-24",
+      "latest_value": 1.8838
+    }
+  },
+  "summary_reconciliation": [
+    {
+      "key": "aa_score_us",
+      "summary_cell": "I6",
+      "expected": 61.0,
+      "actual": 61.0,
+      "difference": 0.0,
+      "status": "OK"
+    },
+    {
+      "key": "aa_score_cn",
+      "summary_cell": "I7",
+      "expected": 57.0,
+      "actual": 57.0,
+      "difference": 0.0,
+      "status": "OK"
+    },
+    {
+      "key": "or_tokens_us",
+      "summary_cell": "I8",
+      "expected": 2.4,
+      "actual": 2.424586075,
+      "difference": 0.024586075000000207,
+      "status": "OK"
+    },
+    {
+      "key": "or_tokens_cn",
+      "summary_cell": "I9",
+      "expected": 5.5,
+      "actual": 5.495274694,
+      "difference": -0.004725306000000096,
+      "status": "OK"
+    },
+    {
+      "key": "token_price_idx_wtd",
+      "summary_cell": "I10",
+      "expected": 1.8838,
+      "actual": 1.8838,
+      "difference": 0.0,
+      "status": "OK"
+    },
+    {
+      "key": "b200_rental_price",
+      "summary_cell": "I11",
+      "expected": 5.62,
+      "actual": 5.62,
+      "difference": 0.0,
+      "status": "OK"
+    },
+    {
+      "key": "paid_ratio_us",
+      "summary_cell": "I12",
+      "expected": 55.0,
+      "actual": 55.0,
+      "difference": 0.0,
+      "status": "OK"
+    },
+    {
+      "key": "arpu_openai",
+      "summary_cell": "I15",
+      "expected": 1.74,
+      "actual": 1.74,
+      "difference": 0.0,
+      "status": "OK"
+    },
+    {
+      "key": "arpu_anthropic",
+      "summary_cell": "I16",
+      "expected": 2.76,
+      "actual": 2.76,
+      "difference": 0.0,
+      "status": "OK"
+    },
+    {
+      "key": "arr_openai",
+      "summary_cell": "I17",
+      "expected": 25.0,
+      "actual": 25.0,
+      "difference": 0.0,
+      "status": "OK"
+    },
+    {
+      "key": "arr_anthropic",
+      "summary_cell": "I18",
+      "expected": 47.0,
+      "actual": 47.0,
+      "difference": 0.0,
+      "status": "OK"
+    },
+    {
+      "key": "cloud_rev_growth",
+      "summary_cell": "I19",
+      "expected": 16.61853279525061,
+      "actual": 16.6185328,
+      "difference": 4.749391990799268e-09,
+      "status": "OK"
+    },
+    {
+      "key": "big5_fcf_growth",
+      "summary_cell": "I20",
+      "expected": -101.33783316027332,
+      "actual": -101.3378332,
+      "difference": -3.972668594087736e-08,
+      "status": "OK"
+    },
+    {
+      "key": "big5_capex_ocf",
+      "summary_cell": "I21",
+      "expected": 100.43509729287085,
+      "actual": 100.4350973,
+      "difference": 7.129145274120674e-09,
+      "status": "OK"
+    },
+    {
+      "key": "big5_debt_equity",
+      "summary_cell": "I24",
+      "expected": 24.50602552985898,
+      "actual": 24.50602553,
+      "difference": 1.4101786405262828e-10,
+      "status": "OK"
+    },
+    {
+      "key": "big5_debt_issuance",
+      "summary_cell": "I25",
+      "expected": 25.0,
+      "actual": 25.0,
+      "difference": 0.0,
+      "status": "OK"
+    },
+    {
+      "key": "big5_cds",
+      "summary_cell": "I26",
+      "expected": 98.036,
+      "actual": 98.036,
+      "difference": 0.0,
+      "status": "OK"
+    },
+    {
+      "key": "tech_credit_spread",
+      "summary_cell": "I27",
+      "expected": 140.375,
+      "actual": 140.375,
+      "difference": 0.0,
+      "status": "OK"
+    },
+    {
+      "key": "private_credit_share",
+      "summary_cell": "I28",
+      "expected": 11.876380363111664,
+      "actual": 11.87638036,
+      "difference": -3.111663815502652e-09,
+      "status": "OK"
+    },
+    {
+      "key": "ai_vc_funding_us",
+      "summary_cell": "I29",
+      "expected": 137.2,
+      "actual": 137.2,
+      "difference": 0.0,
+      "status": "OK"
+    },
+    {
+      "key": "tech_fin_employment",
+      "summary_cell": "I32",
+      "expected": 1524.77,
+      "actual": 1524.77,
+      "difference": 0.0,
+      "status": "OK"
+    },
+    {
+      "key": "layoff_share_3mma",
+      "summary_cell": "I33",
+      "expected": 45.56227402515891,
+      "actual": 45.56227403,
+      "difference": 4.841091083562787e-09,
+      "status": "OK"
+    },
+    {
+      "key": "dc_construction",
+      "summary_cell": "I34",
+      "expected": 59.307,
+      "actual": 59.307,
+      "difference": 0.0,
+      "status": "OK"
+    }
+  ]
+}

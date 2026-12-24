@@ -1,0 +1,9 @@
+{
+  "id": "llm_tokenomics",
+  "kind": "industry",
+  "title": "大模型与Token经济性",
+  "tag": "模型与商业化",
+  "desc": "推理Token成本收益计算器、万亿CapEx→ARR回收验证、32模型性价比前沿与中国模型商业化",
+  "claims": [],
+  "public_mode": true
+}

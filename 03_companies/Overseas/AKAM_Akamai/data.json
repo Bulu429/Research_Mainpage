@@ -1,0 +1,15 @@
+{
+  "id": "AKAM_Akamai",
+  "code": "AKAM",
+  "ticker": "AKAM",
+  "name": "Akamai",
+  "market": "Overseas",
+  "sector": "AI网络与安全",
+  "industry_board": "/02_industries/switch_ai_network/board.html?tab=1",
+  "has_custom_board": true,
+  "has_profile": false,
+  "folder_path": "03_companies/Overseas/AKAM_Akamai",
+  "financials": null,
+  "claims": [],
+  "public_mode": true
+}

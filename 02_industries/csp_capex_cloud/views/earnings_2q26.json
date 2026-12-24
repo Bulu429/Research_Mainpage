@@ -1,0 +1,136 @@
+{
+  "as_of": "2026-09-15",
+  "title": "2Q26更新——海外云厂商",
+  "scope": "CSP采用自然年2Q26；Oracle采用最新错位财季FY27Q1（2026年6—8月），不进入CY2Q26合计；NeoCloud单列。",
+  "csp": [
+    {
+      "company": "Microsoft",
+      "period": "CY2Q26 / FY26Q4",
+      "cloud": "Microsoft Cloud $59.3B",
+      "growth": "Azure +43%",
+      "capex": "$41.0B（含融资租赁）",
+      "fcf": "$14.44B",
+      "commitments": "Commercial RPO $678B",
+      "guidance": "CY26约$175B；FY27Q1 >$50B",
+      "source": "model (10).xlsx；MSFT_微软.md"
+    },
+    {
+      "company": "Amazon",
+      "period": "CY2Q26",
+      "cloud": "AWS $42.23B",
+      "growth": "+36.7%",
+      "capex": "$53.08B现金 / $54.20B含租赁",
+      "fcf": "-$8.82B",
+      "commitments": "AWS在手订单 $496B",
+      "guidance": "CY26现金CapEx $220B",
+      "source": "model (9).xlsx；AMZN_亚马逊.md"
+    },
+    {
+      "company": "Alphabet",
+      "period": "CY2Q26",
+      "cloud": "Google Cloud $24.77B",
+      "growth": "+82%",
+      "capex": "$44.92B",
+      "fcf": "-$5.86B",
+      "commitments": "Cloud backlog约 $514B",
+      "guidance": "CapEx上调；2027继续增长",
+      "source": "model (11).xlsx；GOOGL_谷歌.md",
+      "note": "法说会摘要中的全年CapEx区间量纲待官方原文复核，本模块不引用该区间。"
+    },
+    {
+      "company": "Meta",
+      "period": "CY2Q26",
+      "cloud": "无外部云分部；总营收 $60.8B",
+      "growth": "广告收入 +27%",
+      "capex": "$31.08B（含融资租赁）",
+      "fcf": "$0.78B",
+      "commitments": "无可比RPO口径",
+      "guidance": "CY26 $130–145B",
+      "source": "model (12).xlsx；META_MetaPlatforms.md"
+    },
+    {
+      "company": "Oracle",
+      "period": "FY27Q1（6—8月）",
+      "cloud": "Cloud $11.6B / OCI $7.4B",
+      "growth": "OCI +121%",
+      "capex": "$28B总额 / $18B净现金",
+      "fcf": "-$5B",
+      "commitments": "RPO约 $664B",
+      "guidance": "FY27 CapEx $90–95B",
+      "source": "model (13).xlsx；ORCL_甲骨文.md",
+      "note": "该财季不是严格自然年2Q26，独立展示且不参与四家CSP合计。"
+    }
+  ],
+  "neocloud": [
+    {
+      "company": "Nebius",
+      "period": "CY2Q26",
+      "revenue": "$0.582B；AI Cloud $0.575B",
+      "growth": "AI Cloud +514%",
+      "ebitda": "$0.236B / 41%",
+      "capex_fcf": "CapEx $5.66B；FCF待补",
+      "contracts": "ARR $3B；长期订单约$40B",
+      "capacity": "2026末并网0.8–1.0GW；签约电力目标5GW",
+      "funding": "客户预付款优先；2026预计>$9B",
+      "source": "model (14).xlsx；NBIS_NebiusGroup-A.md"
+    },
+    {
+      "company": "CoreWeave",
+      "period": "CY2Q26",
+      "revenue": "$2.575B",
+      "growth": "+112%",
+      "ebitda": "$1.510B / 59%",
+      "capex_fcf": "含租赁CapEx $9.35B；FCF -$5.74B",
+      "contracts": "RPO/backlog约$104B",
+      "capacity": "在用1.5GW；已签约4.2GW",
+      "funding": "Q2融资约$18B；利息与租赁负担高",
+      "source": "model (15).xlsx；CRWV_CoreWeave-A.md"
+    },
+    {
+      "company": "IREN",
+      "period": "CY2Q26 / FY26Q4",
+      "revenue": "$0.137B；AI Cloud $0.071B",
+      "growth": "转型期，不以总收入增速横比",
+      "ebitda": "$0.019B",
+      "capex_fcf": "FCF -$0.167B；FY27E CapEx $25–30B",
+      "contracts": "ARR约$0.5B；验收后$1B；年底指引>$4B",
+      "capacity": "2027总装机目标1.2–1.25GW",
+      "funding": "GPU融资+客户预付款；需区分签约、部署与验收",
+      "source": "model (16).xlsx；IREN_IRENLimited.md"
+    }
+  ],
+  "themes": [
+    {
+      "title": "需求与订单",
+      "hint": "云增速 · RPO / Backlog · 供给约束",
+      "items": [
+        ["Microsoft", "Azure同比+43%，下一财季固定汇率增速指引约45%；需求仍高于可用供给，新增算力可较快转化为收入。"],
+        ["Amazon", "AWS同比+36.7%，在手订单约$496B；2027大部分产能已预订，2028也已有需求可见度。"],
+        ["Alphabet", "Google Cloud同比+82%，backlog约$514B；TPU系统收入主要在2027确认。"],
+        ["Oracle", "OCI同比+121%，但对应FY27Q1而非CY2Q26；新签AI合同与RPO需结合客户预付款和交付节奏观察。"]
+      ]
+    },
+    {
+      "title": "CapEx与融资",
+      "hint": "现金流 · 租赁 · 客户预付款",
+      "items": [
+        ["Microsoft", "约三分之二CapEx投向CPU/GPU等短寿命资产；折旧年限调整不改变实际投资强度。"],
+        ["Meta", "2026–2027优先最大化算力供应，并与BlackRock合作建设1GW数据中心；2Q自由现金流已接近零。"],
+        ["Nebius", "中期合同预付款可覆盖50%–60% CapEx，融资顺序为客户预付款、经营现金流、资产支持融资。"],
+        ["CoreWeave", "重资产扩张依赖债务、可转债、股权和融资租赁；融资能力强，但利息和租赁负担必须与Adjusted EBITDA分开看。"],
+        ["IREN", "GPU融资和客户预付款构成资金闭环；FY27E CapEx远高于当前收入，验收和融资到位时间决定现金流。"]
+      ]
+    },
+    {
+      "title": "产能与回报验证",
+      "hint": "MW · GPU · 上线 / 调试 / 验收",
+      "items": [
+        ["CoreWeave", "在用1.5GW、已签约4.2GW；6月新增容量集中在季末，收入将在后续季度逐步体现。"],
+        ["Nebius", "维持2026末并网0.8–1.0GW；并网后仍需调试、网络、集群、平台和客户接入，不能把并网直接当收入。"],
+        ["IREN", "ARR从季末约$0.5B到微软项目验收后约$1B，年底>$4B为已签约展望；必须区分Operating ARR、合同ARR和GAAP收入。"]
+      ]
+    }
+  ],
+  "conclusion": "2Q26的共同特征是云收入与订单继续加速，但现金流分化显著。CSP主要依靠经营现金流与债务扩张；NeoCloud依靠客户预付款、GPU融资、资产支持融资和租赁放大建设速度。后续判断不能只看ARR或Adjusted EBITDA，必须同时核对CapEx、利息、客户集中度以及产能验收。",
+  "sources": "数字底稿：model (9)–(16).xlsx；法说会：workwork/knowledge/new中的AMZN、MSFT、GOOGL、META、ORCL、NBIS、CRWV、IREN公司纪要。卖方模型与法说会摘要用于结构化整理，量纲存疑处不作为确定数字。"
+}

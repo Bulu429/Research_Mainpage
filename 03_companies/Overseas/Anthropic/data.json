@@ -1,0 +1,15 @@
+{
+  "id": "Anthropic",
+  "code": "Anthropic",
+  "ticker": "Anthropic",
+  "name": "Anthropic",
+  "market": "Overseas",
+  "sector": "大模型AI Lab",
+  "industry_board": "/02_industries/llm_tokenomics/board.html",
+  "has_custom_board": true,
+  "has_profile": false,
+  "folder_path": "03_companies/Overseas/Anthropic",
+  "financials": null,
+  "claims": [],
+  "public_mode": true
+}

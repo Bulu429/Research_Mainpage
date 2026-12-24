@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型性价比 · AI Labs 看板</title>
+<style>
+:root{--ink:#17211e;--muted:#687570;--bg:#f4f3ee;--panel:#ffffff;--panel2:#edf2ee;--line:#d7ded9;--z:#e45732;--m:#168b70;--gold:#9b7119;--danger:#b33f3f;--shadow:0 16px 42px rgba(31,48,42,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 12% 0,#e5eee8 0,transparent 31%),radial-gradient(circle at 90% 2%,#f5e8de 0,transparent 26%),var(--bg);color:var(--ink);font:14px/1.7 "Noto Serif SC","Source Han Serif SC","Microsoft YaHei",serif}.shell{max-width:1320px;margin:auto;padding:0 28px 56px}.top{position:sticky;top:0;z-index:20;margin:0 -28px;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;background:rgba(244,243,238,.9);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.back{color:var(--muted);text-decoration:none;font:600 12px/1 sans-serif}.back:hover{color:var(--ink)}.stamp{font:11px/1.2 ui-monospace,Consolas,monospace;color:var(--muted);letter-spacing:.08em}.hero{padding:56px 0 30px;display:grid;grid-template-columns:1.35fr .65fr;gap:34px;align-items:end}.eyebrow{font:700 12px/1 sans-serif;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}.hero h1{font-size:clamp(42px,7vw,84px);line-height:.98;margin:14px 0 20px;letter-spacing:-.055em;max-width:900px}.hero h1 em{font-style:normal;color:var(--z)}.lede{max-width:820px;color:#465650;font-size:17px}.hero-note{border-left:1px solid var(--line);padding-left:24px;color:var(--muted)}.hero-note strong{display:block;color:var(--ink);font-size:24px;margin-bottom:6px}.nav{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0;margin-bottom:26px}.tab{appearance:none;border:0;background:transparent;color:var(--muted);padding:10px 14px;border-radius:999px;cursor:pointer;font:700 13px/1 sans-serif}.tab:hover{color:var(--ink);background:#e7ebe7}.tab.active{background:var(--ink);color:#fff}.pane{display:none}.pane.active{display:block;animation:rise .35s ease both}@keyframes rise{from{opacity:0;transform:translateY(8px)}}.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.card{--tone:var(--gold);position:relative;background:linear-gradient(150deg,#fff,#fafbf8);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);overflow:hidden}.card:before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:2px;background:linear-gradient(90deg,var(--tone,var(--gold)),transparent)}.label{font:700 11px/1.3 sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.value{font:700 clamp(24px,3vw,38px)/1.1 sans-serif;margin:12px 0 7px}.delta{font:600 12px/1.5 sans-serif;color:var(--tone,var(--gold))}.note{color:var(--muted);font-size:12px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:34px 0 14px}.section-head h2{font-size:26px;line-height:1.2;margin:0}.section-head p{margin:0;color:var(--muted);max-width:700px}.company{display:flex;gap:12px;align-items:center}.sigil{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--tone);color:#fff;font:900 16px/1 sans-serif}.company h3{margin:0;font-size:19px}.company small{color:var(--muted);font:12px/1.4 sans-serif}.bar-row{display:grid;grid-template-columns:150px 1fr 72px;gap:12px;align-items:center;margin:13px 0}.track{height:10px;border-radius:10px;background:#e4e9e5;overflow:hidden}.fill{height:100%;width:var(--w);background:var(--tone);border-radius:10px}.bar-row b{text-align:right;font:700 12px/1 sans-serif}.callout{margin-top:16px;padding:15px 17px;border-radius:12px;background:#fbfaf5;border:1px dashed var(--line);color:#52615d}.callout strong{color:var(--tone)}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:12px 10px;vertical-align:top}th{color:var(--muted);font:700 11px/1.3 sans-serif;letter-spacing:.08em;text-transform:uppercase}td b{font-family:ui-monospace,Consolas,monospace}.table-wrap{overflow:auto}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:#4f5e59;font:700 11px/1.4 sans-serif}.source{font-size:12px;color:var(--muted)}.source a{color:#126e5a}.timeline{border-left:1px solid var(--line);margin-left:7px;padding-left:24px}.event{position:relative;padding:0 0 22px}.event:before{content:"";position:absolute;left:-29px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--tone);box-shadow:0 0 0 5px var(--bg)}.event time{font:700 11px/1 sans-serif;color:var(--tone)}.event h4{margin:6px 0 3px;font-size:15px}.event p{margin:0;color:var(--muted)}.thesis{font-size:18px;line-height:1.75;border-left:3px solid var(--tone);padding-left:18px}.risk{display:flex;gap:12px;margin:13px 0}.risk i{font-style:normal;color:var(--danger)}.footnote{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.z{--tone:var(--z)}.m{--tone:var(--m)}.gold{--tone:var(--gold)}.arr-feature{padding:26px 28px 20px;margin-bottom:18px}.arr-head{display:flex;justify-content:space-between;gap:18px;align-items:start;margin-bottom:8px}.arr-head h2{margin:4px 0 5px;font-size:28px;line-height:1.2}.arr-head p{margin:0;color:var(--muted)}.arr-legend{display:flex;gap:14px;flex-wrap:wrap;font:700 12px/1.4 sans-serif}.arr-legend span{display:flex;align-items:center;gap:7px}.arr-legend i{width:24px;height:3px;border-radius:4px;background:var(--tone)}.arr-chart{width:100%;height:auto;display:block}.arr-chart text{font-family:ui-monospace,Consolas,monospace;fill:var(--muted);font-size:12px}.arr-chart .gridline{stroke:#dfe4df;stroke-width:1}.arr-chart .zline{fill:none;stroke:var(--z);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.arr-chart .mline{fill:none;stroke:var(--m);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.arr-chart .weekline{fill:none;stroke:var(--z);stroke-width:2;stroke-dasharray:6 6}.arr-chart .zpoint{fill:#fff;stroke:var(--z);stroke-width:4}.arr-chart .mpoint{fill:#fff;stroke:var(--m);stroke-width:4}.arr-chart .weekpoint{fill:#fff;stroke:var(--z);stroke-width:2;stroke-dasharray:3 2}.arr-chart .value-label{fill:var(--ink);font-weight:700;font-size:13px}.arr-milestones{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}.arr-milestones div{padding:10px 12px;background:#f5f6f2;border:1px solid var(--line);border-radius:10px}.arr-milestones b{display:block;font:800 15px/1.4 sans-serif}.arr-milestones small{color:var(--muted)}
+@media(max-width:920px){.hero,.g4,.g3,.g2{grid-template-columns:1fr 1fr}.hero{align-items:start}.hero-note{border-left:0;padding-left:0}.g4 .card:last-child{grid-column:span 2}}
+@media(max-width:620px){.shell{padding:0 16px 40px}.top{margin:0 -16px;padding:13px 16px}.hero,.g4,.g3,.g2{grid-template-columns:1fr}.g4 .card:last-child{grid-column:auto}.hero{padding-top:42px}.stamp{display:none}.bar-row{grid-template-columns:112px 1fr 58px}.section-head,.arr-head{display:block}.section-head p{margin-top:8px}.arr-legend{margin-top:12px}.arr-feature{padding:20px 14px 16px}.arr-milestones{grid-template-columns:1fr 1fr}}
+.arr-chart .alline{fill:none;stroke:#7c3aed;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.arr-chart .kmline{fill:none;stroke:#be185d;stroke-width:3;stroke-dasharray:6 5;stroke-linecap:round;stroke-linejoin:round}
+.arr-chart .alpoint{fill:#fff;stroke:#7c3aed;stroke-width:4}
+.arr-chart .bypoint{fill:#fff;stroke:#2f6fd0;stroke-width:4}
+.arr-chart .kmpoint{fill:#be185d;stroke:none}
+.arr-chart .dspoint{fill:#0e7490;stroke:none}
+.pr-chart{width:100%;display:block;margin:6px 0 4px}
+.pr-chart text{font:600 12px/1 ui-monospace,Consolas,monospace;fill:var(--muted)}
+.pr-chart .pr-zgl{fill:none;stroke:#e45732;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.pr-chart .pr-dsl{fill:none;stroke:#0e7490;stroke-width:3;stroke-dasharray:8 5;stroke-linecap:round;stroke-linejoin:round}
+.pr-chart .pr-mml{fill:none;stroke:#168b70;stroke-width:3;stroke-dasharray:3 4;stroke-linecap:round;stroke-linejoin:round}
+.pr-chart .pr-kml{fill:none;stroke:#be185d;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.pr-chart .pr-zgp{fill:#fff;stroke:#e45732;stroke-width:4}
+.pr-chart .pr-dsp{fill:#0e7490;stroke:none}
+.pr-chart .pr-mmp{fill:#fff;stroke:#168b70;stroke-width:4}
+.pr-chart .pr-kmp{fill:#be185d;stroke:none}
+.pr-chart .value-label text{fill:var(--ink);font-weight:700;font-size:13px;font-family:"Noto Serif SC",sans-serif}
+.pr-chart .pr-note{fill:#9b7119;font-weight:700;font-size:12px;font-family:"Noto Serif SC",sans-serif}
+/* ===== 定价数据库：表格自适应（原「逐家价格史」的 .pricebook/.pb-cols/.pbi 样式已随该区块整体移除） ===== */
+@media(max-width:1000px){table{min-width:0}}
+.pb-stamp{font:600 11px/1 ui-monospace,Consolas,monospace;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap}
+@media(max-width:900px){.pb-stamp{display:inline-block;margin-top:8px;white-space:normal}}
+</style>
+<style>
+/* industry-dashboard-shell:start */
+:root{--bg:#f4f6f1;--card:#fff;--paper:#fff;--border:#dce2d8;--line:#dce2d8;
+ --text:#1d292c;--text-primary:#1d292c;--text2:#667477;--text-secondary:#667477;
+ --accent:#247052;--deep:#23483f;--green:#247052}
+body{background:#f4f6f1!important;font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif}
+.industry-shell{position:relative;z-index:101;display:flex;align-items:center;gap:10px 14px;
+ flex-wrap:wrap;padding:11px max(20px,calc((100vw - 1280px)/2));background:#23483f;
+ color:#fff;font:500 12px/1.5 "Microsoft YaHei","PingFang SC",sans-serif}
+.industry-shell *{box-sizing:border-box}
+.industry-shell a{color:#d7f2df!important;text-decoration:none!important;font-weight:700}
+.industry-shell a:hover{text-decoration:underline!important}
+.industry-shell__name{font-weight:800;font-size:13px;color:#fff}
+.industry-shell__kind{border:1px solid #91bd9e;border-radius:999px;padding:2px 8px;color:#e9f8ed}
+.industry-shell__asof{margin-left:auto;color:#e2efe5}
+body a[data-industry-legacy-back="1"]{display:none!important}
+@media(max-width:680px){.industry-shell{padding:10px 15px}.industry-shell__asof{margin-left:0;width:100%}}
+/* industry-dashboard-shell:end */
+
+/* ==== KILLLINE-STYLE-START（tab: killline）—— 作用域隔离，勿与看板类名混用 ==== */
+#killline{font-family:"SF Mono",Menlo,Consolas,"Courier New","Microsoft YaHei",monospace;-webkit-font-smoothing:antialiased;padding:2px 0 4px}
+#killline{--kl-paper:#f4f3ee; --kl-ink:#16150f; --kl-ink2:#5c5a50; --kl-line:#c9c6ba; --kl-hair:#dedbcf;
+  --kl-red:#c0392b; --kl-green:#1a7f5a;}
+#killline *{box-sizing:border-box;margin:0;padding:0}
+#killline .kl-sheet{max-width:1300px;margin:0 auto}
+#killline header{border-bottom:2px solid var(--kl-ink);padding-bottom:9px;margin-bottom:16px;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+#killline h1{font-size:17px;letter-spacing:2.4px;font-weight:700;text-transform:uppercase}
+#killline .kl-sub{font-size:10.5px;color:var(--kl-ink2);line-height:1.65;margin-top:6px;max-width:860px}
+#killline .kl-stamp{font-size:9.5px;color:var(--kl-ink2);text-align:right;line-height:1.6;white-space:nowrap;
+  border:1px solid var(--kl-line);padding:5px 9px;border-radius:3px}
+#killline .kl-stamp b{color:var(--kl-red)}
+#killline .kl-layout{display:flex;gap:16px;align-items:flex-start}
+#killline .kl-col-chart{flex:1;min-width:0}
+#killline .kl-card{border:1px solid var(--kl-ink);background:#fbfaf6;border-radius:4px;padding:12px 12px 8px;margin-bottom:14px}
+#killline .kl-card h2{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:2px}
+#killline .kl-card .kl-cap{font-size:9.5px;color:var(--kl-ink2);margin-bottom:6px;line-height:1.6}
+#killline svg.kl-chart{width:100%;height:auto;display:block}
+#killline .kl-plot-bg{fill:#fbfaf6}
+#killline .kl-grid{stroke:var(--kl-hair);stroke-width:.8;shape-rendering:crispEdges}
+#killline .kl-grid-major{stroke:#b8b4a3}
+#killline text.kl-ax{font-family:inherit;font-size:9px;fill:var(--kl-ink2)}
+#killline text.kl-tick-major{fill:var(--kl-ink);font-weight:700}
+#killline text.kl-axtitle{font-family:inherit;font-size:10px;fill:var(--kl-ink);letter-spacing:.6px}
+#killline .kl-med{stroke:var(--kl-ink2);stroke-width:1;stroke-dasharray:4 4;opacity:.75}
+#killline .kl-median-tag rect{fill:var(--kl-paper);stroke:var(--kl-line);stroke-width:.8}
+#killline .kl-median-tag text{font-family:inherit;font-size:8.5px;fill:var(--kl-ink2)}
+#killline .kl-kill-area{fill:var(--kl-red);fill-opacity:.055}
+#killline .kl-kill-line{fill:none;stroke:var(--kl-red);stroke-width:2.1;stroke-dasharray:9 5;stroke-linejoin:round}
+#killline .kl-kill-tag{font-family:inherit;font-size:9.5px;fill:var(--kl-red);font-weight:700;letter-spacing:.5px}
+#killline .kl-dot{opacity:.9;stroke:#fbfaf6;stroke-width:1.1}
+#killline .kl-dot:hover{opacity:1;stroke:var(--kl-ink);stroke-width:1.6}
+#killline .kl-dot.kl-on-frontier{stroke-width:1.6;stroke:#fbfaf6}
+#killline .kl-lead{stroke:#b3ae9c;stroke-width:.7;stroke-dasharray:2 2}
+#killline .kl-dlab{font-family:inherit;font-size:8.2px;fill:var(--kl-ink2);font-weight:700;
+  paint-order:stroke;stroke:#fbfaf6;stroke-width:2.4px;stroke-linejoin:round}
+#killline .kl-dlab.kl-hl{fill:var(--kl-ink)}
+#killline g.kl-q-good rect{fill:#e8f3ea;stroke:#a9cdb6}
+#killline g.kl-q-bad rect{fill:#f6f2df;stroke:#d8cf9e}
+#killline g.kl-q-dead rect{fill:#f9e8e4;stroke:#dcae9f}
+#killline text.kl-qz{font-family:inherit;font-size:9.5px;font-weight:700;fill:var(--kl-ink)}
+#killline text.kl-qe{font-family:inherit;font-size:7.5px;fill:var(--kl-ink2);letter-spacing:.7px}
+#killline .kl-side{width:250px;flex:0 0 250px;border:1px solid var(--kl-ink);background:#fbfaf6;border-radius:4px;padding:11px}
+#killline .kl-side h3{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;
+  border-bottom:1px solid var(--kl-line);padding-bottom:6px;margin-bottom:8px}
+#killline .kl-vrow{display:flex;align-items:center;gap:6px;font-size:9.5px;padding:3.2px 0;border-bottom:1px dotted var(--kl-hair)}
+#killline .kl-sw{width:9px;height:9px;border-radius:2px;flex:0 0 9px}
+#killline .kl-vname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#killline .kl-vcount{color:var(--kl-ink2);flex:0 0 auto}
+#killline .kl-vbest{display:none}
+#killline .kl-side h3{display:flex;align-items:baseline;justify-content:space-between}
+#killline .kl-vtools{display:flex;align-items:center;gap:7px;letter-spacing:.2px;text-transform:none}
+#killline .kl-vstat{font-size:8.5px;font-weight:700;color:var(--kl-red)}
+#killline .kl-vreset{font-family:inherit;font-size:8.5px;line-height:1;padding:2.5px 8px;border:1px solid var(--kl-line);border-radius:3px;background:transparent;color:var(--kl-ink2);cursor:pointer}
+#killline .kl-vreset:hover{border-color:var(--kl-ink);color:var(--kl-ink)}
+#killline .kl-vrow{cursor:pointer;user-select:none}
+#killline .kl-vrow:hover{background:#f3f0e7}
+#killline .kl-vrow.kl-off{opacity:.36}
+#killline .kl-vrow.kl-off .kl-vname{text-decoration:line-through;text-decoration-color:var(--kl-ink2)}
+#killline .kl-vrow.kl-off .kl-sw{background:transparent!important;box-shadow:inset 0 0 0 1.2px var(--kl-ink2)}
+#killline .kl-vhide{display:none}
+#killline .kl-side .kl-note{font-size:8.6px;color:var(--kl-ink2);line-height:1.6;margin-top:9px;padding-top:8px;border-top:1px solid var(--kl-line)}
+#killline .kl-findings{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+#killline .kl-f{border:1px solid var(--kl-ink);background:#fbfaf6;border-radius:4px;padding:10px 11px}
+#killline .kl-f .kl-k{font-size:9px;color:var(--kl-ink2);letter-spacing:1px;text-transform:uppercase}
+#killline .kl-f .kl-v{font-size:20px;font-weight:700;margin:3px 0 2px;letter-spacing:-.3px}
+#killline .kl-f .kl-v.kl-red{color:var(--kl-red)}
+#killline .kl-f .kl-v.kl-green{color:var(--kl-green)}
+#killline .kl-f p{font-size:9.2px;color:var(--kl-ink2);line-height:1.6}
+#killline .kl-source{margin-top:14px;border-top:1px solid var(--kl-line);padding-top:9px;
+  font-size:9px;color:var(--kl-ink2);line-height:1.7}
+#killline .kl-source b{color:var(--kl-ink)}
+#killline .kl-sheet{max-width:none;margin:0}
+#killline .kl-card:last-of-type{margin-bottom:0}
+@media(max-width:1000px){
+#killline .kl-layout{flex-direction:column}
+#killline .kl-side{width:100%;flex:0 0 auto}
+#killline .kl-findings{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+#killline header{flex-direction:column;align-items:flex-start}
+#killline .kl-stamp{white-space:normal;text-align:left}
+#killline .kl-findings{grid-template-columns:1fr}
+}
+/* ==== KILLLINE-STYLE-END ==== */
+/* ==== PRICING-DB-STYLE-START ==== */
+
+/* ===== 模型定价数据库（pricing tab）—— 作用域 #pricing，勿与看板类名混用 ===== */
+#pricing .db-head{margin:0 0 13px}
+#pricing .db-head h2{margin:0 0 5px;font-size:23px;line-height:1.25}
+#pricing .db-head p{margin:0;font-size:12.5px;line-height:1.62;max-width:680px}
+#pricing .db-bar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:12px 13px;
+  background:#f7f9f6;border:1px solid var(--line);border-radius:12px;margin:0 0 12px}
+#pricing .db-lbl{font:700 11px/1 ui-monospace,Consolas,monospace;color:var(--muted);
+  letter-spacing:.04em;margin-right:1px}
+#pricing .db-search{flex:0 0 210px;padding:7px 11px;font:400 12.5px/1.35 inherit;color:var(--ink);
+  background:#fff;border:1px solid var(--line);border-radius:8px;outline:none}
+#pricing .db-search:focus{border-color:var(--m);box-shadow:0 0 0 3px rgba(22,139,112,.10)}
+#pricing .db-chip{padding:6px 11px;font:600 12px/1 inherit;color:var(--muted);cursor:pointer;
+  background:#fff;border:1px solid var(--line);border-radius:999px;transition:.14s}
+#pricing .db-chip:hover{border-color:#b9c6bf;color:var(--ink)}
+#pricing .db-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+#pricing .db-sel{padding:6px 9px;font:600 12px/1 inherit;color:var(--ink);background:#fff;
+  border:1px solid var(--line);border-radius:999px;cursor:pointer;outline:none}
+#pricing .db-count{margin-left:auto;font:600 11px/1 ui-monospace,Consolas,monospace;color:var(--muted)}
+#pricing .db-count b{color:var(--ink);font-size:13px}
+#pricing .db-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+#pricing table.db-tbl{width:100%;min-width:0;border-collapse:collapse}
+#pricing .db-tbl thead th{position:sticky;top:0;z-index:2;background:#f2f5f1;
+  padding:9px 10px;font:700 11px/1.3 ui-monospace,Consolas,monospace;color:var(--muted);
+  text-align:left;white-space:nowrap;border-bottom:1px solid var(--line);cursor:pointer;
+  user-select:none;letter-spacing:.03em}
+#pricing .db-tbl thead th:hover{color:var(--ink);background:#eaeFE9}
+#pricing .db-tbl thead th.num,#pricing .db-tbl td.num{text-align:right}
+#pricing .db-tbl thead th.ctr,#pricing .db-tbl td.ctr{text-align:center}
+#pricing .db-tbl th .ar{opacity:.28;font-size:9px;margin-left:2px}
+#pricing .db-tbl th.act{color:var(--ink);background:#e6ece5}
+#pricing .db-tbl th.act .ar{opacity:1;color:var(--m)}
+#pricing .db-tbl td{padding:7px 10px;font-size:12.5px;line-height:1.45;color:var(--ink);
+  border-bottom:1px solid #edf1ed;vertical-align:middle;white-space:nowrap}
+#pricing .db-tbl tbody tr:hover td{background:#f8fbf7}
+#pricing .db-tbl tbody tr:last-child td{border-bottom:0}
+#pricing .db-tbl tbody tr.off td{color:var(--muted)}
+#pricing .db-tbl tbody tr.off td.mdl{color:#8b978f}
+#pricing .db-vend{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+#pricing .db-dot{width:7px;height:7px;border-radius:50%;background:var(--tone,var(--muted));
+  flex:0 0 auto;display:inline-block}
+#pricing td.mdl{font-family:ui-monospace,Consolas,monospace;font-size:12px;font-weight:600}
+#pricing td.mdl .tag{display:inline-block;margin-left:5px;padding:1px 5px;font:600 9.5px/1.5 inherit;
+  color:var(--muted);background:#eef2ee;border-radius:4px;vertical-align:1px}
+#pricing td.pr{font-family:ui-monospace,Consolas,monospace;font-weight:600;font-size:12px}
+#pricing td.pr .free{color:var(--m)}
+#pricing td.pm{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:var(--muted)}
+#pricing td.td-trend{color:var(--muted);font-size:12px}
+#pricing td.curb{font-family:ui-monospace,Consolas,monospace;font-size:12px;font-weight:700}
+#pricing td.curb.u{color:#1d4ed8}
+#pricing td.curb.c{color:#8b978f;font-weight:600}
+#pricing .lic{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;
+  font:700 11px/1.6 inherit;white-space:nowrap}
+#pricing .lic i{width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
+#pricing .lic-o{color:#0f6b57;background:#e4f2ed}
+#pricing .lic-w{color:#8a6410;background:#f7efdc}
+#pricing .lic-c{color:#7c8781;background:#eef1ef}
+#pricing .db-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;
+  font-size:11.5px;line-height:1.6;color:var(--muted)}
+#pricing .db-legend span{display:inline-flex;align-items:flex-start;gap:6px}
+#pricing .db-legend .k{font-weight:700;color:var(--ink);white-space:nowrap}
+#pricing .db-empty{padding:26px;text-align:center;color:var(--muted);font-size:13px}
+#pricing .db-sub{margin:14px 0 0}
+#pricing .db-sub h3{margin:0 0 3px;font-size:14px}
+#pricing .db-sub .note{margin:0 0 8px}
+#pricing .db-mini{width:100%;min-width:0;border-collapse:collapse}
+#pricing .db-mini th,#pricing .db-mini td{padding:5px 8px;font-size:12px;text-align:left;
+  border-bottom:1px solid #edf1ed}
+#pricing .db-mini th{font:700 11px/1.3 ui-monospace,Consolas,monospace;color:var(--muted);
+  background:#f2f5f1;white-space:nowrap}
+#pricing .db-mini td.n{font-family:ui-monospace,Consolas,monospace;text-align:right;
+  font-weight:600;color:var(--ink)}
+#pricing .db-mini tbody tr:last-child td{border-bottom:0}
+#pricing .db-gap{display:grid;gap:8px;margin-top:6px}
+#pricing .db-gap .g{padding:9px 11px;background:#fbfcf9;border:1px solid var(--line);border-radius:9px}
+#pricing .db-gap .g b{font-size:12.5px}
+#pricing .db-gap .g .lic{margin-left:6px;vertical-align:1px}
+#pricing .db-gap .g p{margin:4px 0 0;font-size:11.5px;line-height:1.65;color:var(--muted)}
+#pricing .db-fix{display:grid;gap:7px;margin-top:6px}
+#pricing .db-fix .g{padding:9px 11px;background:#fdf8ef;border:1px solid #e8dcc2;border-radius:9px}
+#pricing .db-fix .g b{font-size:12.5px;color:#7a5a12}
+#pricing .db-fix .g p{margin:4px 0 0;font-size:11.5px;line-height:1.65;color:#8a7a58}
+#pricing .db-pts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:5px}
+#pricing .db-pts .p{padding:9px 11px;background:#fbfcf9;border:1px solid var(--line);border-radius:9px}
+#pricing .db-pts .p .t{display:block;margin-bottom:3px;font-size:12.5px;color:var(--ink)}
+#pricing .db-pts .p span{font-size:11.5px;line-height:1.68;color:var(--muted)}
+#pricing .db-pts .p span b{font-weight:700;color:var(--ink)}
+@media (max-width:760px){
+  #pricing .db-count{margin-left:0}
+  #pricing .db-search{flex:1 1 100%}
+  #pricing .db-pts{grid-template-columns:1fr}
+}
+
+/* ==== PRICING-DB-STYLE-END ==== */
+
+
+</style></head>
+<body><!-- industry-dashboard-shell:start --><nav class="industry-shell" aria-label="行业看板统一导航"><a href="../../../工作站.html">行业看板</a><span aria-hidden="true">/</span><span class="industry-shell__name">模型性价比 · AI Labs 看板</span><span class="industry-shell__kind">专题研究</span><span class="industry-shell__asof">数据日期与口径见正文</span></nav><!-- industry-dashboard-shell:end --><!-- industry-review:start --><aside class="industry-review" style="padding:10px 20px;background:#fff8e5;color:#665424;font-size:12px;line-height:1.7;border-bottom:1px solid #e7ddbc"><strong>口径说明 · 页面修订2026-09-23</strong>｜价格记录截至2026-09-22（9/22 新发三款为发布日官宣价），官方标准价、促销、地区价及媒体记录并存。篮子为100K输入+1K输出；排名只在该负载假设下成立，逐项现价与能力指数尚待原始来源复核。</aside><!-- industry-review:end --><main class="shell">
+<header class="top"><a class="back" href="../../../工作站.html" data-industry-legacy-back="1">← 行业基本面入口</a><div class="stamp">AI LABS / PRICE × CAPABILITY MAP / 2026-09-23</div></header>
+<section class="hero"><div><div class="eyebrow">AI Labs · Price × Capability</div><h1>模型性价比<br><em>价格 × 能力象限</em></h1><p class="lede">把 35 个主流模型的「价格」与「能力」放进同一个坐标系：横轴是一次标准调用（<b>100K 输入 + 1K 输出</b>）的美元成本，纵轴是 <b>Artificial Analysis 智能指数 v4.3</b>。红色虚线为 <b>Pareto 效率前沿</b>——线以左，每一分钱都买到最多能力；线以右，同样能力有人比你便宜。第二个 tab 是中国模型 API 定价史：12 个月内从集体降价走到 K 型分化。</p></div><aside class="hero-note"><strong>性价比最优</strong>9/22 三连发改写中低价段：GPT-6 Luna 以 $0.0105 篮子给 37 分（每美元智能 3524，全场第一），接棒最便宜前沿点。同为 $0.0155，智谱 GLM-5.3-Flash 给 42 分、DeepSeek V4.1 Flash 给 39 分——锚点已从 DeepSeek 移到智谱。但 DeepSeek 在<b>速度</b>（236 vs 94 tokens/s）与<b>缓存价</b>（$0.003 vs $0.03）上仍领先约 10 倍，不能只看能力分。</aside></section>
+
+<nav class="nav" aria-label="看板章节">
+  <button class="tab active" data-tab="killline">模型性价比象限</button><button class="tab" data-tab="pricing">定价史</button>
+</nav>
+
+<section class="pane active" id="killline">
+<div class="kl-sheet">
+  <header>
+    <div>
+      <h1>The Value Map · Price vs. Capability</h1>
+      <p class="kl-sub">
+        复刻 ZenMux「Token 经济学」价值地图，把纵轴从<b>平台日用量</b>换成公开可查的
+        <b>Artificial Analysis 智能指数 v4.3</b>。（用量是 ZenMux 平台私有数据，无法复现；能力分可查、可验证。）
+        横轴沿用原文口径：一次标准 Coding / Agent 调用 = <b>100K 输入 + 1K 输出</b> token 的美元成本。
+        红色虚线为 <b>Pareto 效率前沿</b>（即性价比前沿）：线以左 = 每一分钱都买到最多能力；线以右 = 同样能力，有人比你便宜。
+        <b>智谱、DeepSeek、MiniMax、Anthropic、OpenAI 五家的模型全部标注名称</b>，其余厂商只标前沿成员与代表机型。
+      </p>
+    </div>
+    <div class="kl-stamp">
+      35 MODELS · 14 VENDORS<br>
+      五家全标注 · 19 个<br>
+      价格口径 2026-09-22<br>
+      <b>性价比最优：GPT-6 Luna</b>
+    </div>
+  </header>
+
+  <div class="kl-layout">
+    <div class="kl-col-chart">
+      <div class="kl-card">
+        <h2>① 价格 × 智能 —— 性价比象限图</h2>
+        <p class="kl-cap">点大小 = 每美元获得的智能指数（越大越划算）。虚十字为中位数，分四象限。细虚线引线 = 标签外移后的归属连线。悬停看明细。<b>红色虚线 = Pareto 前沿（性价比前沿）</b>，成员依次为：GPT-6 Luna → Qwen3.8-Flash-Next → GLM-5.3-Flash → Step 5 Preview → Muse Spark 1.3 → Claude Opus 5.5。9/22 新发的 Opus 5.5（$0.42 篮子 / 58 分）把 Claude Opus 5 与 Fable 5.1 双双压出前沿，纵轴相应上调至 60 分；最右端 Fable 5.1 与 GPT-6 Astra 仍完全重合（篮子成本同为 $1.05、智能指数同为 53），两色点叠在一点上。</p>
+        <svg id="kl-main" viewBox="0 0 1080 566" class="kl-chart">
+<rect x="0" y="0" width="1080" height="566" class="kl-plot-bg"/>
+<line x1="96.0" y1="76" x2="96.0" y2="488" class="kl-grid"/>
+<text x="96.0" y="504" class="kl-ax" text-anchor="middle">$0.005</text>
+<line x1="194.4" y1="76" x2="194.4" y2="488" class="kl-grid kl-grid-major"/>
+<text x="194.4" y="504" class="kl-ax kl-tick-major" text-anchor="middle">$0.01</text>
+<line x1="292.9" y1="76" x2="292.9" y2="488" class="kl-grid"/>
+<text x="292.9" y="504" class="kl-ax" text-anchor="middle">$0.02</text>
+<line x1="423.0" y1="76" x2="423.0" y2="488" class="kl-grid"/>
+<text x="423.0" y="504" class="kl-ax" text-anchor="middle">$0.05</text>
+<line x1="521.4" y1="76" x2="521.4" y2="488" class="kl-grid kl-grid-major"/>
+<text x="521.4" y="504" class="kl-ax kl-tick-major" text-anchor="middle">$0.10</text>
+<line x1="619.9" y1="76" x2="619.9" y2="488" class="kl-grid"/>
+<text x="619.9" y="504" class="kl-ax" text-anchor="middle">$0.20</text>
+<line x1="750.0" y1="76" x2="750.0" y2="488" class="kl-grid"/>
+<text x="750.0" y="504" class="kl-ax" text-anchor="middle">$0.50</text>
+<line x1="848.4" y1="76" x2="848.4" y2="488" class="kl-grid kl-grid-major"/>
+<text x="848.4" y="504" class="kl-ax kl-tick-major" text-anchor="middle">$1.00</text>
+<line x1="96" y1="468.4" x2="906" y2="468.4" class="kl-grid"/>
+<text x="88" y="471.9" class="kl-ax" text-anchor="end">20</text>
+<line x1="96" y1="419.3" x2="906" y2="419.3" class="kl-grid"/>
+<text x="88" y="422.8" class="kl-ax" text-anchor="end">25</text>
+<line x1="96" y1="370.3" x2="906" y2="370.3" class="kl-grid"/>
+<text x="88" y="373.8" class="kl-ax" text-anchor="end">30</text>
+<line x1="96" y1="321.2" x2="906" y2="321.2" class="kl-grid"/>
+<text x="88" y="324.7" class="kl-ax" text-anchor="end">35</text>
+<line x1="96" y1="272.2" x2="906" y2="272.2" class="kl-grid"/>
+<text x="88" y="275.7" class="kl-ax" text-anchor="end">40</text>
+<line x1="96" y1="223.1" x2="906" y2="223.1" class="kl-grid"/>
+<text x="88" y="226.6" class="kl-ax" text-anchor="end">45</text>
+<line x1="96" y1="174.1" x2="906" y2="174.1" class="kl-grid"/>
+<text x="88" y="177.6" class="kl-ax" text-anchor="end">50</text>
+<line x1="96" y1="125.0" x2="906" y2="125.0" class="kl-grid"/>
+<text x="88" y="128.5" class="kl-ax" text-anchor="end">55</text>
+<line x1="96" y1="76.0" x2="906" y2="76.0" class="kl-grid"/>
+<text x="88" y="79.5" class="kl-ax" text-anchor="end">60</text>
+<polygon points="201.3,488.0 201.3,301.6 212.8,272.2 256.7,252.6 525.2,233.0 557.9,193.7 725.2,95.6 906.0,488.0" class="kl-kill-area"/>
+<polyline points="201.3,301.6 212.8,272.2 256.7,252.6 525.2,233.0 557.9,193.7 725.2,95.6" class="kl-kill-line"/>
+<g class="kl-q-good"><rect x="106.0" y="98.0" width="142" height="30" rx="3"/><text x="114.0" y="111.0" class="kl-qz">低价 · 高能</text><text x="114.0" y="123.0" class="kl-qe">VALUE PLAYS</text></g>
+<g class="kl-q-good"><rect x="606.0" y="78.0" width="142" height="30" rx="3"/><text x="614.0" y="91.0" class="kl-qz">高价 · 高能</text><text x="614.0" y="103.0" class="kl-qe">PREMIUM</text></g>
+<g class="kl-q-bad"><rect x="106.0" y="476.0" width="142" height="30" rx="3"/><text x="114.0" y="489.0" class="kl-qz">低价 · 低能</text><text x="114.0" y="501.0" class="kl-qe">CHEAP · IGNORED</text></g>
+<g class="kl-q-dead"><rect x="754.0" y="476.0" width="142" height="30" rx="3"/><text x="762.0" y="489.0" class="kl-qz">高价 · 低能</text><text x="762.0" y="501.0" class="kl-qe">DEAD ZONE</text></g>
+<line x1="525.2" y1="76" x2="525.2" y2="488" class="kl-med"/>
+<line x1="96" y1="262.4" x2="906" y2="262.4" class="kl-med"/>
+<circle cx="855.3" cy="144.7" r="4.0" fill="#d97757" class="kl-dot" data-v="Anthropic"><title>Claude Fable 5.1 · Anthropic&#10;篮子成本 $1.05&#10;智能指数 53.0&#10;每美元智能 50&#10;输入 $10.00 / 输出 $50.00 / 1M</title></circle>
+<circle cx="855.3" cy="144.7" r="4.0" fill="#10a37f" class="kl-dot" data-v="OpenAI"><title>GPT-6 Astra · OpenAI&#10;篮子成本 $1.05&#10;智能指数 53.0&#10;每美元智能 50&#10;输入 $10.00 / 输出 $50.00 / 1M</title></circle>
+<circle cx="756.9" cy="164.3" r="5.5" fill="#d97757" class="kl-dot" data-v="Anthropic"><title>Claude Opus 5 · Anthropic&#10;篮子成本 $0.525&#10;智能指数 51.0&#10;每美元智能 97&#10;输入 $5.00 / 输出 $25.00 / 1M</title></circle>
+<circle cx="756.9" cy="252.6" r="5.1" fill="#d97757" class="kl-dot" data-v="Anthropic"><title>Claude Opus 4.8 · Anthropic&#10;篮子成本 $0.525&#10;智能指数 42.0&#10;每美元智能 80&#10;输入 $5.00 / 输出 $25.00 / 1M</title></circle>
+<circle cx="725.2" cy="203.5" r="5.9" fill="#10a37f" class="kl-dot" data-v="OpenAI"><title>GPT-5.6 Sol · OpenAI&#10;篮子成本 $0.420&#10;智能指数 47.0&#10;每美元智能 112&#10;输入 $4.00 / 输出 $20.00 / 1M</title></circle>
+<circle cx="725.2" cy="95.6" r="6.4" fill="#d97757" class="kl-dot kl-on-frontier" data-v="Anthropic"><title>Claude Opus 5.5 · Anthropic&#10;篮子成本 $0.420&#10;智能指数 58.0&#10;每美元智能 138&#10;输入 $4.00 / 输出 $20.00 / 1M</title></circle>
+<circle cx="684.4" cy="233.0" r="6.4" fill="#be185d" class="kl-dot" data-v="Moonshot"><title>Kimi K3 · Moonshot&#10;篮子成本 $0.315&#10;智能指数 44.0&#10;每美元智能 140&#10;输入 $3.00 / 输出 $15.00 / 1M</title></circle>
+<circle cx="628.1" cy="252.6" r="7.2" fill="#10a37f" class="kl-dot" data-v="OpenAI"><title>GPT-5.6 Terra · OpenAI&#10;篮子成本 $0.212&#10;智能指数 42.0&#10;每美元智能 198&#10;输入 $2.00 / 输出 $12.00 / 1M</title></circle>
+<circle cx="628.1" cy="370.3" r="6.4" fill="#4285f4" class="kl-dot" data-v="Google"><title>Gemini 3.1 Pro Prev. · Google&#10;篮子成本 $0.212&#10;智能指数 30.0&#10;每美元智能 142&#10;输入 $2.00 / 输出 $12.00 / 1M</title></circle>
+<circle cx="626.8" cy="291.8" r="7.0" fill="#d97757" class="kl-dot" data-v="Anthropic"><title>Claude Sonnet 5 · Anthropic&#10;篮子成本 $0.210&#10;智能指数 38.0&#10;每美元智能 181&#10;输入 $2.00 / 输出 $10.00 / 1M</title></circle>
+<circle cx="626.8" cy="193.7" r="7.6" fill="#10a37f" class="kl-dot" data-v="OpenAI"><title>GPT-6 Sol · OpenAI&#10;篮子成本 $0.210&#10;智能指数 48.0&#10;每美元智能 229&#10;输入 $2.00 / 输出 $10.00 / 1M</title></circle>
+<circle cx="624.1" cy="213.3" r="7.5" fill="#1f2937" class="kl-dot" data-v="xAI"><title>Grok 4.7 · xAI&#10;篮子成本 $0.206&#10;智能指数 46.0&#10;每美元智能 223&#10;输入 $2.00 / 输出 $6.00 / 1M</title></circle>
+<circle cx="624.1" cy="233.0" r="7.4" fill="#1f2937" class="kl-dot" data-v="xAI"><title>Grok 4.6 · xAI&#10;篮子成本 $0.206&#10;智能指数 44.0&#10;每美元智能 214&#10;输入 $2.00 / 输出 $6.00 / 1M</title></circle>
+<circle cx="624.1" cy="223.1" r="7.5" fill="#7c3aed" class="kl-dot" data-v="Alibaba"><title>Qwen3.8 Max · Alibaba&#10;篮子成本 $0.206&#10;智能指数 45.0&#10;每美元智能 218&#10;输入 $2.00 / 输出 $6.00 / 1M</title></circle>
+<circle cx="624.1" cy="272.2" r="7.2" fill="#7c3aed" class="kl-dot" data-v="Alibaba"><title>Qwen3.8 2.4T A95B · Alibaba&#10;篮子成本 $0.206&#10;智能指数 40.0&#10;每美元智能 194&#10;输入 $2.00 / 输出 $6.00 / 1M</title></circle>
+<circle cx="573.6" cy="223.1" r="8.3" fill="#dc2626" class="kl-dot" data-v="Z.ai"><title>GLM-5.3 · Z.ai&#10;篮子成本 $0.144&#10;智能指数 45.0&#10;每美元智能 312&#10;输入 $1.40 / 输出 $4.40 / 1M</title></circle>
+<circle cx="557.9" cy="193.7" r="8.7" fill="#6366f1" class="kl-dot kl-on-frontier" data-v="Meta"><title>Muse Spark 1.3 · Meta&#10;篮子成本 $0.129&#10;智能指数 48.0&#10;每美元智能 371&#10;输入 $1.25 / 输出 $4.25 / 1M</title></circle>
+<circle cx="525.2" cy="233.0" r="9.0" fill="#0891b2" class="kl-dot kl-on-frontier" data-v="StepFun"><title>Step 5 Preview · StepFun&#10;篮子成本 $0.103&#10;智能指数 44.0&#10;每美元智能 428&#10;输入 $1.00 / 输出 $2.70 / 1M</title></circle>
+<circle cx="487.5" cy="262.4" r="9.5" fill="#4285f4" class="kl-dot" data-v="Google"><title>Gemini 3.8 Flash · Google&#10;篮子成本 $0.0788&#10;智能指数 41.0&#10;每美元智能 521&#10;输入 $0.75 / 输出 $3.75 / 1M</title></circle>
+<circle cx="479.1" cy="409.5" r="8.6" fill="#be185d" class="kl-dot" data-v="Moonshot"><title>Kimi K2.7 Code · Moonshot&#10;篮子成本 $0.0742&#10;智能指数 26.0&#10;每美元智能 350&#10;输入 $0.71 / 输出 $3.21 / 1M</title></circle>
+<circle cx="466.6" cy="311.4" r="9.5" fill="#4d6bfe" class="kl-dot" data-v="DeepSeek"><title>DeepSeek V4 Pro 0813 · DeepSeek&#10;篮子成本 $0.0680&#10;智能指数 36.0&#10;每美元智能 530&#10;输入 $0.66 / 输出 $1.98 / 1M</title></circle>
+<circle cx="464.6" cy="331.0" r="9.4" fill="#dc2626" class="kl-dot" data-v="Z.ai"><title>GLM-5.2 · Z.ai&#10;篮子成本 $0.0670&#10;智能指数 34.0&#10;每美元智能 507&#10;输入 $0.65 / 输出 $2.04 / 1M</title></circle>
+<circle cx="385.0" cy="252.6" r="11.3" fill="#dc2626" class="kl-dot" data-v="Z.ai"><title>GLM-5.3-FlashX · Z.ai&#10;篮子成本 $0.0382&#10;智能指数 42.0&#10;每美元智能 1098&#10;输入 $0.37 / 输出 $1.25 / 1M</title></circle>
+<circle cx="365.2" cy="419.3" r="10.4" fill="#7c3aed" class="kl-dot" data-v="Alibaba"><title>Qwen3.7 Plus · Alibaba&#10;篮子成本 $0.0333&#10;智能指数 25.0&#10;每美元智能 751&#10;输入 $0.32 / 输出 $1.28 / 1M</title></circle>
+<circle cx="361.8" cy="448.8" r="10.1" fill="#4285f4" class="kl-dot" data-v="Google"><title>Gemini 3.5 Flash-Lite · Google&#10;篮子成本 $0.0325&#10;智能指数 22.0&#10;每美元智能 677&#10;输入 $0.30 / 输出 $2.50 / 1M</title></circle>
+<circle cx="356.0" cy="380.1" r="10.9" fill="#168b70" class="kl-dot" data-v="MiniMax"><title>MiniMax M3 · MiniMax&#10;篮子成本 $0.0312&#10;智能指数 29.0&#10;每美元智能 930&#10;输入 $0.30 / 输出 $1.20 / 1M</title></circle>
+<circle cx="356.0" cy="448.8" r="10.2" fill="#84cc16" class="kl-dot" data-v="KwaiKAT"><title>KAT-Coder-Pro V2 · KwaiKAT&#10;篮子成本 $0.0312&#10;智能指数 22.0&#10;每美元智能 705&#10;输入 $0.30 / 输出 $1.20 / 1M</title></circle>
+<circle cx="310.6" cy="321.2" r="12.1" fill="#4d6bfe" class="kl-dot" data-v="DeepSeek"><title>DeepSeek V4 Flash 0731 · DeepSeek&#10;篮子成本 $0.0227&#10;智能指数 35.0&#10;每美元智能 1545&#10;输入 $0.22 / 输出 $0.66 / 1M</title></circle>
+<circle cx="301.1" cy="301.6" r="12.3" fill="#10a37f" class="kl-dot" data-v="OpenAI"><title>GPT-5.6 Luna · OpenAI&#10;篮子成本 $0.0212&#10;智能指数 37.0&#10;每美元智能 1745&#10;输入 $0.20 / 输出 $1.20 / 1M</title></circle>
+<circle cx="257.6" cy="282.0" r="13.2" fill="#4d6bfe" class="kl-dot" data-v="DeepSeek"><title>DeepSeek V4.1 Flash · DeepSeek&#10;篮子成本 $0.0156&#10;智能指数 39.0&#10;每美元智能 2500&#10;输入 $0.15 / 输出 $0.60 / 1M</title></circle>
+<circle cx="256.7" cy="252.6" r="13.4" fill="#dc2626" class="kl-dot kl-on-frontier" data-v="Z.ai"><title>GLM-5.3-Flash · Z.ai&#10;篮子成本 $0.0155&#10;智能指数 42.0&#10;每美元智能 2710&#10;输入 $0.15 / 输出 $0.50 / 1M</title></circle>
+<circle cx="245.0" cy="419.3" r="12.4" fill="#f97316" class="kl-dot" data-v="Xiaomi"><title>MiMo-V2.5 · Xiaomi&#10;篮子成本 $0.0143&#10;智能指数 25.0&#10;每美元智能 1751&#10;输入 $0.14 / 输出 $0.28 / 1M</title></circle>
+<circle cx="237.4" cy="419.3" r="12.5" fill="#0ea5e9" class="kl-dot" data-v="Tencent"><title>Hy3 · Tencent&#10;篮子成本 $0.0135&#10;智能指数 25.0&#10;每美元智能 1848&#10;输入 $0.13 / 输出 $0.53 / 1M</title></circle>
+<circle cx="212.8" cy="272.2" r="14.0" fill="#7c3aed" class="kl-dot kl-on-frontier" data-v="Alibaba"><title>Qwen3.8-Flash-Next · Alibaba&#10;篮子成本 $0.0114&#10;智能指数 40.0&#10;每美元智能 3515&#10;输入 $0.11 / 输出 $0.38 / 1M</title></circle>
+<circle cx="201.3" cy="301.6" r="14.0" fill="#10a37f" class="kl-dot kl-on-frontier" data-v="OpenAI"><title>GPT-6 Luna · OpenAI&#10;篮子成本 $0.0105&#10;智能指数 37.0&#10;每美元智能 3524&#10;输入 $0.10 / 输出 $0.50 / 1M</title></circle>
+<line x1="257.6" y1="282.0" x2="305.3" y2="269.8" class="kl-lead"/>
+<line x1="525.2" y1="233.0" x2="503.6" y2="219.8" class="kl-lead"/>
+<line x1="212.8" y1="272.2" x2="184.7" y2="311.8" class="kl-lead"/>
+<text x="612.9" y="256.1" class="kl-dlab kl-hl" text-anchor="end" data-v="OpenAI">GPT-5.6 Terra</text>
+<text x="639.8" y="281.7" class="kl-dlab kl-hl" text-anchor="start" data-v="Anthropic">Claude Sonnet 5</text>
+<text x="865.3" y="137.7" class="kl-dlab kl-hl" text-anchor="start" data-v="Anthropic">Fable 5.1</text>
+<text x="745.4" y="155.8" class="kl-dlab kl-hl" text-anchor="end" data-v="Anthropic">Claude Opus 5</text>
+<text x="845.3" y="137.7" class="kl-dlab kl-hl" text-anchor="end" data-v="OpenAI">GPT-6 Astra</text>
+<text x="737.1" y="194.6" class="kl-dlab kl-hl" text-anchor="start" data-v="OpenAI">GPT-5.6 Sol</text>
+<text x="319.5" y="286.3" class="kl-dlab kl-hl" text-anchor="start" data-v="OpenAI">GPT-5.6 Luna</text>
+<text x="305.3" y="273.8" class="kl-dlab kl-hl" text-anchor="start" data-v="DeepSeek">DeepSeek V4.1 Flash</text>
+<text x="482.2" y="332.0" class="kl-dlab kl-hl" text-anchor="start" data-v="DeepSeek">DeepSeek V4 Pro 0813</text>
+<text x="290.5" y="324.7" class="kl-dlab kl-hl" text-anchor="end" data-v="DeepSeek">DeepSeek V4 Flash 0731</text>
+<text x="559.3" y="211.8" class="kl-dlab kl-hl" text-anchor="end" data-v="Z.ai">GLM-5.3</text>
+<text x="276.1" y="236.2" class="kl-dlab kl-hl" text-anchor="start" data-v="Z.ai">GLM-5.3-Flash</text>
+<text x="480.1" y="318.6" class="kl-dlab kl-hl" text-anchor="start" data-v="Z.ai">GLM-5.2</text>
+<text x="372.9" y="366.3" class="kl-dlab kl-hl" text-anchor="start" data-v="MiniMax">MiniMax M3</text>
+<text x="768.0" y="244.5" class="kl-dlab kl-hl" text-anchor="start" data-v="Anthropic">Claude Opus 4.8</text>
+<text x="402.2" y="238.3" class="kl-dlab kl-hl" text-anchor="start" data-v="Z.ai">GLM-5.3-FlashX</text>
+<text x="637.6" y="202.8" class="kl-dlab" text-anchor="start" data-v="xAI">Grok 4.7</text>
+<text x="503.6" y="223.8" class="kl-dlab" text-anchor="end" data-v="StepFun">Step 5 Preview</text>
+<text x="572.6" y="182.0" class="kl-dlab" text-anchor="start" data-v="Meta">Muse Spark 1.3</text>
+<text x="487.5" y="287.9" class="kl-dlab" text-anchor="middle" data-v="Google">Gemini 3.8 Flash</text>
+<text x="184.7" y="315.8" class="kl-dlab" text-anchor="end" data-v="Alibaba">Qwen3.8-Flash-Next</text>
+<text x="696.8" y="223.6" class="kl-dlab" text-anchor="start" data-v="Moonshot">Kimi K3</text>
+<text x="185.3" y="296.6" class="kl-dlab kl-hl" text-anchor="end" data-v="OpenAI">GPT-6 Luna</text>
+<text x="616.8" y="205.0" class="kl-dlab kl-hl" text-anchor="end" data-v="OpenAI">GPT-6 Sol</text>
+<text x="734.7" y="115.0" class="kl-dlab kl-hl" text-anchor="start" data-v="Anthropic">Claude Opus 5.5</text>
+<text x="501" y="526" class="kl-axtitle" text-anchor="middle">标准调用篮子成本 · 100K input + 1K output（美元，对数轴）</text>
+<text x="40" y="282" class="kl-axtitle" transform="rotate(-90 40 282)" text-anchor="middle">Artificial Analysis 智能指数 v4.3</text>
+<g class="kl-median-tag"><rect x="530.2" y="464" width="128" height="15" rx="2"/><text x="535.2" y="475">中位成本 $0.103 · 中位智能 41</text></g>
+<text x="401.6" y="156.2" class="kl-kill-tag">性价比前沿 = Pareto 效率前沿</text>
+</svg>
+      </div>
+      <div class="kl-card">
+        <h2>② 价格 × 输出速度</h2>
+        <p class="kl-cap">同样口径下的速度轴。DeepSeek 的优势在智能上已被 GLM-5.3-Flash 反超，但在速度与缓存上仍然领先（V4.1 Flash 236 t/s、缓存 $0.003 vs GLM-5.3-Flash 94 t/s、$0.03）。9/22 新发的 GPT-6 Sol / GPT-6 Luna / Claude Opus 5.5 尚无 AA 实测输出速度，未上图——本图仍为 32 点。</p>
+        <svg viewBox="0 0 1080 552" class="kl-chart">
+<rect x="0" y="0" width="1080" height="552" class="kl-plot-bg"/>
+<line x1="96.0" y1="76" x2="96.0" y2="488" class="kl-grid"/>
+<text x="96.0" y="504" class="kl-ax" text-anchor="middle">$0.005</text>
+<line x1="194.4" y1="76" x2="194.4" y2="488" class="kl-grid kl-grid-major"/>
+<text x="194.4" y="504" class="kl-ax kl-tick-major" text-anchor="middle">$0.01</text>
+<line x1="292.9" y1="76" x2="292.9" y2="488" class="kl-grid"/>
+<text x="292.9" y="504" class="kl-ax" text-anchor="middle">$0.02</text>
+<line x1="423.0" y1="76" x2="423.0" y2="488" class="kl-grid"/>
+<text x="423.0" y="504" class="kl-ax" text-anchor="middle">$0.05</text>
+<line x1="521.4" y1="76" x2="521.4" y2="488" class="kl-grid kl-grid-major"/>
+<text x="521.4" y="504" class="kl-ax kl-tick-major" text-anchor="middle">$0.10</text>
+<line x1="619.9" y1="76" x2="619.9" y2="488" class="kl-grid"/>
+<text x="619.9" y="504" class="kl-ax" text-anchor="middle">$0.20</text>
+<line x1="750.0" y1="76" x2="750.0" y2="488" class="kl-grid"/>
+<text x="750.0" y="504" class="kl-ax" text-anchor="middle">$0.50</text>
+<line x1="848.4" y1="76" x2="848.4" y2="488" class="kl-grid kl-grid-major"/>
+<text x="848.4" y="504" class="kl-ax kl-tick-major" text-anchor="middle">$1.00</text>
+<line x1="96" y1="488.0" x2="906" y2="488.0" class="kl-grid"/>
+<text x="88" y="491.5" class="kl-ax" text-anchor="end">25</text>
+<line x1="96" y1="421.0" x2="906" y2="421.0" class="kl-grid"/>
+<text x="88" y="424.5" class="kl-ax" text-anchor="end">40</text>
+<line x1="96" y1="363.2" x2="906" y2="363.2" class="kl-grid"/>
+<text x="88" y="366.7" class="kl-ax" text-anchor="end">60</text>
+<line x1="96" y1="290.4" x2="906" y2="290.4" class="kl-grid"/>
+<text x="88" y="293.9" class="kl-ax" text-anchor="end">100</text>
+<line x1="96" y1="223.4" x2="906" y2="223.4" class="kl-grid"/>
+<text x="88" y="226.9" class="kl-ax" text-anchor="end">160</text>
+<line x1="96" y1="159.8" x2="906" y2="159.8" class="kl-grid"/>
+<text x="88" y="163.3" class="kl-ax" text-anchor="end">250</text>
+<line x1="96" y1="92.8" x2="906" y2="92.8" class="kl-grid"/>
+<text x="88" y="96.3" class="kl-ax" text-anchor="end">400</text>
+<circle cx="855.3" cy="343.3" r="4.0" fill="#d97757" class="kl-dot"><title>Claude Fable 5.1 · Anthropic&#10;69 tokens/s&#10;篮子成本 $1.05&#10;智能 53.0</title></circle>
+<circle cx="855.3" cy="343.3" r="4.0" fill="#10a37f" class="kl-dot"><title>GPT-6 Astra · OpenAI&#10;69 tokens/s&#10;篮子成本 $1.05&#10;智能 53.0</title></circle>
+<circle cx="756.9" cy="360.9" r="5.5" fill="#d97757" class="kl-dot"><title>Claude Opus 5 · Anthropic&#10;61 tokens/s&#10;篮子成本 $0.525&#10;智能 51.0</title></circle>
+<circle cx="756.9" cy="333.3" r="5.1" fill="#d97757" class="kl-dot"><title>Claude Opus 4.8 · Anthropic&#10;74 tokens/s&#10;篮子成本 $0.525&#10;智能 42.0</title></circle>
+<circle cx="725.2" cy="327.7" r="5.9" fill="#10a37f" class="kl-dot"><title>GPT-5.6 Sol · OpenAI&#10;77 tokens/s&#10;篮子成本 $0.420&#10;智能 47.0</title></circle>
+<circle cx="684.4" cy="410.7" r="6.4" fill="#be185d" class="kl-dot"><title>Kimi K3 · Moonshot&#10;43 tokens/s&#10;篮子成本 $0.315&#10;智能 44.0</title></circle>
+<circle cx="628.1" cy="280.8" r="7.2" fill="#10a37f" class="kl-dot"><title>GPT-5.6 Terra · OpenAI&#10;107 tokens/s&#10;篮子成本 $0.212&#10;智能 42.0</title></circle>
+<circle cx="628.1" cy="259.7" r="6.4" fill="#4285f4" class="kl-dot"><title>Gemini 3.1 Pro Prev. · Google&#10;124 tokens/s&#10;篮子成本 $0.212&#10;智能 30.0</title></circle>
+<circle cx="626.8" cy="320.4" r="7.0" fill="#d97757" class="kl-dot"><title>Claude Sonnet 5 · Anthropic&#10;81 tokens/s&#10;篮子成本 $0.210&#10;智能 38.0</title></circle>
+<circle cx="624.1" cy="347.5" r="7.4" fill="#1f2937" class="kl-dot"><title>Grok 4.6 · xAI&#10;67 tokens/s&#10;篮子成本 $0.206&#10;智能 44.0</title></circle>
+<circle cx="624.1" cy="424.6" r="7.5" fill="#7c3aed" class="kl-dot"><title>Qwen3.8 Max · Alibaba&#10;39 tokens/s&#10;篮子成本 $0.206&#10;智能 45.0</title></circle>
+<circle cx="624.1" cy="421.0" r="7.2" fill="#7c3aed" class="kl-dot"><title>Qwen3.8 2.4T A95B · Alibaba&#10;40 tokens/s&#10;篮子成本 $0.206&#10;智能 40.0</title></circle>
+<circle cx="573.6" cy="360.9" r="8.3" fill="#dc2626" class="kl-dot"><title>GLM-5.3 · Z.ai&#10;61 tokens/s&#10;篮子成本 $0.144&#10;智能 45.0</title></circle>
+<circle cx="557.9" cy="165.0" r="8.7" fill="#6366f1" class="kl-dot"><title>Muse Spark 1.3 · Meta&#10;241 tokens/s&#10;篮子成本 $0.129&#10;智能 48.0</title></circle>
+<circle cx="525.2" cy="302.3" r="9.0" fill="#0891b2" class="kl-dot"><title>Step 5 Preview · StepFun&#10;92 tokens/s&#10;篮子成本 $0.103&#10;智能 44.0</title></circle>
+<circle cx="487.5" cy="114.3" r="9.5" fill="#4285f4" class="kl-dot"><title>Gemini 3.8 Flash · Google&#10;344 tokens/s&#10;篮子成本 $0.0788&#10;智能 41.0</title></circle>
+<circle cx="479.1" cy="358.5" r="8.6" fill="#be185d" class="kl-dot"><title>Kimi K2.7 Code · Moonshot&#10;62 tokens/s&#10;篮子成本 $0.0742&#10;智能 26.0</title></circle>
+<circle cx="466.6" cy="279.4" r="9.5" fill="#4d6bfe" class="kl-dot"><title>DeepSeek V4 Pro 0813 · DeepSeek&#10;108 tokens/s&#10;篮子成本 $0.0680&#10;智能 36.0</title></circle>
+<circle cx="385.0" cy="191.6" r="11.3" fill="#dc2626" class="kl-dot"><title>GLM-5.3-FlashX · Z.ai&#10;200 tokens/s&#10;篮子成本 $0.0382&#10;智能 42.0</title></circle>
+<circle cx="365.2" cy="343.3" r="10.4" fill="#7c3aed" class="kl-dot"><title>Qwen3.7 Plus · Alibaba&#10;69 tokens/s&#10;篮子成本 $0.0333&#10;智能 25.0</title></circle>
+<circle cx="361.8" cy="95.7" r="10.1" fill="#4285f4" class="kl-dot"><title>Gemini 3.5 Flash-Lite · Google&#10;392 tokens/s&#10;篮子成本 $0.0325&#10;智能 22.0</title></circle>
+<circle cx="356.0" cy="215.6" r="10.9" fill="#168b70" class="kl-dot"><title>MiniMax M3 · MiniMax&#10;169 tokens/s&#10;篮子成本 $0.0312&#10;智能 29.0</title></circle>
+<circle cx="310.6" cy="174.8" r="12.1" fill="#4d6bfe" class="kl-dot"><title>DeepSeek V4 Flash 0731 · DeepSeek&#10;225 tokens/s&#10;篮子成本 $0.0227&#10;智能 35.0</title></circle>
+<circle cx="301.1" cy="219.0" r="12.3" fill="#10a37f" class="kl-dot"><title>GPT-5.6 Luna · OpenAI&#10;165 tokens/s&#10;篮子成本 $0.0212&#10;智能 37.0</title></circle>
+<circle cx="257.6" cy="168.0" r="13.2" fill="#4d6bfe" class="kl-dot"><title>DeepSeek V4.1 Flash · DeepSeek&#10;236 tokens/s&#10;篮子成本 $0.0156&#10;智能 39.0</title></circle>
+<circle cx="256.7" cy="299.2" r="13.4" fill="#dc2626" class="kl-dot"><title>GLM-5.3-Flash · Z.ai&#10;94 tokens/s&#10;篮子成本 $0.0155&#10;智能 42.0</title></circle>
+<circle cx="245.0" cy="444.2" r="12.4" fill="#f97316" class="kl-dot"><title>MiMo-V2.5 · Xiaomi&#10;34 tokens/s&#10;篮子成本 $0.0143&#10;智能 25.0</title></circle>
+<circle cx="237.4" cy="305.4" r="12.5" fill="#0ea5e9" class="kl-dot"><title>Hy3 · Tencent&#10;90 tokens/s&#10;篮子成本 $0.0135&#10;智能 25.0</title></circle>
+<circle cx="212.8" cy="360.9" r="14.0" fill="#7c3aed" class="kl-dot"><title>Qwen3.8-Flash-Next · Alibaba&#10;61 tokens/s&#10;篮子成本 $0.0114&#10;智能 40.0</title></circle>
+<line x1="725.2" y1="327.7" x2="756.3" y2="308.8" class="kl-lead"/>
+<text x="745.4" y="352.3" class="kl-dlab kl-hl" text-anchor="end">Claude Opus 5</text>
+<text x="768.0" y="325.2" class="kl-dlab kl-hl" text-anchor="start">Claude Opus 4.8</text>
+<text x="639.8" y="310.4" class="kl-dlab kl-hl" text-anchor="start">Claude Sonnet 5</text>
+<text x="756.3" y="312.8" class="kl-dlab kl-hl" text-anchor="start">GPT-5.6 Sol</text>
+<text x="641.4" y="270.5" class="kl-dlab kl-hl" text-anchor="start">GPT-5.6 Terra</text>
+<text x="865.3" y="336.3" class="kl-dlab kl-hl" text-anchor="start">Fable 5.1</text>
+<text x="855.3" y="363.3" class="kl-dlab kl-hl" text-anchor="middle">GPT-6 Astra</text>
+<text x="301.1" y="198.7" class="kl-dlab kl-hl" text-anchor="middle">GPT-5.6 Luna</text>
+<text x="328.7" y="159.7" class="kl-dlab kl-hl" text-anchor="start">DeepSeek V4 Flash 0731</text>
+<text x="276.1" y="282.8" class="kl-dlab kl-hl" text-anchor="start">GLM-5.3-Flash</text>
+<text x="402.2" y="177.3" class="kl-dlab kl-hl" text-anchor="start">GLM-5.3-FlashX</text>
+<text x="356.0" y="242.5" class="kl-dlab kl-hl" text-anchor="middle">MiniMax M3</text>
+<text x="257.6" y="146.8" class="kl-dlab kl-hl" text-anchor="middle">DeepSeek V4.1 Flash</text>
+<text x="466.6" y="261.9" class="kl-dlab kl-hl" text-anchor="middle">DeepSeek V4 Pro 0813</text>
+<text x="573.6" y="344.6" class="kl-dlab kl-hl" text-anchor="middle">GLM-5.3</text>
+<text x="508.2" y="305.8" class="kl-dlab" text-anchor="end">Step 5 Preview</text>
+<text x="343.7" y="99.2" class="kl-dlab" text-anchor="end">Gemini 3.5 Flash-Lite</text>
+<text x="696.8" y="401.3" class="kl-dlab" text-anchor="start">Kimi K3</text>
+<text x="572.6" y="153.3" class="kl-dlab" text-anchor="start">Muse Spark 1.3</text>
+<text x="501" y="526" class="kl-axtitle" text-anchor="middle">标准调用篮子成本（美元，对数轴）</text>
+<text x="40" y="282" class="kl-axtitle" transform="rotate(-90 40 282)" text-anchor="middle">输出速度 · tokens/s（对数轴）</text>
+</svg>
+      </div>
+    </div>
+
+    <aside class="kl-side">
+      <h3>Makers · 14<span class="kl-vtools"><span class="kl-vstat" hidden></span><button class="kl-vreset" type="button" hidden>全显</button></span></h3>
+      <div class="kl-vrow" data-v="OpenAI"><span class="kl-sw" style="background:#10a37f"></span><span class="kl-vname">OpenAI ★</span><span class="kl-vcount">6</span><span class="kl-vbest">GPT-6 Luna</span></div>
+<div class="kl-vrow" data-v="Alibaba"><span class="kl-sw" style="background:#7c3aed"></span><span class="kl-vname">Alibaba</span><span class="kl-vcount">4</span><span class="kl-vbest">Qwen3.8-Flash-Next</span></div>
+<div class="kl-vrow" data-v="Z.ai"><span class="kl-sw" style="background:#dc2626"></span><span class="kl-vname">Z.ai ★</span><span class="kl-vcount">4</span><span class="kl-vbest">GLM-5.3-Flash</span></div>
+<div class="kl-vrow" data-v="DeepSeek"><span class="kl-sw" style="background:#4d6bfe"></span><span class="kl-vname">DeepSeek ★</span><span class="kl-vcount">3</span><span class="kl-vbest">DeepSeek V4.1 Flash</span></div>
+<div class="kl-vrow" data-v="Tencent"><span class="kl-sw" style="background:#0ea5e9"></span><span class="kl-vname">Tencent</span><span class="kl-vcount">1</span><span class="kl-vbest">Hy3</span></div>
+<div class="kl-vrow" data-v="Xiaomi"><span class="kl-sw" style="background:#f97316"></span><span class="kl-vname">Xiaomi</span><span class="kl-vcount">1</span><span class="kl-vbest">MiMo-V2.5</span></div>
+<div class="kl-vrow" data-v="MiniMax"><span class="kl-sw" style="background:#168b70"></span><span class="kl-vname">MiniMax ★</span><span class="kl-vcount">1</span><span class="kl-vbest">MiniMax M3</span></div>
+<div class="kl-vrow" data-v="KwaiKAT"><span class="kl-sw" style="background:#84cc16"></span><span class="kl-vname">KwaiKAT</span><span class="kl-vcount">1</span><span class="kl-vbest">KAT-Coder-Pro V2</span></div>
+<div class="kl-vrow" data-v="Google"><span class="kl-sw" style="background:#4285f4"></span><span class="kl-vname">Google</span><span class="kl-vcount">3</span><span class="kl-vbest">Gemini 3.5 Flash-Lite</span></div>
+<div class="kl-vrow" data-v="StepFun"><span class="kl-sw" style="background:#0891b2"></span><span class="kl-vname">StepFun</span><span class="kl-vcount">1</span><span class="kl-vbest">Step 5 Preview</span></div>
+<div class="kl-vrow" data-v="Meta"><span class="kl-sw" style="background:#6366f1"></span><span class="kl-vname">Meta</span><span class="kl-vcount">1</span><span class="kl-vbest">Muse Spark 1.3</span></div>
+<div class="kl-vrow" data-v="Moonshot"><span class="kl-sw" style="background:#be185d"></span><span class="kl-vname">Moonshot</span><span class="kl-vcount">2</span><span class="kl-vbest">Kimi K2.7 Code</span></div>
+<div class="kl-vrow" data-v="xAI"><span class="kl-sw" style="background:#1f2937"></span><span class="kl-vname">xAI</span><span class="kl-vcount">2</span><span class="kl-vbest">Grok 4.7</span></div>
+<div class="kl-vrow" data-v="Anthropic"><span class="kl-sw" style="background:#d97757"></span><span class="kl-vname">Anthropic ★</span><span class="kl-vcount">5</span><span class="kl-vbest">Claude Sonnet 5</span></div>
+      <p class="kl-note">按最高「每美元智能」排序。各厂商点色对应左图；标 <b>★</b> 的五家为全模型标注名称。</p>
+      <p class="kl-note">未纳入：豆包 Seed 2.1 系列、文心 ERNIE 5.1 —— 有定价但 Artificial Analysis 尚未给出独立智能分，无法进入能力轴。</p>
+    </aside>
+  </div>
+
+  <div class="kl-findings">
+    <div class="kl-f">
+      <div class="kl-k">性价比王座易主</div>
+      <div class="kl-v kl-red">GLM-5.3-Flash</div>
+      <p>同样 $0.0155 的篮子成本，智谱给 <b>42 分</b>，DeepSeek V4.1 Flash 给 <b>39 分</b>。6 月原文的「斩杀线」是 DeepSeek V4 Pro（$0.044），如今中低价段被智谱接走。</p>
+    </div>
+    <div class="kl-f">
+      <div class="kl-k">同能力最大价差</div>
+      <div class="kl-v kl-red">33.9×</div>
+      <p>同为 42 分：GLM-5.3-Flash $0.0155 ｜ GPT-5.6 Terra $0.212 ｜ Claude Opus 4.8 $0.525。价格差 34 倍，能力一模一样。</p>
+    </div>
+    <div class="kl-f">
+      <div class="kl-k">最便宜前沿点易主</div>
+      <div class="kl-v kl-green">GPT-6 Luna</div>
+      <p>9/22 GPT-6 Luna（$0.10/$0.50）以 $0.0105 篮子 / 37 分接棒最便宜前沿点，每美元智能 3524 全场第一；第二、三位仍是中国模型（Qwen3.8-Flash-Next、GLM-5.3-Flash），中国厂商依旧是「价格锚点制定者」。</p>
+    </div>
+    <div class="kl-f">
+      <div class="kl-k">最高档跳价出现折角</div>
+      <div class="kl-v">3.3× / +10 分</div>
+      <p>从 48 分（Muse Spark 1.3 $0.129）到 58 分（Claude Opus 5.5 $0.420）：价格涨 3.3 倍换来 <b>+10 分</b>，远比旧前沿 48→51 的 4.1×/+3 分划算——旗舰第一次「既登顶又降价」，58 分档单价反比 53 分档（$1.05）便宜 2.5 倍。</p>
+    </div>
+  </div>
+
+  <p class="kl-source">
+    <b>口径与来源</b>：篮子成本 P = 0.1 × 输入价 + 0.001 × 输出价（美元/百万 token），与 ZenMux 原文完全一致 —— 用该公式反算原文锚点，DeepSeek V4 Pro 得 $0.04437、GLM 5.2 得 $0.1444，与文中数字逐位吻合。
+    价格为厂商官方**国际站标价**（美元）；DeepSeek 取闲时档、GPT/Claude/Gemini 取标准档（&lt;272K 上下文档），不含 batch 与缓存折扣。智能分取 Artificial Analysis Intelligence Index v4.3 各模型最高推理档。
+    <br>
+    <b>存疑标注</b>：① Qwen3.8-Flash-Next 无官方美元价，按国内价 ¥0.8/¥2.7 以 ¥7.1/USD 折算，为估算值；② GLM-5.3-FlashX 为 GLM-5.3-Flash 同基座加速版，智能分沿用 Flash 的 42（AA 未单独评测）；③ GPT-5.6 Sol 官方标价 $4/$20，OpenRouter 渠道价为 $2/$10，本图取官方价，故 Sol 的性价比被低估；④ 小米 MiMo-V2.5-Pro 各源报价分歧过大（$0.30 / $0.44 / $1.00 输入），已剔除；⑤ GPT-6 Sol（48）/ GPT-6 Luna（37）/ Claude Opus 5.5（58）为 AA 发布日首测分，与其余模型同属 v4.3 版本、同版本可比，惟首测分后续或有小幅修正，Opus 5.5 上下文口径（AA 称 1M）待回查。
+    <br>
+    <b>与原文的差别</b>：原文 111 个模型 / 17 家厂商，本图 35 个 / 14 家 —— 只收录「能同时拿到官方美元定价 + 独立智能分」的模型，宁可少不可混口径。原文纵轴是平台真实用量（含产品包装、默认集成、路径依赖等噪声），本图纵轴是模型能力本身，因此两张图的「右上象限」含义不同：原文是「贵但被市场接受」，本图是「贵但确实最强」。
+  </p>
+</div>
+</section>
+
+<section class="pane" id="pricing">
+  <article class="card arr-feature gold">
+    <div class="arr-head"><div><div class="label">模型定价史 · API 价格</div><h2>中国模型 API 定价｜元 / 百万 tokens</h2><p>取各家<b>主力或旗舰文本模型的官方标价</b>（输入价，缓存未命中）。同一时点、同一档位的横向对比才有效；分档计费取 0–32K 档。</p></div><div class="arr-legend"><span class="z"><i></i>智谱 GLM</span><span style="--tone:#0e7490"><i></i>DeepSeek</span><span class="m"><i></i>MiniMax</span><span style="--tone:#be185d"><i></i>月之暗面 Kimi</span></div></div>
+    <svg class="pr-chart" viewBox="0 0 940 350" role="img" aria-label="中国主要模型旗舰输入价走势">
+      <g><line class="gridline" x1="70" y1="305" x2="900" y2="305"/><line class="gridline" x1="70" y1="243" x2="900" y2="243"/><line class="gridline" x1="70" y1="181" x2="900" y2="181"/><line class="gridline" x1="70" y1="119" x2="900" y2="119"/><line class="gridline" x1="70" y1="57" x2="900" y2="57"/></g>
+      <g text-anchor="end"><text x="60" y="309">0</text><text x="60" y="247">5</text><text x="60" y="185">10</text><text x="60" y="123">15</text><text x="60" y="61">20</text></g>
+      <g text-anchor="middle"><text x="90" y="334">2025-10</text><text x="235" y="334">2025-12</text><text x="381" y="334">2026-02</text><text x="526" y="334">2026-04</text><text x="672" y="334">2026-06</text><text x="890" y="334">2026-09</text></g>
+      <path class="pr-zgl" d="M90 280 L235 280 L381 255 L526 231 L672 206 L890 206"/>
+      <path class="pr-dsl" d="M90 280 L235 280 L526 293 L890 293"/>
+      <path class="pr-mml" d="M90 279 L381 279 L672 279 L890 279"/>
+      <path class="pr-kml" d="M90 255 L308 255 L526 224 L672 224 L744 57 L890 57"/>
+      <g><circle class="pr-zgp" cx="90" cy="280" r="6"/><circle class="pr-zgp" cx="235" cy="280" r="6"/><circle class="pr-zgp" cx="381" cy="255" r="6"/><circle class="pr-zgp" cx="526" cy="231" r="6"/><circle class="pr-zgp" cx="672" cy="206" r="6"/><circle class="pr-zgp" cx="890" cy="206" r="6"/></g>
+      <g><circle class="pr-dsp" cx="90" cy="280" r="4.5"/><circle class="pr-dsp" cx="235" cy="280" r="4.5"/><circle class="pr-dsp" cx="526" cy="293" r="4.5"/><circle class="pr-dsp" cx="890" cy="293" r="4.5"/></g>
+      <g><circle class="pr-mmp" cx="90" cy="279" r="6"/><circle class="pr-mmp" cx="381" cy="279" r="6"/><circle class="pr-mmp" cx="672" cy="279" r="6"/><circle class="pr-mmp" cx="890" cy="279" r="6"/></g>
+      <g><circle class="pr-kmp" cx="90" cy="255" r="4.5"/><circle class="pr-kmp" cx="308" cy="255" r="4.5"/><circle class="pr-kmp" cx="526" cy="224" r="4.5"/><circle class="pr-kmp" cx="672" cy="224" r="4.5"/><circle class="pr-kmp" cx="744" cy="57" r="4.5"/><circle class="pr-kmp" cx="890" cy="57" r="4.5"/></g>
+      <g text-anchor="end" class="value-label"><text x="876" y="51">¥20 Kimi K3</text><text x="876" y="200">¥8.0 智谱</text><text x="876" y="273">¥2.1 MiniMax</text><text x="876" y="304">¥1.0 DeepSeek</text></g>
+      <g><text class="pr-note" x="596" y="46">价差 12 个月内由 2 倍拉到 20 倍</text></g>
+    </svg>
+    <div class="arr-milestones"><div><b>智谱 ¥2 → ¥8</b><small>GLM-4.7 → GLM-5.2｜2026 年内 4 轮提价，累计 +300%；同期 API 调用量 +400%</small></div><div><b>DeepSeek ¥2 → ¥1</b><small>V3.2 → V4.1-Flash｜8 月峰谷上调后由新架构拉回，闲时输入回到 ¥1</small></div><div><b>MiniMax 稳在 ¥2.1</b><small>M2 → M3｜一年未动，靠推理效率守性价比</small></div><div><b>Kimi ¥4 → ¥20</b><small>K2.5 → K3｜输出价 ¥100，为中国当前最贵主力模型</small></div></div>
+    <div class="source">2025 年底四家输入价收敛在 ¥2–4，此后 12 个月分叉为 ¥1 至 ¥20，左侧线段高度重叠。<b>线型说明</b>：智谱、Kimi 为实线，DeepSeek、MiniMax 为虚线，仅用于区分重叠线段，不代表数据质量差异。来源：bigmodel.cn、platform.moonshot.cn、DeepSeek 官方定价页、MiniMax 开放平台现行价目；历史节点以券商研报（广发、长江、平安、华鑫、国盛、中信建投、万联、国金、华安、长城、德邦、东方、华龙等）与官方发布材料交叉核对，Alpha派 检索。<b>口径注意：（1）本图只画输入价（缓存未命中），输出价差异更大——2026-09 Kimi K3 输出 ¥100 是 DeepSeek V4.1-Flash 闲时 ¥4 的 25 倍；（2）智谱、Kimi 取国内站人民币价，与海外站美元价不是同一价目（GLM-5.2 国内 ¥8/¥28，海外 $1.4/$4.4）；（3）DeepSeek 自 2026/08/17 起实行峰谷定价，本图取空闲时段价，高峰时段翻倍；V4.1-Flash（2026/09/10 上线）闲时输入价回到 ¥1（8 月调价后为 ¥1.5），旧版 V4-Flash 已下线；（4）各模型上下文窗口、分档规则不同，本图只作量级与方向参照，不构成选型建议。</b></div>
+  </article>
+
+  <!-- PRICING-DB-START -->
+
+<article class="card" id="dbcard">
+  <div class="section-head db-head"><div><h2>模型定价数据库 · 全球</h2><p>价格 / 百万 tokens，缓存未命中、非促销，取该代主力档位。国产厂商标人民币，国际厂商标原币美元（不含 Batch 折扣）。点表头排序——<b>输入/输出列按人民币当量（1:6.7468）折算后比较</b>；可按开源状态与厂商筛选、搜模型名。<b>开源档位按权重与许可的实际条件划分</b>——公开权重不等于开源。</p></div><span class="pb-stamp" id="dbstamp">76 个模型 · 11 家（国际 4 + 中国 7）· 截至 2026-09-23</span></div>
+  <div class="db-bar">
+    <input class="db-search" id="dbq" type="search" placeholder="搜索模型名 / 厂商…" autocomplete="off">
+    <span class="db-lbl">开源状态</span>
+    <button class="db-chip" type="button" data-lic="all" aria-pressed="true">全部</button>
+    <button class="db-chip" type="button" data-lic="o" aria-pressed="false">开源</button>
+    <button class="db-chip" type="button" data-lic="w" aria-pressed="false">开放权重</button>
+    <button class="db-chip" type="button" data-lic="c" aria-pressed="false">闭源</button>
+    <select class="db-sel" id="dbv"><option value="all">全部厂商</option><optgroup label="国际厂商"><option value="OpenAI">OpenAI</option><option value="Anthropic">Anthropic</option><option value="Google">Google</option><option value="xAI">xAI</option></optgroup><optgroup label="中国厂商"><option value="智谱">智谱</option><option value="MiniMax">MiniMax</option><option value="DeepSeek">DeepSeek</option><option value="月之暗面">月之暗面</option><option value="阶跃星辰">阶跃星辰</option><option value="百川智能">百川智能</option><option value="零一万物">零一万物</option></optgroup></select>
+    <span class="db-count" id="dbcnt"></span>
+  </div>
+  <div class="db-scroll">
+    <table class="db-tbl" id="dbtbl">
+      <thead><tr>
+        <th data-k="vendor">厂商</th>
+        <th data-k="model">模型</th>
+        <th data-k="date">发布</th>
+        <th data-k="qin" class="num">输入</th>
+        <th data-k="qout" class="num">输出</th>
+        <th data-k="cur" class="ctr">币种</th>
+        <th data-k="lic">开源状态</th>
+        <th data-k="params">参数 / 上下文</th>
+        <th data-k="trend">方向</th>
+      </tr></thead>
+      <tbody id="dbbody"></tbody>
+    </table>
+    <div class="db-empty" id="dbempty" hidden>没有匹配的模型，试试放宽筛选。</div>
+  </div>
+  <div class="db-legend" id="dblegend"><span><span class="k">开源</span>真开源 · MIT / Apache 等无门槛许可，可商用可自托管</span><span><span class="k">开放权重</span>权重公开但许可受限 · 带收入门槛或需授权，不能简单等同开源</span><span><span class="k">闭源</span>仅提供 API · 无公开权重</span><span><span class="k">币种</span>¥ 国内官方价 · $ 国际站原币标价（不含 Batch 折扣）；排序按人民币当量折算，汇率 6.7468（2026-09-23 中间价）</span></div>
+  <div class="source" style="margin-top:11px">口径：单位为价格 / 百万 tokens（缓存未命中、非促销），同一模型的历次调价按发布时间排列，取该代主力档位。<b>输入价均按缓存未命中口径</b>；缓存命中价通常为标价的 1/5～1/18，长前缀场景实际成本显著低于标价，横向比较时若混入缓存价会失真。分档计费模型取主力档并注明。国产厂商取国内站人民币价，国际厂商（OpenAI / Anthropic / Google / xAI）取国际站美元标价——<b>两套价目体系独立发布，同厂国内站与国际站价可不同（如 GLM-5.3 国内 ¥8/¥28、国际站 $1.40/$4.40），不可直接混算</b>；输入/输出列的排序按 1:6.7468 折人民币当量比较。参数量与上下文来自官方模型卡或技术报告，标「未披露」者为官方未公布，未做估算。数据截点 <b>2026-09-23</b>（国际存量价 2026-09-16 官方页核实；9/22 新发的 GPT-6 Sol / Luna、Claude Opus 5.5 取发布日官宣定价，见下方「9/22 新发三款」说明），共 76 个模型节点、11 家厂商。</div>
+</article>
+
+<article class="card db-sub">
+  <h3>厂商侧要点</h3>
+  <p class="note">数据库表给横向对比，这里给各家定价策略的纵向来由——表里一列装不下的部分。</p>
+  <div class="db-pts"><div class="p"><b class="t">OpenAI</b><span>「四代同堂」在售：GPT-5.4（$2.50/$15）、5.5（$5/$30）、5.6 系、GPT-6 系并行。旗舰档两年走了 GPT-4o $5/$15 → o3 $10/$40 → GPT-5 $1.25/$10 → 5.6 Sol $4/$20 → GPT-6 Sol $2/$10 的深 V。9/22 的 GPT-6 Sol / Luna 把 Astra 技术下沉：Sol 较 5.6 Sol 直接减半，Luna $0.10/$0.50 把全行业地板价再砍一半（5.6 Luna 为 $0.20/$1.20）。o3 是其史上最陡降价：发布 $10/$40，一个月内砍到 $2/$8。</span></div><div class="p"><b class="t">Anthropic</b><span>Opus 线从 $15/$75（3 Opus、4 Opus）一步降到 $5/$25（4.5 起，↓67%），连续四代未动——直到 9/22 的 Opus 5.5 以 $4/$20 破局：标价 ↓20%，缓存读 $0.20 较上代 ↓60%，官方称叠加缓存后综合成本约 ↓40%。Fable 5 以 $10/$50 重开超旗舰档。特点是把「同能力最贵」做成了定位：42 分档的 Opus 4.8 篮子成本是 GLM-5.3-Flash 的 34 倍（象限 tab 结论），但 51 分以上的最高能力档仍由其独占。Sonnet 5 降至 $2/$10，是国际厂里首个把中端打到 $2 输入的；Sonnet 5.5 / Haiku 5.5 官方预告数周内跟进。</span></div><div class="p"><b class="t">Google</b><span>唯一「国际厂打国产价」的：Gemini 3.8 Flash $0.75/$3.75 折合 ¥5.1/¥25.3，落在国产主力输入带；Flash-Lite $0.30/$2.50 与上代 2.5 Flash 同价。但低价窗口在关闭——3.8 Flash 已官宣 2027-01-01 涨至 $1.50/$7.50。Pro 线两代稳在 $2/$12，是国际大厂里最便宜的旗舰输入价。</span></div><div class="p"><b class="t">xAI</b><span>Grok 4.5→4.7 多代同价 $2/$6：输入较 Grok 4（$3/$15）降 33%，输出降 60%——输出价只有 OpenAI 旗舰的 30%，以输出端让利抢 Agent/Coding 长输出场景。无开源权重，全档闭源 API。</span></div><div class="p"><b class="t">智谱 Z.ai</b><span>旗舰输入价从 ¥2 到 ¥8 走了四轮提价（GLM-5 +100% → 5-Turbo +20% → 5.1 +10% → 5.2 +33%），累计 +300%，同期 API 调用量反增 400%。9 月新增「极速档」FlashX：基座与 Flash 相同，靠国产芯片推理集群把速度提到最高 200 tokens/s（约 Flash 的 5 倍），价格提至 2.5 倍——同一代模型按<b>速度</b>而非能力拆档销售。</span></div><div class="p"><b class="t">MiniMax</b><span>从 M2 到 M3 三代替换，输入 ¥2.1 / 输出 ¥8.4 始终未变（M3 为限时五折后价，优先模式 ¥3.15 / ¥12.6）。M2 起以约 100 亿激活参数把输出价压到 Claude Sonnet 4.5 的 8%——<b>头部三家里唯一靠效率而非调价抢份额的</b>。</span></div><div class="p"><b class="t">DeepSeek</b><span>与智谱路径相反：V3.2-Exp 一次性永久降价 50%+，V4-Flash 再降 50%；2026/08/17 起改行峰谷定价（高峰为北京时间周一至周五 9–12 点与 14–18 点，价格为闲时两倍）。9/10 的 V4.1-Flash 是<b>架构换代而非单纯调价</b>：552B Causal-Encoder-Decoder 非对称结构，输入仅激活 8B、输出 16B，KV Cache 压到上一代 1/4、SSD 需求压到 1/8。</span></div><div class="p"><b class="t">月之暗面 Kimi</b><span>今夏涨幅最猛：K3 输出 ¥100 是前代旗舰的 3 倍多，也是当前中国最贵的主力文本模型。缓存命中折扣大——<b>K3 命中价 ¥2.00，约为输入标价的 1/10</b>（海外站 $0.30 对 $3.00 同比例），长前缀场景实际成本低于标价。</span></div><div class="p"><b class="t">阶跃星辰 StepFun</b><span>多模态路线定价波动大：Step 3 开源时推限时 ¥1.5 / ¥4，但阶梯最高档（4K–64K 输入）输出 ¥10，较上一代 Step-R1-V-Mini 的 ¥8 上涨，最大上下文同时由 100K 缩至 64K。2026 年 flash 线把入门价压到 ¥0.7。公司从未披露 ARR，也未见完整历史价目表，其序列由研报与官网现行价拼接。</span></div><div class="p"><b class="t">百川智能</b><span>Baichuan4 自 2024-05 起维持输入输出各 ¥100，<b>两年多未调</b>，是全行业暴涨暴跌之外的特例；同期公司转向医疗垂直。除 Baichuan4 外的模型未见公开定价。</span></div><div class="p"><b class="t">零一万物 01.AI</b><span>最后一次定价停在 2024-10。现调用 Yi-Lightning 时平台按输入智能路由到 DeepSeek-V3、Qwen-30B-A3B 等第三方模型——<b>实质已从自研定价转为转售路由</b>，自有模型的独立定价能力基本退出。</span></div></div>
+</article>
+
+<article class="card db-sub">
+  <h3>这批模型的权重与许可——说明</h3>
+  <p class="note">开源判定依据各家官方博客、模型卡与许可文本，共 76 个模型节点中 <b>60 个逐项核实</b>，另 <b>16 个按厂商整体策略或单一来源标注</b>（多为已下线、国际厂历史代际或未单独发布权重的变体），后者在表内未加区分标记，引用前建议回查该版本官方页或模型卡。</p>
+  <div class="db-fix" id="dbfix"><div class="g"><b>公开权重 ≠ 开源</b><p>Kimi K3 在 HuggingFace 上公开了完整权重（约 1.56 TB / 96 个分片），但月之暗面自己用「开放权重」而非「开源」描述它。Kimi K3 License 虽由 MIT 衍生，却写明：若经营 Model-as-a-Service 业务且与关联方合计年收入超过 2000 万美元，须先与月之暗面单独签约；产品月活超 1 亿或月收入超 2000 万美元须在界面展示「Kimi K3」。内部使用与走官方渠道不受此限。</p></div><div class="g"><b>智谱 GLM-5.3 退出了 MIT</b><p>GLM-5.2 及更早的 GLM-5 / 5.1 / 4.7 / 4.5-Air 均为 MIT。但 2026-08 发布的 GLM-5.3 改用自定的 「GLM-5.3 License」：商用与再分发自由，但当 MaaS 业务年收入超过 100 亿美元时，须先通过 Z.AI 的安全审查。同代的 GLM-5.3-Flash 仍为 MIT，FlashX 与 Flash 权重相同、因而同为 MIT。</p></div><div class="g"><b>MiniMax 许可逐代收紧</b><p>M2 用修改版 MIT，M2.7 改为非商用许可（商用须先获书面授权），M3 用 MiniMax Community License（带 2000 万美元年收入门槛与署名要求）。三档不同，引用时不能笼统称「MiniMax 开源」。</p></div><div class="g"><b>DeepSeek 是「开放权重」而非「完全开源」</b><p>V2 起全系权重按 MIT 发布（含 1.6T 的 V4-Pro），可商用、可微调、可再分发；但训练代码、数据集与完整训练配方未公开。对多数企业用途（部署、微调、蒸馏）MIT 权重已足够，完全可复现则不行。</p></div><div class="g"><b>第三方榜单混入 Batch 半价（国际价防坑）</b><p>AIMultiple 等榜单对 OpenAI / Google 部分在售老款标的是 Batch 价——恰为官方标准价 ×0.5（如 GPT-5.4 标 $1.25/$7.50，标准价 $2.50/$15；Gemini 3.1 Pro 标 $1/$6，标准价 $2/$12）。引用榜单价格先除以 0.5 检查；本表统一取官方标准价。</p></div><div class="g"><b>国际厂历史代际的来源强度</b><p>OpenAI / Anthropic / Google / xAI 的 retired 行（GPT-4o、Claude 3 Opus、Gemini 2.5 等）取当年官方发布价，为官方材料可查的公开事实；live 行中 GPT-5.4 / GPT-5.5 / GPT-6 Astra / Grok 4.7 / Fable 5.1 为单一来源，表内 src=m，引用前建议回查官方价目页。</p></div><div class="g"><b>9/22 新发三款的来源口径</b><p>GPT-6 Sol（$2/$10）、GPT-6 Luna（$0.10/$0.50）、Claude Opus 5.5（$4/$20）为 2026-09-22 发布日官宣定价，多家媒体交叉一致，表内按已核实口径收录；官方价目页存档尚未逐项回查，引用时建议以官方页为准。Opus 5.5 标价较 Opus 5 ↓20%，官方所称「综合成本 ↓40%」含缓存读 $0.20（↓60%）的口径，非纯标价对比。AA 首日评测（智能指数 v4.3 系，max effort）：Opus 5.5 <b>58 登顶</b>（领先 Fable 5.1 / GPT-6 Astra 5 分），GPT-6 Sol 48（较 5.6 Sol +1）、GPT-6 Luna 37（持平）——两款 GPT-6 属「降价不加智」，卖点在每任务成本（Sol $1.99→$1.06、Luna $0.18→$0.07）。</p></div></div>
+</article>
+
+<article class="card db-sub">
+  <h3>不在主表内的对象</h3>
+  <p class="note">口径不同或不存在可比标价，单列说明，不做估算填补。</p>
+  <div class="db-gap" id="dbgap"><div class="g"><b>面壁智能 · MiniCPM 系列</b><span class="lic lic-o"><i></i>开源</span><p>以端侧小模型为主，走开源权重与本地部署路线。未建立面向公众的按 token 计价 API 定价页，商用授权以企业协议方式提供，不公开单价。不是价格为零，而是不存在可比的公开标价。</p></div><div class="g"><b>生数科技 · Vidu Q3（视频）</b><span class="lic lic-c"><i></i>闭源</span><p>唯一按秒而非按 token 计费。Vidu Q3-Pro 1080p 1.00 元/秒、720p 0.9375、540p 0.4375；Q3-Turbo 1080p 0.25–0.4375 元/秒。海外口径约 $0.07/秒，处于全球视频 API 低价档。</p></div><div class="g"><b>无问芯穹 · —（AI Infra）</b><span class="lic lic-—"><i></i>不适用</span><p>异构算力调度与推理优化厂商，不出售自有大模型 API，按算力资源计费，与 token 定价不同维度。</p></div><div class="g"><b>Meta · Llama 4 系列</b><span class="lic lic-w"><i></i>开放权重</span><p>开放权重（Llama Community License，带 7 亿月活商用门槛），但 Meta 不运营一口价的官方 API——定价随 OpenRouter / Together / Groq 等第三方托管商浮动，不存在可比的官方标价，故不入主表。象限 tab 中 Meta 系价格为托管渠道口径。</p></div></div>
+</article>
+
+<article class="card db-sub">
+  <h3>聚合平台转售价（硅基流动）</h3>
+  <p class="note">平台价与原厂价是两套体系。对开源模型平台有自主定价权，转售闭源或原厂主推模型时基本对齐原厂。引用时必须标明是平台价还是原厂价——同一模型名在两处可能差一倍。原厂已于 2026-09-10 以 V4.1-Flash 替换 V4-Flash，聚合平台上架与调价通常滞后。</p>
+  <div class="table-wrap" style="overflow:visible"><table class="db-mini"><thead><tr><th>模型（转售）</th><th style="text-align:right">平台输入</th><th style="text-align:right">平台输出</th><th>相对原厂</th></tr></thead><tbody><tr><td>DeepSeek-V4-Flash</td><td class="n">1.0</td><td class="n">2.0</td><td>约官方闲时 50% · 原厂 09-10 已换代</td></tr><tr><td>DeepSeek-V4-Pro</td><td class="n">12.0</td><td class="n">24.0</td><td>高于官方闲时</td></tr><tr><td>Qwen3.5-35B-A3B</td><td class="n">0.4</td><td class="n">3.2</td><td>低价开源档</td></tr><tr><td>GLM-5.2</td><td class="n">8.0</td><td class="n">28.0</td><td>与原厂一致</td></tr><tr><td>Kimi-K2.7-Code</td><td class="n">6.5</td><td class="n">27.0</td><td>与原厂一致</td></tr><tr><td>MiniMax-M2.5</td><td class="n">2.1</td><td class="n">8.4</td><td>与原厂一致</td></tr></tbody></table></div>
+</article>
+
+
+<script>
+(function(){
+  var D = {"rows": [{"vendor": "OpenAI", "model": "GPT-4o", "date": "2024-05", "qin": 5.0, "qout": 15.0, "lic": "c", "params": "— · 128K", "trend": "多模态统一档", "status": "retired", "src": "v", "cur": "usd", "rin": 33.734, "rout": 101.202}, {"vendor": "OpenAI", "model": "GPT-4.1", "date": "2025-04", "qin": 2.0, "qout": 8.0, "lic": "c", "params": "— · 1M", "trend": "百万上下文", "status": "retired", "src": "v", "cur": "usd", "rin": 13.494, "rout": 53.974}, {"vendor": "OpenAI", "model": "o3", "date": "2025-06", "qin": 10.0, "qout": 40.0, "lic": "c", "params": "推理 · 200K", "trend": "发布价；同月降至 $2/$8", "status": "retired", "src": "v", "cur": "usd", "rin": 67.468, "rout": 269.872}, {"vendor": "OpenAI", "model": "GPT-5", "date": "2025-08", "qin": 1.25, "qout": 10.0, "lic": "c", "params": "— · 400K", "trend": "统一旗舰，价砍 3/4", "status": "retired", "src": "v", "cur": "usd", "rin": 8.434, "rout": 67.468}, {"vendor": "OpenAI", "model": "GPT-5.1", "date": "2025-11", "qin": 1.25, "qout": 10.0, "lic": "c", "params": "— · 400K", "trend": "持平，仍在价", "status": "live", "src": "v", "cur": "usd", "rin": 8.434, "rout": 67.468}, {"vendor": "OpenAI", "model": "GPT-5.4", "date": "2026", "qin": 2.5, "qout": 15.0, "lic": "c", "params": "— · 270K", "trend": "部分榜单标 $1.25/$7.50 系 Batch 半价", "status": "live", "src": "m", "cur": "usd", "rin": 16.867, "rout": 101.202}, {"vendor": "OpenAI", "model": "GPT-5.5", "date": "2026", "qin": 5.0, "qout": 30.0, "lic": "c", "params": "— · 270K", "trend": "旗舰档提价", "status": "live", "src": "m", "cur": "usd", "rin": 33.734, "rout": 202.404}, {"vendor": "OpenAI", "model": "GPT-5.6 Luna", "date": "2026", "qin": 0.2, "qout": 1.2, "lic": "c", "params": "— · 未披露", "trend": "最低价档", "status": "live", "src": "v", "cur": "usd", "rin": 1.349, "rout": 8.096}, {"vendor": "OpenAI", "model": "GPT-5.6 Terra", "date": "2026", "qin": 2.0, "qout": 12.0, "lic": "c", "params": "— · 未披露", "trend": "生产默认档", "status": "live", "src": "v", "cur": "usd", "rin": 13.494, "rout": 80.962}, {"vendor": "OpenAI", "model": "GPT-5.6 Sol", "date": "2026", "qin": 4.0, "qout": 20.0, "lic": "c", "params": "— · 未披露", "trend": "旗舰；OpenRouter 渠道 $2/$10", "status": "live", "src": "v", "cur": "usd", "rin": 26.987, "rout": 134.936}, {"vendor": "OpenAI", "model": "GPT-6 Astra", "date": "2026", "qin": 10.0, "qout": 50.0, "lic": "c", "params": "— · 未披露", "trend": "超旗舰档", "status": "live", "src": "m", "cur": "usd", "rin": 67.468, "rout": 337.34}, {"vendor": "OpenAI", "model": "GPT-6 Sol", "date": "2026-09-22", "qin": 2.0, "qout": 10.0, "lic": "c", "params": "— · 未披露", "trend": "发布日；Astra 技术下沉，较 5.6 Sol $4/$20 减半", "status": "live", "src": "v", "cur": "usd", "rin": 13.494, "rout": 67.468}, {"vendor": "OpenAI", "model": "GPT-6 Luna", "date": "2026-09-22", "qin": 0.1, "qout": 0.5, "lic": "c", "params": "— · 未披露", "trend": "高频低价档；地板价较 5.6 Luna 再砍半", "status": "live", "src": "v", "cur": "usd", "rin": 0.675, "rout": 3.373}, {"vendor": "Anthropic", "model": "Claude 3 Opus", "date": "2024-02", "qin": 15.0, "qout": 75.0, "lic": "c", "params": "— · 200K", "trend": "发布价", "status": "retired", "src": "v", "cur": "usd", "rin": 101.202, "rout": 506.01}, {"vendor": "Anthropic", "model": "Claude 3.5 Sonnet", "date": "2024-06", "qin": 3.0, "qout": 15.0, "lic": "c", "params": "— · 200K", "trend": "一代爆款", "status": "retired", "src": "v", "cur": "usd", "rin": 20.24, "rout": 101.202}, {"vendor": "Anthropic", "model": "Claude Opus 4", "date": "2025-05", "qin": 15.0, "qout": 75.0, "lic": "c", "params": "— · 200K", "trend": "持平 3 Opus", "status": "retired", "src": "v", "cur": "usd", "rin": 101.202, "rout": 506.01}, {"vendor": "Anthropic", "model": "Claude Haiku 4.5", "date": "2025-10", "qin": 1.0, "qout": 5.0, "lic": "c", "params": "— · 200K", "trend": "快速档", "status": "live", "src": "v", "cur": "usd", "rin": 6.747, "rout": 33.734}, {"vendor": "Anthropic", "model": "Claude Opus 4.5", "date": "2025-11", "qin": 5.0, "qout": 25.0, "lic": "c", "params": "— · 200K", "trend": "↓ 67%；4.5→4.8 四代同价", "status": "live", "src": "v", "cur": "usd", "rin": 33.734, "rout": 168.67}, {"vendor": "Anthropic", "model": "Claude Sonnet 5", "date": "2026", "qin": 2.0, "qout": 10.0, "lic": "c", "params": "— · 200K", "trend": "较 Sonnet 4.6 ↓", "status": "live", "src": "v", "cur": "usd", "rin": 13.494, "rout": 67.468}, {"vendor": "Anthropic", "model": "Claude Opus 5", "date": "2026", "qin": 5.0, "qout": 25.0, "lic": "c", "params": "— · 200K", "trend": "原智能天花板；9/22 被 5.5 接棒", "status": "live", "src": "v", "cur": "usd", "rin": 33.734, "rout": 168.67}, {"vendor": "Anthropic", "model": "Claude Fable 5.1", "date": "2026", "qin": 10.0, "qout": 50.0, "lic": "c", "params": "— · 200K", "trend": "超旗舰档", "status": "live", "src": "m", "cur": "usd", "rin": 67.468, "rout": 337.34}, {"vendor": "Anthropic", "model": "Claude Opus 5.5", "date": "2026-09-22", "qin": 4.0, "qout": 20.0, "lic": "c", "params": "— · 1M（AA 口径）", "trend": "发布日；较 Opus 5 ↓20%，缓存读 $0.20（↓60%）；AA 智能指数 58 登顶", "status": "live", "src": "v", "cur": "usd", "rin": 26.987, "rout": 134.936}, {"vendor": "Google", "model": "Gemini 1.5 Pro", "date": "2024-02", "qin": 1.25, "qout": 5.0, "lic": "c", "params": "— · 2M", "trend": "首发百万级上下文", "status": "retired", "src": "v", "cur": "usd", "rin": 8.434, "rout": 33.734}, {"vendor": "Google", "model": "Gemini 2.5 Pro", "date": "2025-03", "qin": 1.25, "qout": 10.0, "lic": "c", "params": "— · 1M", "trend": "输出 ↑100%", "status": "retired", "src": "v", "cur": "usd", "rin": 8.434, "rout": 67.468}, {"vendor": "Google", "model": "Gemini 2.5 Flash", "date": "2025-06", "qin": 0.3, "qout": 2.5, "lic": "c", "params": "— · 1M", "trend": "低价主力", "status": "retired", "src": "m", "cur": "usd", "rin": 2.024, "rout": 16.867}, {"vendor": "Google", "model": "Gemini 3.5 Flash-Lite", "date": "2026", "qin": 0.3, "qout": 2.5, "lic": "c", "params": "— · 1M", "trend": "轻量档，与 2.5 Flash 同价", "status": "live", "src": "m", "cur": "usd", "rin": 2.024, "rout": 16.867}, {"vendor": "Google", "model": "Gemini 3.8 Flash", "date": "2026", "qin": 0.75, "qout": 3.75, "lic": "c", "params": "— · 1M", "trend": "2027-01-01 官宣涨至 $1.50/$7.50", "status": "live", "src": "v", "cur": "usd", "rin": 5.06, "rout": 25.3}, {"vendor": "Google", "model": "Gemini 3.1 Pro", "date": "2026", "qin": 2.0, "qout": 12.0, "lic": "c", "params": "— · 1M", "trend": "Pro 线稳价（≤200K 档）", "status": "live", "src": "v", "cur": "usd", "rin": 13.494, "rout": 80.962}, {"vendor": "xAI", "model": "Grok 3", "date": "2025-02", "qin": 3.0, "qout": 30.0, "lic": "c", "params": "— · 131K", "trend": "发布价", "status": "retired", "src": "v", "cur": "usd", "rin": 20.24, "rout": 202.404}, {"vendor": "xAI", "model": "Grok 4", "date": "2025-07", "qin": 3.0, "qout": 15.0, "lic": "c", "params": "— · 256K", "trend": "输出 ↓50%", "status": "live", "src": "v", "cur": "usd", "rin": 20.24, "rout": 101.202}, {"vendor": "xAI", "model": "Grok 4.7", "date": "2026", "qin": 2.0, "qout": 6.0, "lic": "c", "params": "— · 未披露", "trend": "4.5→4.7 多代同价；输出仅 OpenAI 旗舰 30%", "status": "live", "src": "m", "cur": "usd", "rin": 13.494, "rout": 40.481}, {"vendor": "智谱", "model": "GLM-3-Turbo", "date": "2023-10", "qin": 1.0, "qout": 2.0, "lic": "c", "params": "—", "trend": "基准", "status": "retired", "src": "v", "cur": "cny", "rin": 1.0, "rout": 2.0}, {"vendor": "智谱", "model": "GLM-4-Plus", "date": "2025-04", "qin": 5.0, "qout": 5.0, "lic": "c", "params": "—", "trend": "↑", "status": "retired", "src": "v", "cur": "cny", "rin": 5.0, "rout": 5.0}, {"vendor": "智谱", "model": "GLM-4.5-Air", "date": "2025-07", "qin": 0.8, "qout": 6.0, "lic": "o", "params": "106B / 12B · 128K", "trend": "轻量 ↓", "status": "live", "src": "v", "cur": "cny", "rin": 0.8, "rout": 6.0}, {"vendor": "智谱", "model": "GLM-4.6V", "date": "2025-10", "qin": 1.0, "qout": 3.0, "lic": "o", "params": "视觉变体 · 128K", "trend": "↓ 50%", "status": "live", "src": "m", "cur": "cny", "rin": 1.0, "rout": 3.0}, {"vendor": "智谱", "model": "GLM-4.7", "date": "2025-12", "qin": 2.0, "qout": 8.0, "lic": "o", "params": "未披露 · 200K", "trend": "—", "status": "live", "src": "v", "cur": "cny", "rin": 2.0, "rout": 8.0}, {"vendor": "智谱", "model": "GLM-5", "date": "2026-02", "qin": 4.0, "qout": 18.0, "lic": "o", "params": "744B / 40B · 200K", "trend": "↑ 100%", "status": "live", "src": "v", "cur": "cny", "rin": 4.0, "rout": 18.0}, {"vendor": "智谱", "model": "GLM-5-Turbo", "date": "2026-03", "qin": 5.0, "qout": 22.0, "lic": "o", "params": "未披露 · 200K", "trend": "↑ 20%", "status": "live", "src": "m", "cur": "cny", "rin": 5.0, "rout": 22.0}, {"vendor": "智谱", "model": "GLM-5.1", "date": "2026-04", "qin": 6.0, "qout": 24.0, "lic": "o", "params": "744B / 40B · 200K", "trend": "↑ 10%", "status": "live", "src": "v", "cur": "cny", "rin": 6.0, "rout": 24.0}, {"vendor": "智谱", "model": "GLM-5.2", "date": "2026-06", "qin": 8.0, "qout": 28.0, "lic": "o", "params": "753B · 1M", "trend": "↑ 33%", "status": "live", "src": "v", "cur": "cny", "rin": 8.0, "rout": 28.0}, {"vendor": "智谱", "model": "GLM-5.3", "date": "2026-08", "qin": 8.0, "qout": 28.0, "lic": "w", "params": "753B · 1M", "trend": "持平", "status": "live", "src": "v", "cur": "cny", "rin": 8.0, "rout": 28.0}, {"vendor": "智谱", "model": "GLM-5.3-Flash", "date": "2026-08", "qin": 0.8, "qout": 2.8, "lic": "o", "params": "320B / 18B · 1M", "trend": "开源低价", "status": "live", "src": "v", "cur": "cny", "rin": 0.8, "rout": 2.8}, {"vendor": "智谱", "model": "GLM-5.3-FlashX", "date": "2026-09", "qin": 2.0, "qout": 7.0, "lic": "o", "params": "320B / 18B · 1M", "trend": "极速档 ↑150%", "status": "live", "src": "v", "cur": "cny", "rin": 2.0, "rout": 7.0}, {"vendor": "MiniMax", "model": "abab-6.5s", "date": "2024-08", "qin": 1.0, "qout": 1.0, "lic": "c", "params": "—", "trend": "大幅降价", "status": "retired", "src": "v", "cur": "cny", "rin": 1.0, "rout": 1.0}, {"vendor": "MiniMax", "model": "MiniMax-Text-01", "date": "2025-01", "qin": 1.0, "qout": 8.0, "lic": "o", "params": "456B / 45.9B · 1M", "trend": "—", "status": "retired", "src": "v", "cur": "cny", "rin": 1.0, "rout": 8.0}, {"vendor": "MiniMax", "model": "MiniMax-M1", "date": "2025-06", "qin": 2.4, "qout": 24.0, "lic": "o", "params": "456B / 45.9B · 1M", "trend": "推理旗舰", "status": "retired", "src": "v", "cur": "cny", "rin": 2.4, "rout": 24.0}, {"vendor": "MiniMax", "model": "MiniMax-M2", "date": "2025-10", "qin": 2.1, "qout": 8.4, "lic": "o", "params": "230B / 10B · 204K", "trend": "↓", "status": "live", "src": "v", "cur": "cny", "rin": 2.1, "rout": 8.4}, {"vendor": "MiniMax", "model": "MiniMax-M2.5", "date": "2026-02", "qin": 2.1, "qout": 8.4, "lic": "w", "params": "—", "trend": "持平", "status": "live", "src": "m", "cur": "cny", "rin": 2.1, "rout": 8.4}, {"vendor": "MiniMax", "model": "MiniMax-M3", "date": "2026-06", "qin": 2.1, "qout": 8.4, "lic": "w", "params": "428B / 23B · 1M", "trend": "持平", "status": "live", "src": "v", "cur": "cny", "rin": 2.1, "rout": 8.4}, {"vendor": "DeepSeek", "model": "DeepSeek-V2", "date": "2024-05", "qin": 1.0, "qout": 2.0, "lic": "o", "params": "236B / 21B · 128K", "trend": "点燃价格战", "status": "retired", "src": "v", "cur": "cny", "rin": 1.0, "rout": 2.0}, {"vendor": "DeepSeek", "model": "DeepSeek-V3", "date": "2024-12", "qin": 2.0, "qout": 8.0, "lic": "o", "params": "671B / 37B · 128K", "trend": "↑", "status": "retired", "src": "v", "cur": "cny", "rin": 2.0, "rout": 8.0}, {"vendor": "DeepSeek", "model": "DeepSeek-R1", "date": "2025-01", "qin": 4.0, "qout": 16.0, "lic": "o", "params": "671B / 37B · 128K", "trend": "推理溢价", "status": "retired", "src": "v", "cur": "cny", "rin": 4.0, "rout": 16.0}, {"vendor": "DeepSeek", "model": "DeepSeek-V3.1", "date": "2025-08", "qin": 4.0, "qout": 12.0, "lic": "o", "params": "671B / 37B · 128K", "trend": "V3/R1 合体", "status": "retired", "src": "v", "cur": "cny", "rin": 4.0, "rout": 12.0}, {"vendor": "DeepSeek", "model": "DeepSeek-V3.2-Exp", "date": "2025-09", "qin": 2.0, "qout": 3.0, "lic": "o", "params": "685B · 128K", "trend": "↓ 50%+", "status": "retired", "src": "v", "cur": "cny", "rin": 2.0, "rout": 3.0}, {"vendor": "DeepSeek", "model": "DeepSeek-V3.2", "date": "2025-12", "qin": 2.0, "qout": 3.0, "lic": "o", "params": "685B · 128K", "trend": "持平", "status": "retired", "src": "v", "cur": "cny", "rin": 2.0, "rout": 3.0}, {"vendor": "DeepSeek", "model": "DeepSeek-V4-Flash", "date": "2026-04", "qin": 1.0, "qout": 2.0, "lic": "o", "params": "284B / 13B · 1M", "trend": "↓ 50%", "status": "aliased", "src": "v", "cur": "cny", "rin": 1.0, "rout": 2.0}, {"vendor": "DeepSeek", "model": "DeepSeek-V4-Pro", "date": "2026-04", "qin": 4.5, "qout": 13.5, "lic": "o", "params": "1.6T / 49B · 1M", "trend": "前沿档（闲时）", "status": "live", "src": "v", "cur": "cny", "rin": 4.5, "rout": 13.5}, {"vendor": "DeepSeek", "model": "DeepSeek-V4-Flash 0817", "date": "2026-08-17", "qin": 1.5, "qout": 4.5, "lic": "o", "params": "284B / 13B · 1M", "trend": "峰谷定价 ↑", "status": "aliased", "src": "v", "cur": "cny", "rin": 1.5, "rout": 4.5}, {"vendor": "DeepSeek", "model": "DeepSeek-V4.1-Flash", "date": "2026-09-10", "qin": 1.0, "qout": 4.0, "lic": "o", "params": "552B / 8B–16B · 1M", "trend": "新架构 ↓", "status": "live", "src": "v", "cur": "cny", "rin": 1.0, "rout": 4.0}, {"vendor": "月之暗面", "model": "moonshot-v1-8k", "date": "2025-04", "qin": 2.0, "qout": 10.0, "lic": "c", "params": "—", "trend": "↓", "status": "retired", "src": "v", "cur": "cny", "rin": 2.0, "rout": 10.0}, {"vendor": "月之暗面", "model": "moonshot-v1-32k", "date": "2025-04", "qin": 5.0, "qout": 20.0, "lic": "c", "params": "—", "trend": "↓", "status": "retired", "src": "v", "cur": "cny", "rin": 5.0, "rout": 20.0}, {"vendor": "月之暗面", "model": "moonshot-v1-128k", "date": "2025-04", "qin": 10.0, "qout": 30.0, "lic": "c", "params": "—", "trend": "↓", "status": "retired", "src": "v", "cur": "cny", "rin": 10.0, "rout": 30.0}, {"vendor": "月之暗面", "model": "Kimi K2", "date": "2025-07", "qin": null, "qout": 64.0, "lic": "o", "params": "1T / 32B · 256K", "trend": "输出回调至 64", "status": "retired", "src": "v", "cur": "cny", "rin": null, "rout": 64.0}, {"vendor": "月之暗面", "model": "Kimi K2.5", "date": "2026-01", "qin": 4.0, "qout": 21.0, "lic": "o", "params": "1T / 32B · 256K", "trend": "—", "status": "retired", "src": "v", "cur": "cny", "rin": 4.0, "rout": 21.0}, {"vendor": "月之暗面", "model": "Kimi K2.6", "date": "2026-04", "qin": 6.5, "qout": 27.0, "lic": "o", "params": "1.03T / 32B · 256K", "trend": "↑", "status": "live", "src": "v", "cur": "cny", "rin": 6.5, "rout": 27.0}, {"vendor": "月之暗面", "model": "Kimi K2.7 Code", "date": "2026-06", "qin": 6.5, "qout": 27.0, "lic": "o", "params": "~1T / 32B · 256K", "trend": "—", "status": "live", "src": "v", "cur": "cny", "rin": 6.5, "rout": 27.0}, {"vendor": "月之暗面", "model": "Kimi K2.7 高速版", "date": "2026-06", "qin": 13.0, "qout": 54.0, "lic": "o", "params": "~1T / 32B · 256K", "trend": "普通版 2 倍", "status": "live", "src": "v", "cur": "cny", "rin": 13.0, "rout": 54.0}, {"vendor": "月之暗面", "model": "Kimi K3", "date": "2026-07", "qin": 20.0, "qout": 100.0, "lic": "w", "params": "2.8T / 104B · 1M", "trend": "↑ 208%", "status": "live", "src": "v", "cur": "cny", "rin": 20.0, "rout": 100.0}, {"vendor": "阶跃星辰", "model": "Step-R1-V-Mini", "date": "2025-04", "qin": null, "qout": 8.0, "lic": "o", "params": "多模态推理 · —", "trend": "多模态推理", "status": "retired", "src": "m", "cur": "cny", "rin": null, "rout": 8.0}, {"vendor": "阶跃星辰", "model": "Step 3", "date": "2025-07", "qin": 1.5, "qout": 10.0, "lic": "o", "params": "321B / 38B · 64K", "trend": "限时价→最高档", "status": "live", "src": "v", "cur": "cny", "rin": 1.5, "rout": 10.0}, {"vendor": "阶跃星辰", "model": "step-1o-turbo-vision", "date": "2025-09", "qin": 2.5, "qout": 8.0, "lic": "c", "params": "视觉 · —", "trend": "视觉", "status": "live", "src": "m", "cur": "cny", "rin": 2.5, "rout": 8.0}, {"vendor": "阶跃星辰", "model": "step-3.5-flash", "date": "2026-03", "qin": 0.7, "qout": 2.1, "lic": "o", "params": "未披露", "trend": "大幅 ↓", "status": "live", "src": "m", "cur": "cny", "rin": 0.7, "rout": 2.1}, {"vendor": "阶跃星辰", "model": "step-3.7-flash", "date": "2026-08", "qin": 1.35, "qout": 8.1, "lic": "o", "params": "198B / 11B · 256K", "trend": "↑", "status": "live", "src": "v", "cur": "cny", "rin": 1.35, "rout": 8.1}, {"vendor": "百川智能", "model": "Baichuan4", "date": "2024-05", "qin": 100.0, "qout": 100.0, "lic": "c", "params": "未披露", "trend": "基准", "status": "retired", "src": "m", "cur": "cny", "rin": 100.0, "rout": 100.0}, {"vendor": "百川智能", "model": "Baichuan4（现行）", "date": "至 2026-09", "qin": 100.0, "qout": 100.0, "lic": "c", "params": "未披露", "trend": "两年未调", "status": "live", "src": "m", "cur": "cny", "rin": 100.0, "rout": 100.0}, {"vendor": "零一万物", "model": "Yi-Lightning", "date": "2024-10", "qin": 0.99, "qout": 0.99, "lic": "c", "params": "未披露", "trend": "统一价（存疑）", "status": "live", "src": "m", "cur": "cny", "rin": 0.99, "rout": 0.99}], "lic_name": {"o": ["开源", "真开源 · MIT / Apache 等无门槛许可，可商用可自托管"], "w": ["开放权重", "权重公开但许可受限 · 带收入门槛或需授权，不能简单等同开源"], "c": ["闭源", "仅提供 API · 无公开权重"]}, "status_name": {"live": "", "retired": "已下线", "aliased": "已被同族顶替"}};
+  var rows = D.rows, licName = D.lic_name, stName = D.status_name;
+  var body = document.getElementById('dbbody');
+  var cnt = document.getElementById('dbcnt');
+  var empty = document.getElementById('dbempty');
+  var qEl = document.getElementById('dbq');
+  var vEl = document.getElementById('dbv');
+  var ths = document.querySelectorAll('#dbtbl thead th');
+  var st = {k:null, dir:1, lic:'all', q:''};
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function fmt(v, cur){
+    if(v==null) return '<span style="color:#b6c0ba">—</span>';
+    var x = Math.round(v*100)/100;
+    var s = (cur==='usd' ? '$' : '') + (x===0 ? '免费' : x);
+    return '<span class="' + (x===0 ? 'free' : '') + '">' + s + '</span>';
+  }
+  function key(r, k){
+    if(k==='qin'){ return r.rin==null ? 1e9 : r.rin; }
+    if(k==='qout'){ return r.rout==null ? 1e9 : r.rout; }
+    if(k==='lic'){ var o={o:0,w:1,c:2}; return o[r.lic]; }
+    if(k==='cur'){ return r.cur==='usd' ? 0 : 1; }
+    return r[k];
+  }
+
+  function render(){
+    var q = st.q.trim().toLowerCase();
+    var list = rows.filter(function(r){
+      if(st.lic!=='all' && r.lic!==st.lic) return false;
+      if(vEl.value!=='all' && r.vendor!==vEl.value) return false;
+      if(q){
+        var hay = (r.model+' '+r.vendor+' '+r.params+' '+r.date).toLowerCase();
+        if(hay.indexOf(q)<0) return false;
+      }
+      return true;
+    });
+    var orig = rows.indexOf.bind(rows);
+    if(st.k){
+      list.sort(function(a,b){
+        var x=key(a,st.k), y=key(b,st.k);
+        if(typeof x==='string'){ return x.localeCompare(y,'zh')*st.dir; }
+        if(x===y) return orig(a)-orig(b);
+        return (x<y?-1:1)*st.dir;
+      });
+    }
+    var h=[];
+    for(var i=0;i<list.length;i++){
+      var r=list[i], off = r.status!=='live';
+      h.push('<tr class="'+(off?'off':'')+'">');
+      h.push('<td><span class="db-vend" style="--tone:'+(VEND_TONE[r.vendor]||'#687570')+'">'
+             +'<i class="db-dot"></i>'+esc(r.vendor)+'</span></td>');
+      h.push('<td class="mdl">'+esc(r.model)
+             +(stName[r.status]?'<span class="tag">'+esc(stName[r.status])+'</span>':'')+'</td>');
+      h.push('<td class="pm">'+esc(r.date)+'</td>');
+      h.push('<td class="pr num">'+fmt(r.qin, r.cur)+'</td>');
+      h.push('<td class="pr num">'+fmt(r.qout, r.cur)+'</td>');
+      h.push('<td class="ctr curb '+(r.cur==='usd'?'u':'c')+'">'+(r.cur==='usd'?'$':'¥')+'</td>');
+      h.push('<td><span class="lic lic-'+r.lic+'" title="'+esc(licName[r.lic][1])+'"><i></i>'
+             +esc(licName[r.lic][0])+'</span></td>');
+      h.push('<td class="pm">'+esc(r.params)+'</td>');
+      h.push('<td class="td-trend">'+esc(r.trend)+'</td>');
+      h.push('</tr>');
+    }
+    body.innerHTML = h.join('');
+    empty.hidden = list.length>0;
+    var a={o:0,w:0,c:0}, k;
+    for(k in a){ for(var j=0;j<list.length;j++){ if(list[j].lic===k) a[k]++; } }
+    cnt.innerHTML = '显示 <b>'+list.length+'</b> / '+rows.length
+      +' · 开源 '+a.o+' · 开放权重 '+a.w+' · 闭源 '+a.c;
+    for(var t=0;t<ths.length;t++){
+      var th=ths[t], on = th.dataset.k===st.k;
+      th.classList.toggle('act', on);
+      var ar = th.querySelector('.ar');
+      if(on){ if(!ar){ ar=document.createElement('span'); ar.className='ar'; th.appendChild(ar); }
+              ar.textContent = st.dir>0 ? '▲' : '▼'; }
+      else if(ar){ ar.remove(); }
+    }
+  }
+
+  for(var t=0;t<ths.length;t++){
+    ths[t].addEventListener('click', function(){
+      var k=this.dataset.k;
+      if(st.k===k){ st.dir = -st.dir; } else { st.k=k; st.dir=1; }
+      render();
+    });
+  }
+  var chips = document.querySelectorAll('#dbcard .db-chip');
+  for(var c=0;c<chips.length;c++){
+    chips[c].addEventListener('click', function(){
+      st.lic = this.dataset.lic;
+      for(var i=0;i<chips.length;i++){
+        chips[i].setAttribute('aria-pressed', chips[i]===this ? 'true' : 'false');
+      }
+      render();
+    });
+  }
+  qEl.addEventListener('input', function(){ st.q=this.value; render(); });
+  vEl.addEventListener('change', render);
+
+  var VEND_TONE = {"智谱": "#e45732", "MiniMax": "#168b70", "DeepSeek": "#0e7490", "月之暗面": "#be185d", "阶跃星辰": "#7c3aed", "百川智能": "#9b7119", "零一万物": "#2f6fd0", "OpenAI": "#10a37f", "Anthropic": "#d97757", "Google": "#4285f4", "xAI": "#111827"};
+  render();
+})();
+</script>
+
+<!-- PRICING-DB-END -->
+
+<div class="section-head"><div><h2>2026 年：从集体降价到集体涨价</h2><p>2024–2025 日均 token 价格下降超 90%，2026 年 2 月起反向。9 家厂商、超 15 次调价，最高单次涨幅 463%。</p></div></div>
+  <div class="table-wrap card"><table><thead><tr><th>时间</th><th>厂商</th><th>项目</th><th>幅度</th><th>备注</th></tr></thead><tbody><tr><td>2026-01</td><td>月之暗面</td><td>Kimi Coding Plan</td><td>计费方式变更</td><td>由按 Prompt 切换为按 Token</td></tr><tr><td>2026-02-12</td><td><b>智谱</b></td><td>GLM Coding Plan</td><td><b>+30% 起</b></td><td>GLM-5 发布当日，本轮涨价起点</td></tr><tr><td>2026-03-13</td><td>腾讯云</td><td>混元 HY2.0 Instruct</td><td><b>+463%（输入）</b></td><td>¥0.0008 → ¥0.004505 / 千 tokens；同时 GLM-5、MiniMax 2.5、Kimi 2.5 结束免费公测转正式计费</td></tr><tr><td>2026-03-16</td><td>智谱</td><td>GLM-5-Turbo</td><td>+20%</td><td>一个月内第二次</td></tr><tr><td>2026-04-08</td><td>智谱</td><td>GLM-5.1</td><td>+10%</td><td>年内第三次；海外版月费近乎翻倍</td></tr><tr><td>2026-04-09</td><td>腾讯云</td><td>AI 算力 / 容器 / EMR</td><td>+5%</td><td>—</td></tr><tr><td>2026-04-18</td><td>阿里云</td><td>AI 算力卡 / CPFS 存储</td><td>+5%～34% / +30%</td><td>算力卡最高 +34%</td></tr><tr><td>2026-04-18</td><td>百度智能云</td><td>AI 算力 / 并行文件存储</td><td>+5%～30% / +30%</td><td>与阿里同日生效</td></tr><tr><td>2026-05</td><td>字节跳动</td><td>豆包订阅</td><td>68 / 200 / 500 元每月</td><td>C 端由免费转三档付费</td></tr><tr><td>2026-07</td><td>月之暗面</td><td>Kimi K3</td><td>输出 +208%</td><td>¥100/百万 tokens</td></tr><tr><td>2026-08</td><td>智谱</td><td>GLM Coding Plan 改版</td><td>+141%～261%</td><td>Lite/Pro/Max 由 49/149/469 升至 118/538/1078 元</td></tr><tr><td>2026-08-16</td><td><b>DeepSeek</b></td><td>V4-Flash API</td><td><b>峰值较 5 月低点 +1,100%</b></td><td>引入峰谷定价（高峰为闲时 2 倍）；9/10 又下调闲时缓存命中价 60%</td></tr><tr><td>2026-08-26</td><td>阿里 / 智谱</td><td>Qwen3.8-Flash / GLM-5.3-Flash</td><td>反向低价</td><td>开源 flash 线：Qwen ¥0.8/¥2.7，GLM ¥0.8/¥2.8</td></tr><tr><td>2026-09-10</td><td><b>DeepSeek</b></td><td>V4.1-Flash 发布</td><td><b>闲时 −33% / 输出 −11%</b></td><td>架构换代降价：552B MoE 新结构使 KV Cache 压缩、HBM 需求降至 1/4；闲时输入 ¥1.5 → ¥1、输出 ¥4.5 → ¥4；V4-Flash 同日下线。原定 9/14 起 V4-Pro 请求全部路由至此，<b>9/11 官方改口撤销</b></td></tr><tr><td>2026-09-18</td><td><b>智谱</b></td><td>GLM-5.3-FlashX</td><td><b>+150% / +150%</b></td><td>极速档：¥0.8/¥2.8 → ¥2/¥7，速度由约 40 提至最高 200 tokens/s；同代模型按速度拆档，定价权回到厂商</td></tr></tbody></table></div>
+  <div class="callout"><strong>为什么反转</strong>：Agent 与长上下文把单次任务的 token 消耗抬高数十倍，中国日均 token 调用量由 2025 年 3 月的百亿级升至 2026 年 3 月的 <b>140 万亿</b>（两年增超 1000 倍），而算力供给受制于国产芯片产能与交付周期。厂商选择用峰谷定价把批量任务导向夜间，而不是继续全线补贴。<strong>关键证据</strong>：智谱提价 83% 后调用量反增 400%——说明在这个阶段<b>价格不是需求的主要约束</b>。</div>
+
+  <div class="section-head"><div><h2>2026-09 当前价格梯队</h2><p>各家现行标准价（缓存未命中）。含非看板主体的云厂商与平台，作横向参照——不纳入会导致「中国最便宜」的误读。</p></div></div>
+  <div class="table-wrap card"><table><thead><tr><th>厂商</th><th>主力/旗舰模型</th><th>输入</th><th>输出</th><th>档位</th></tr></thead><tbody><tr><td>月之暗面</td><td>Kimi K3</td><td><b>20.00</b></td><td><b>100.00</b></td><td>最贵主力</td></tr><tr><td>智谱</td><td>GLM-5.2 / 5.3</td><td>8.00</td><td>28.00</td><td>技术定价</td></tr><tr><td>腾讯</td><td>Hy4 preview</td><td>6.00</td><td>18.00</td><td>参照</td></tr><tr><td>阿里</td><td>Qwen3.7 Max</td><td>6.00</td><td>18.00</td><td>参照（限时五折）</td></tr><tr><td>DeepSeek</td><td>V4-Pro</td><td>4.50 / 9.00</td><td>13.50 / 27.00</td><td>闲时 / 高峰 · 路由已撤销</td></tr><tr><td>MiniMax</td><td>M3</td><td>2.10</td><td>8.40</td><td>性价比</td></tr><tr><td>智谱</td><td>GLM-5.3-FlashX</td><td>2.00</td><td>7.00</td><td>极速档 200 tok/s</td></tr><tr><td>阶跃星辰</td><td>step-3.7-flash</td><td>1.35</td><td>8.10</td><td>多模态</td></tr><tr><td>DeepSeek</td><td>V4.1-Flash</td><td>1.00 / 2.00</td><td>4.00 / 8.00</td><td>闲时 / 高峰</td></tr><tr><td>阿里 / 智谱</td><td>Qwen3.8-Flash / GLM-5.3-Flash</td><td>0.80</td><td>2.70 / 2.80</td><td>开源低价</td></tr><tr><td>字节</td><td>豆包 Seed 1.6 Flash</td><td>0.075</td><td>0.75</td><td>参照，地板价</td></tr></tbody></table></div>
+  <p class="note">同输入价跨度 <b>267 倍</b>（¥0.075 → ¥20）。同样一项典型任务，选用不同模型成本差距据测算接近 <b>60 倍</b>。梯队分化意味着「国产模型 = 便宜」这个 2024 年的结论已经失效——能否被调用，取决于任务价值而非单价高低。</p>
+
+  <div class="section-head"><div><h2>两年价格战：24 个月时间线</h2><p>从 2024 年 5 月点燃到 2026 年反转，完整节点。</p></div></div>
+  <div class="grid g2">
+    <article class="card"><div class="timeline">
+      <div class="event"><time>2024-05</time><h4>价格战点燃</h4><p>DeepSeek-V2 定价 ¥1/¥2，约为 GPT-4 Turbo 的 1%。同月字节豆包 pro-32k 报 ¥0.0008/千 tokens（较行业低 99.3%），阿里通义 Qwen-Long 输入降 97% 至 ¥0.0005/千，百度文心 Speed/Lite 全面免费，腾讯混元-lite 转免费。</p></div>
+      <div class="event"><time>2024-08</time><h4>MiniMax 跟进</h4><p>abab-6.5s 输入输出统一下调至 ¥1/百万 tokens。</p></div>
+      <div class="event"><time>2024-12</time><h4>V3 与 R1</h4><p>DeepSeek-V3 定价 ¥2/¥8；2025-01 R1 上市即以 $0.55/$2.19 震出推理溢价，触发英伟达单日市值大幅回撤。</p></div>
+      <div class="event"><time>2025-02</time><h4>首次峰谷尝试</h4><p>DeepSeek 推出夜间折扣（UTC 16:30–00:30），V3 降 50%、R1 降 75%。同月智谱与月之暗面先后下调部分 API 价格。</p></div>
+      <div class="event"><time>2025-08</time><h4>折扣退场</h4><p>DeepSeek-V3.1 将 V3 与 R1 合并为单一模型与价目，夜间折扣静默取消，对已按夜间排程的开发者构成实质涨价。</p></div>
+      <div class="event"><time>2025-09/12</time><h4>降至地板</h4><p>V3.2-Exp 永久降价 50%+ 至 ¥2/¥3，为三家中最低。行业平均 API 输出价已在一年内升 48%——<b>均价上行与个别厂商降价同时发生</b>。</p></div>
+      <div class="event"><time>2026-02</time><h4>智谱转身</h4><p>GLM-5 发布当日提价，输入输出升至 ¥4/¥18（+100%/+125%），GLM Coding Plan 涨 30% 起。本轮涨价的起点，也是「价格内卷→技术定价」的分界。</p></div>
+      <div class="event"><time>2026-03</time><h4>云厂商集体跟进</h4><p>腾讯混元 HY2.0 输入涨 463%，阿里云与百度智能云同日宣布 AI 算力与存储涨 5%–34%，4/18 生效。三周内三大云厂商调价，成本压力从厂商端传导至用户端。</p></div>
+      <div class="event"><time>2026-08</time><h4>K 型分化定型</h4><p>智谱 Coding Plan 再涨 141%–261%，Kimi K3 输出 ¥100；DeepSeek 反向引入峰谷定价并预告「大幅上调」，同时阿里、智谱用开源 flash 线（¥0.8）守住低价入口。行业平均输出价升至 ¥21.9（较 1Q25 +79%）。</p></div>
+      <div class="event"><time>2026-09</time><h4>分化而非收敛</h4><p>9/10 DeepSeek 发布<b>V4.1-Flash</b>：552B MoE 非对称新架构把 KV Cache 压到上一代的 1/4 HBM 需求，闲时输入价随之回落至 ¥1、输出降至 ¥4。<b>原定 9/14 起把 V4-Pro 请求全部路由至此，9/11 官方改口撤销——「为响应广大用户的需求」，V4-Pro 继续提供 API 服务、计费方式不变</b>，两条产品线并行在售。9/18 智谱推出<b>极速档 GLM-5.3-FlashX</b>（¥2 / ¥7，最高 200 tokens/s），用速度而非能力拆档提价。一个用架构降本继续降价，一个用速度拆档继续提价——涨价的技术理由从「更聪明」扩展到「更快」，降价的技术理由回到「更省」。同期智谱 GLM-5.3 维持 ¥8/¥28 高位。同一市场里，最贵与最便宜相差 267 倍，且两侧都在扩大优势。</p></div>
+    </div></article>
+    <article class="card gold"><div class="label">口径与存疑</div>
+      <div class="table-wrap"><table><thead><tr><th>项目</th><th>冲突/处理</th></tr></thead><tbody><tr><td>GLM-5.2 价格</td><td>国内站 ¥8/¥28；研报引海外站 $1.4/$4.4（折约 ¥10/¥31）。<b>两站定价体系不同，不可混用</b></td></tr><tr><td>DeepSeek V4-Pro</td><td>三个口径并存：研报「低至 ¥4.5/¥13.5」（闲时）、¥9/¥27（高峰）、$1.32/$3.96。<b>本页并列不取单一值</b></td></tr><tr><td>DeepSeek V3 输入价</td><td>¥0.5 与 ¥2 两个数值流传，实为不同时点（含/不含缓存命中）。采信 ¥2 为缓存未命中标价</td></tr><tr><td>DeepSeek V4.1-Flash</td><td>峰谷双价：闲时 ¥1/¥4、高峰 ¥2/¥8（缓存命中 ¥0.02/¥0.04）。<b>本页只取闲时价，高峰需 ×2</b>。与 V4-Flash 的 4 月首发价（¥1/¥2）不可直接比——中间隔了 8/17 的峰谷上调</td></tr><tr><td>智谱 GLM-4.5-Air 输出</td><td>¥2（短输出档）与 ¥6（长输出档）并存，本表取主力档 ¥6</td></tr><tr><td>阶跃 Step 3 输出</td><td>¥4（限时优惠）与 ¥10（阶梯最高档）并存，本页两者都列</td></tr><tr><td>零一万物 Yi-Lightning</td><td>¥0.99 未标明输入/输出/统一价，来自媒体转述，未在官方页核实</td></tr><tr><td>行业平均输出价</td><td>¥12.2 → ¥21.9 序列出自第三方（Artificial Analysis 与国内监测平台口径），<b>单一来源，仅作趋势参照</b></td></tr><tr><td>MiniMax M2/M2.5</td><td>美元口径 $0.30/$1.20 与人民币 ¥2.1/¥8.4 基本一致；第三方站另列 $0.26/$1.02，为不同档位</td></tr><tr><td>百川 Baichuan4</td><td>¥100/¥100 已两年未调，为媒体与官方价目表交叉确认，但未见近期官方页直接核验</td></tr><tr><td>面壁 / 无问芯穹</td><td><b>无公开可比标价</b>，非零价，已按数据缺口标注</td></tr><tr><td>DeepSeek 机构口径</td><td>V2 起全系权重按 MIT 发布，<b>含 1.6T 的 V4-Pro</b>，可商用、可微调、可再分发；但训练代码、数据集与完整训练配方未公开，属「开放权重」而非可完全复现的「开源」。本页按公开权重 + 无门槛许可归入开源档</td></tr></tbody></table></div>
+      <div class="source">方法论：本页优先列示缓存未命中、非批处理的标准价；<b>部分为促销价、研报或媒体记录，来源与例外以各行说明为准，未逐项完成官方复核</b>。缓存命中价通常为标价的 1/5～1/18，长前缀场景实际成本显著低于标价，横向比较时若混入缓存价会失真。分档计费模型取主力档并注明。历史节点以研报与官方发布材料交叉核对；Alpha派 两轮累计检索 51 份相关研报（广发、华创、国盛、中银、国泰海通、招商、浙商、长江、平安、华鑫、中信建投、万联、国金、华安、长城、德邦、东方、华龙等），原整理记录称核心调价幅度有多个来源；本次未逐条复核其独立性。首次建立：2026-09-21，同日补入 DeepSeek V4.1-Flash 节点。</div>
+    </article>
+  </div>
+</section>
+
+<footer class="footnote">模型性价比 · AI Labs 看板｜首次建立：2026-09-22｜数据截点 2026-09-22｜从「中国模型」看板拆出独立成板｜仅用于研究记录，不构成投资建议。</footer>
+</main><script>
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.pane').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.tab).classList.add('active');history.replaceState(null,'','#'+btn.dataset.tab)}));
+const initial=location.hash.slice(1);if(initial&&document.getElementById(initial)){document.querySelector(`[data-tab="${initial}"]`)?.click()}
+(function(){
+  var side=document.querySelector('#killline .kl-side');if(!side)return;
+  var rows=[].slice.call(side.querySelectorAll('.kl-vrow'));
+  var dots=[].slice.call(document.querySelectorAll('#kl-main .kl-dot'));
+  var labs=[].slice.call(document.querySelectorAll('#kl-main .kl-dlab'));
+  var line=document.querySelector('#killline .kl-kill-line');
+  var area=document.querySelector('#killline .kl-kill-area');
+  var stat=side.querySelector('.kl-vstat'),reset=side.querySelector('.kl-vreset');
+  var off={};
+  rows.forEach(function(r){if(r.classList.contains('kl-off'))off[r.dataset.v]=1});
+  function render(){
+    var n=0,k;for(k in off)n++;
+    dots.forEach(function(c){c.classList.toggle('kl-vhide',!!off[c.dataset.v])});
+    labs.forEach(function(t){t.classList.toggle('kl-vhide',!!off[t.dataset.v])});
+    rows.forEach(function(r){r.classList.toggle('kl-off',!!off[r.dataset.v])});
+    var fr=dots.filter(function(c){return c.classList.contains('kl-on-frontier')&&!off[c.dataset.v]})
+               .map(function(c){return [+c.getAttribute('cx'),+c.getAttribute('cy')]})
+               .sort(function(a,b){return a[0]-b[0]});
+    if(fr.length>=2){
+      var pts=fr.map(function(p){return p[0]+','+p[1]}).join(' ');
+      line.setAttribute('points',pts);line.style.display='';
+      area.setAttribute('points',fr[0][0]+',488 '+pts+' 906,488');area.style.display='';
+    }else{line.style.display='none';area.style.display='none';}
+    var names=rows.filter(function(r){return off[r.dataset.v]}).map(function(r){return r.dataset.v});
+    stat.hidden=(n===0);reset.hidden=(n===0);
+    if(n){stat.textContent='\u2212'+n;stat.title='\u5df2\u9690\u85cf\uff1a'+names.join('\u3001');}
+  }
+  side.addEventListener('click',function(e){
+    var r=e.target.closest('.kl-vrow');if(!r)return;
+    if(off[r.dataset.v])delete off[r.dataset.v];else off[r.dataset.v]=1;
+    render();
+  });
+  reset.addEventListener('click',function(e){e.stopPropagation();off={};render();});
+  render();
+})();
+</script></body></html>

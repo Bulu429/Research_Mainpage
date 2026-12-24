@@ -1,0 +1,15 @@
+{
+  "id": "NVDA_英伟达",
+  "code": "NVDA",
+  "ticker": "NVDA",
+  "name": "英伟达",
+  "market": "Overseas",
+  "sector": "AI算力芯片",
+  "industry_board": "/02_industries/ai_roadmap_indicators/board.html",
+  "has_custom_board": true,
+  "has_profile": true,
+  "folder_path": "03_companies/Overseas/NVDA_英伟达",
+  "financials": null,
+  "claims": [],
+  "public_mode": true
+}
